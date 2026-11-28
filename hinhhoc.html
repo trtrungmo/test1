@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hình Học Lớp 7 Trực Quan – Chứng Minh Hình Học (GDPT 2018)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            board: {
+              bg: '#f8fafc',
+              card: '#ffffff',
+              ink: '#0f172a',
+              muted: '#475569',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      touch-action: none;
+      user-select: none;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    /* Custom scrollbar for pedagogical panel */
+    .pedagogy-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .pedagogy-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .pedagogy-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .pedagogy-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Custom range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #2563eb;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER BAR -->
+  <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L12 4 3 20z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16M9 20v-3h3" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Bảng Giảng Dạy Hình Học Lớp 7</h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+              GDPT 2018 • Chứng minh hình học
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">Công cụ trực quan hỗ trợ giáo viên trình chiếu, thao tác động và hướng dẫn lập luận chứng minh</p>
+        </div>
+      </div>
+
+      <!-- Global Canvas Toolbar -->
+      <div class="flex items-center gap-2">
+        <button id="btnToggleGrid" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition">
+          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16M6 4v16M12 4v16M18 4v16" />
+          </svg>
+          <span>Lưới ô vuông: <strong id="gridStatusText" class="text-blue-600">Bật</strong></span>
+        </button>
+        <button id="btnResetTopic" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 shadow-2xs transition" title="Đặt lại hình vẽ ban đầu">
+          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Đặt lại hình</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 5 TOPIC NAVIGATION TABS -->
+    <nav class="bg-slate-50/90 border-t border-slate-200/80">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2">
+        <div id="topicTabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+          <button data-tab="0" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-semibold transition border">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 tab-badge">1</span>
+            <span class="truncate">Hai đường thẳng song song</span>
+          </button>
+          <button data-tab="1" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-semibold transition border">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 tab-badge">2</span>
+            <span class="truncate">Tam giác cân &amp; Tam giác đều</span>
+          </button>
+          <button data-tab="2" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-semibold transition border">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 tab-badge">3</span>
+            <span class="truncate">Đường trung trực đoạn thẳng</span>
+          </button>
+          <button data-tab="3" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-semibold transition border">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 tab-badge">4</span>
+            <span class="truncate">Tia phân giác của góc</span>
+          </button>
+          <button data-tab="4" class="tab-btn col-span-2 sm:col-span-1 flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-semibold transition border">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 tab-badge">5</span>
+            <span class="truncate">Tam giác vuông bằng nhau</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN 2-COLUMN WORKSPACE -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+    
+    <!-- LEFT COLUMN: INTERACTIVE GEOMETRY CANVAS (7 cols on lg) -->
+    <section class="lg:col-span-7 flex flex-col bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- Canvas Top Status & Hint Bar -->
+      <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <h2 id="canvasTitle" class="text-sm sm:text-base font-bold text-slate-800">1. Hai đường thẳng song song</h2>
+        </div>
+        <span id="canvasHint" class="text-xs font-medium text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">
+          Kéo thả 2 điểm tròn trên đường thẳng c để xoay &amp; dịch chuyển
+        </span>
+      </div>
+
+      <!-- Canvas Container -->
+      <div id="canvasWrapper" class="relative w-full h-[380px] sm:h-[450px] lg:h-[490px] bg-white cursor-grab active:cursor-grabbing">
+        <canvas id="geoCanvas"></canvas>
+      </div>
+
+      <!-- Dynamic Controls Panel Below Canvas -->
+      <div id="canvasControls" class="p-3.5 sm:p-4 bg-slate-50 border-t border-slate-200 space-y-3">
+        <!-- Populated dynamically per tab -->
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: PEDAGOGICAL & PROOF PANEL (5 cols on lg) -->
+    <aside class="lg:col-span-5 flex flex-col bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-gradient-to-r from-slate-800 to-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <h3 class="text-sm sm:text-base font-bold">Bảng Kiến Thức &amp; Lập Luận Chứng Minh</h3>
+        </div>
+        <span class="text-[11px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded bg-white/15 text-slate-200">Sư phạm</span>
+      </div>
+
+      <div id="pedagogyContent" class="p-4 sm:p-5 space-y-4 overflow-y-auto pedagogy-scroll flex-1">
+        <!-- Populated dynamically per tab -->
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * ỨNG DỤNG MINH HỌA CHỨNG MINH HÌNH HỌC LỚP 7 (CHƯƠNG TRÌNH GDPT 2018)
+     * Kiến trúc: Single-file HTML5 Canvas + State Engine + Vietnamese Pedagogy UI
+     * ============================================================================
+     */
+
+    const canvas = document.getElementById('geoCanvas');
+    const ctx = canvas.getContext('2d');
+    const canvasWrapper = document.getElementById('canvasWrapper');
+    const canvasControls = document.getElementById('canvasControls');
+    const pedagogyContent = document.getElementById('pedagogyContent');
+    const canvasTitle = document.getElementById('canvasTitle');
+    const canvasHint = document.getElementById('canvasHint');
+
+    // Global application state
+    const appState = {
+      activeTab: 0,
+      showGrid: true,
+      width: 700,
+      height: 480,
+      dpr: window.devicePixelRatio || 1,
+      dragging: null, // { tab, handleId, offsetX, offsetY }
+      hoveredHandle: null,
+
+      // Topic 1: Parallel Lines
+      t1: {
+        lineGap: 165,          // Vertical distance between line a and line b
+        handle1: { x: 430, y: 80 },  // Control point on transversal c (top)
+        handle2: { x: 270, y: 400 }, // Control point on transversal c (bottom)
+        mode: 'alternate',     // 'alternate' | 'corresponding' | 'all'
+      },
+
+      // Topic 2: Isosceles & Equilateral Triangle
+      t2: {
+        type: 'isosceles',     // 'isosceles' | 'equilateral'
+        baseWidth: 260,        // BC length in px
+        height: 220,           // AH length in px (for isosceles)
+        eqSide: 250,           // Side length in px (for equilateral)
+        showProofLine: false,  // Toggle angle bisector AM
+      },
+
+      // Topic 3: Perpendicular Bisector
+      t3: {
+        A: { x: 200, y: 270 },
+        B: { x: 500, y: 270 },
+        mOffset: -135,         // Signed distance of M from midpoint I along normal vector
+      },
+
+      // Topic 4: Angle Bisector
+      t4: {
+        O: { x: 140, y: 310 },
+        angleDeg: 64,          // Angle xOy in degrees (20 to 160)
+        baseAngleDeg: -10,     // Orientation of ray Ox in degrees (0 = horizontal right)
+        showPointProp: false,  // Toggle M on Oz and MH ⊥ Ox, MK ⊥ Oy
+        mDist: 230,            // Distance OM along ray Oz
+      },
+
+      // Topic 5: Right Triangle Congruence
+      t5: {
+        caseIndex: 0,          // 0: 2 CGV, 1: CGV-GN kề, 2: CH-GN, 3: CH-CGV
+        legAB: 145,            // Vertical leg AB
+        legAC: 185,            // Horizontal leg AC
+        overlayProgress: 0,    // 0 to 1 animation for superimposing A'B'C' onto ABC
+        isOverlaying: false,
+        showBackToBack: false, // Visual isosceles merge for Case 4 (CH - CGV)
+      }
+    };
+
+    // Scale conversion: pixels to "cm" for intuitive student readings
+    const PX_PER_CM = 45;
+    function toCm(px) {
+      return (px / PX_PER_CM).toFixed(1);
+    }
+
+    // ============================================================================
+    // CANVAS RESIZE & HIGH-DPI SETUP
+    // ============================================================================
+    function resizeCanvas() {
+      const rect = canvasWrapper.getBoundingClientRect();
+      appState.width = Math.max(300, rect.width);
+      appState.height = Math.max(300, rect.height);
+      appState.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+      canvas.width = Math.round(appState.width * appState.dpr);
+      canvas.height = Math.round(appState.height * appState.dpr);
+      ctx.setTransform(appState.dpr, 0, 0, appState.dpr, 0, 0);
+      render();
+    }
+
+    const resizeObserver = new ResizeObserver(() => resizeCanvas());
+    resizeObserver.observe(canvasWrapper);
+
+    // ============================================================================
+    // GEOMETRIC DRAWING PRIMITIVES (VN GRADE 7 STANDARD SYMBOLS)
+    // ============================================================================
+
+    function drawGrid() {
+      if (!appState.showGrid) return;
+      const step = 25;
+      ctx.save();
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let x = step; x < appState.width; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, appState.height);
+        ctx.stroke();
+      }
+      for (let y = step; y < appState.height; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(appState.width, y);
+        ctx.stroke();
+      }
+      // Subtle major grid every 100px
+      ctx.strokeStyle = '#e2e8f0';
+      for (let x = 100; x < appState.width; x += 100) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, appState.height);
+        ctx.stroke();
+      }
+      for (let y = 100; y < appState.height; y += 100) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(appState.width, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawLine(x1, y1, x2, y2, color = '#1e293b', width = 2.4, dashed = []) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.setLineDash(dashed);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Draw parallel chevron arrows (>>) on a segment
+    function drawParallelArrows(x1, y1, x2, y2, color = '#2563eb', count = 2) {
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      ctx.save();
+      ctx.translate(mx, my);
+      ctx.rotate(angle);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const spacing = 6;
+      const startOffset = -((count - 1) * spacing) / 2;
+      for (let i = 0; i < count; i++) {
+        const ox = startOffset + i * spacing;
+        ctx.beginPath();
+        ctx.moveTo(ox - 5, -5);
+        ctx.lineTo(ox + 2, 0);
+        ctx.lineTo(ox - 5, 5);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Draw equal segment tick marks (|, ||, |||)
+    function drawTickMarks(x1, y1, x2, y2, count = 1, color = '#dc2626') {
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      ctx.save();
+      ctx.translate(mx, my);
+      ctx.rotate(angle);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+
+      const spacing = 5.5;
+      const tickHalfLen = 7;
+      const startX = -((count - 1) * spacing) / 2;
+      for (let i = 0; i < count; i++) {
+        const x = startX + i * spacing;
+        ctx.beginPath();
+        ctx.moveTo(x, -tickHalfLen);
+        ctx.lineTo(x, tickHalfLen);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Draw right angle square symbol at vertex V along rays V->P1 and V->P2
+    function drawRightAngle(vx, vy, p1x, p1y, p2x, p2y, size = 14, color = '#dc2626') {
+      const a1 = Math.atan2(p1y - vy, p1x - vx);
+      const a2 = Math.atan2(p2y - vy, p2x - vx);
+      const u1x = Math.cos(a1) * size;
+      const u1y = Math.sin(a1) * size;
+      const u2x = Math.cos(a2) * size;
+      const u2y = Math.sin(a2) * size;
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.1)';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(vx, vy);
+      ctx.lineTo(vx + u1x, vy + u1y);
+      ctx.lineTo(vx + u1x + u2x, vy + u1y + u2y);
+      ctx.lineTo(vx + u2x, vy + u2y);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(vx + u1x, vy + u1y);
+      ctx.lineTo(vx + u1x + u2x, vy + u1y + u2y);
+      ctx.lineTo(vx + u2x, vy + u2y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Normalize angle to (-PI, PI]
+    function normAngle(a) {
+      while (a <= -Math.PI) a += Math.PI * 2;
+      while (a > Math.PI) a -= Math.PI * 2;
+      return a;
+    }
+
+    // Draw interior angle sector between two ray angles a1 and a2 (shortest sweep)
+    function drawAngleArc(vx, vy, a1, a2, radius = 30, fillColor = 'rgba(37, 99, 235, 0.18)', strokeColor = '#2563eb', ticks = 0, doubleArc = false) {
+      const diff = normAngle(a2 - a1);
+      const start = a1;
+      const end = a1 + diff;
+      const anticlockwise = diff < 0;
+
+      ctx.save();
+      // Filled sector
+      ctx.fillStyle = fillColor;
+      ctx.beginPath();
+      ctx.moveTo(vx, vy);
+      ctx.arc(vx, vy, radius, start, end, anticlockwise);
+      ctx.closePath();
+      ctx.fill();
+
+      // Primary arc stroke
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(vx, vy, radius, start, end, anticlockwise);
+      ctx.stroke();
+
+      // Optional double arc
+      if (doubleArc) {
+        ctx.beginPath();
+        ctx.arc(vx, vy, radius - 5, start, end, anticlockwise);
+        ctx.stroke();
+      }
+
+      // Optional tick marks on arc
+      if (ticks > 0) {
+        const midAngle = start + diff / 2;
+        const spread = 0.08;
+        for (let i = 0; i < ticks; i++) {
+          const ta = midAngle + (i - (ticks - 1) / 2) * spread;
+          const rIn = radius - 4;
+          const rOut = radius + 4;
+          ctx.beginPath();
+          ctx.moveTo(vx + Math.cos(ta) * rIn, vy + Math.sin(ta) * rIn);
+          ctx.lineTo(vx + Math.cos(ta) * rOut, vy + Math.sin(ta) * rOut);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // Draw point dot & crisp Vietnamese label
+    function drawPoint(x, y, label, dx = 0, dy = -14, color = '#0f172a', radius = 4.2) {
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (label) {
+        ctx.font = '700 15px "Be Vietnam Pro", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        // Soft white halo for legibility over grid/lines
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.lineWidth = 4;
+        ctx.strokeText(label, x + dx, y + dy);
+        ctx.fillStyle = color;
+        ctx.fillText(label, x + dx, y + dy);
+      }
+      ctx.restore();
+    }
+
+    // Draw draggable handle indicator
+    function drawDragHandle(x, y, id, color = '#2563eb') {
+      const isHovered = appState.hoveredHandle === id;
+      const isDragging = appState.dragging && appState.dragging.handleId === id;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, isDragging ? 15 : isHovered ? 13 : 10.5, 0, Math.PI * 2);
+      ctx.fillStyle = isDragging ? 'rgba(37, 99, 235, 0.25)' : 'rgba(37, 99, 235, 0.14)';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x, y, 6.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = color;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawBadgeLabel(x, y, text, bgColor = '#ffffff', textColor = '#1e293b', borderColor = '#cbd5e1') {
+      ctx.save();
+      ctx.font = '600 12.5px "Be Vietnam Pro", sans-serif';
+      const metrics = ctx.measureText(text);
+      const padX = 8;
+      const w = metrics.width + padX * 2;
+      const h = 23;
+      const rx = x - w / 2;
+      const ry = y - h / 2;
+
+      ctx.fillStyle = bgColor;
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(rx, ry, w, h, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x, y + 0.5);
+      ctx.restore();
+    }
+
+    // ============================================================================
+    // TOPIC 1: HAI ĐƯỜNG THẲNG SONG SONG (GÓC SO LE TRONG & ĐỒNG VỊ)
+    // ============================================================================
+    function getTopic1Geometry() {
+      const W = appState.width;
+      const H = appState.height;
+      const midY = H * 0.5;
+      const halfGap = appState.t1.lineGap / 2;
+      const yA = midY - halfGap;
+      const yB = midY + halfGap;
+
+      const p1 = appState.t1.handle1;
+      const p2 = appState.t1.handle2;
+
+      // Line c equation through p1 and p2
+      let dx = p2.x - p1.x;
+      let dy = p2.y - p1.y;
+      if (Math.abs(dy) < 30) dy = dy >= 0 ? 30 : -30;
+
+      // Intersection A with y = yA
+      const tA = (yA - p1.y) / dy;
+      const xA = p1.x + tA * dx;
+
+      // Intersection B with y = yB
+      const tB = (yB - p1.y) / dy;
+      const xB = p1.x + tB * dx;
+
+      // Extend transversal c cleanly across canvas
+      const tTop = (22 - p1.y) / dy;
+      const tBot = (H - 22 - p1.y) / dy;
+      const cTop = { x: p1.x + tTop * dx, y: 22 };
+      const cBot = { x: p1.x + tBot * dx, y: H - 22 };
+
+      // Angle of ray from A to right along line a is 0, to left is PI
+      // Angle of ray from A downwards along c (towards B)
+      const angleDown = Math.atan2(yB - yA, xB - xA); // in (0, PI)
+      const angleUp = angleDown - Math.PI;            // in (-PI, 0)
+
+      // Standard numbering:
+      // 1: top-right (between right ray 0 and up ray angleUp)
+      // 2: top-left (between up ray angleUp and left ray PI)
+      // 3: bottom-left (between left ray PI and down ray angleDown)
+      // 4: bottom-right (between down ray angleDown and right ray 0)
+      const deg1 = Math.round(Math.abs(normAngle(0 - angleUp)) * 180 / Math.PI);
+      const deg2 = 180 - deg1;
+
+      return {
+        W, H, yA, yB,
+        A: { x: xA, y: yA },
+        B: { x: xB, y: yB },
+        cTop, cBot, p1, p2,
+        angleDown, angleUp,
+        deg1, deg2
+      };
+    }
+
+    function drawTopic1() {
+      const g = getTopic1Geometry();
+      const marginX = 42;
+
+      // Draw parallel lines a and b
+      drawLine(marginX, g.yA, g.W - marginX, g.yA, '#0f172a', 2.6);
+      drawLine(marginX, g.yB, g.W - marginX, g.yB, '#0f172a', 2.6);
+
+      // Parallel symbols on left side of lines a and b
+      drawParallelArrows(marginX + 20, g.yA, marginX + 95, g.yA, '#2563eb', 2);
+      drawParallelArrows(marginX + 20, g.yB, marginX + 95, g.yB, '#2563eb', 2);
+
+      // Line labels a, b, c
+      drawPoint(marginX - 16, g.yA, 'a', 0, 0, '#1e293b', 0);
+      drawPoint(marginX - 16, g.yB, 'b', 0, 0, '#1e293b', 0);
+      drawPoint(g.cTop.x + 16, g.cTop.y + 8, 'c', 0, 0, '#2563eb', 0);
+
+      // Draw angle highlights depending on mode
+      const mode = appState.t1.mode;
+      const r = 34;
+
+      // Color schemes for angle pairs
+      const blueFill = 'rgba(37, 99, 235, 0.22)';
+      const blueStroke = '#2563eb';
+      const emeraldFill = 'rgba(5, 150, 105, 0.22)';
+      const emeraldStroke = '#059669';
+      const amberFill = 'rgba(217, 119, 6, 0.22)';
+      const amberStroke = '#d97706';
+      const roseFill = 'rgba(225, 29, 72, 0.20)';
+      const roseStroke = '#e11d48';
+
+      if (mode === 'alternate') {
+        // Góc so le trong: A3 = B1 (Blue, 1 tick) and A4 = B2 (Emerald, 2 ticks)
+        drawAngleArc(g.A.x, g.A.y, Math.PI, g.angleDown, r, blueFill, blueStroke, 1, false);
+        drawAngleArc(g.B.x, g.B.y, 0, g.angleUp, r, blueFill, blueStroke, 1, false);
+
+        drawAngleArc(g.A.x, g.A.y, g.angleDown, 0, r + 4, emeraldFill, emeraldStroke, 2, true);
+        drawAngleArc(g.B.x, g.B.y, g.angleUp, Math.PI, r + 4, emeraldFill, emeraldStroke, 2, true);
+      } else if (mode === 'corresponding') {
+        // Góc đồng vị: A1=B1, A2=B2, A3=B3, A4=B4
+        drawAngleArc(g.A.x, g.A.y, 0, g.angleUp, r, blueFill, blueStroke, 1, false);
+        drawAngleArc(g.B.x, g.B.y, 0, g.angleUp, r, blueFill, blueStroke, 1, false);
+
+        drawAngleArc(g.A.x, g.A.y, g.angleUp, Math.PI, r + 3, emeraldFill, emeraldStroke, 2, true);
+        drawAngleArc(g.B.x, g.B.y, g.angleUp, Math.PI, r + 3, emeraldFill, emeraldStroke, 2, true);
+
+        drawAngleArc(g.A.x, g.A.y, Math.PI, g.angleDown, r, amberFill, amberStroke, 1, false);
+        drawAngleArc(g.B.x, g.B.y, Math.PI, g.angleDown, r, amberFill, amberStroke, 1, false);
+
+        drawAngleArc(g.A.x, g.A.y, g.angleDown, 0, r + 3, roseFill, roseStroke, 2, true);
+        drawAngleArc(g.B.x, g.B.y, g.angleDown, 0, r + 3, roseFill, roseStroke, 2, true);
+      } else {
+        // All 8 angles grouped by equality (Group 1: A1, A3, B1, B3 | Group 2: A2, A4, B2, B4)
+        [g.A, g.B].forEach(pt => {
+          drawAngleArc(pt.x, pt.y, 0, g.angleUp, r, blueFill, blueStroke, 1, false);
+          drawAngleArc(pt.x, pt.y, Math.PI, g.angleDown, r, blueFill, blueStroke, 1, false);
+          drawAngleArc(pt.x, pt.y, g.angleUp, Math.PI, r + 4, emeraldFill, emeraldStroke, 2, true);
+          drawAngleArc(pt.x, pt.y, g.angleDown, 0, r + 4, emeraldFill, emeraldStroke, 2, true);
+        });
+      }
+
+      // Draw transversal line c
+      drawLine(g.cTop.x, g.cTop.y, g.cBot.x, g.cBot.y, '#2563eb', 2.6);
+
+      // Draw angle labels A1..A4 and B1..B4
+      function drawCornerLabels(pt, prefix) {
+        const dist = 48;
+        const a1 = g.angleUp / 2;
+        const a2 = (g.angleUp - Math.PI) / 2;
+        const a3 = (Math.PI + g.angleDown) / 2;
+        const a4 = g.angleDown / 2;
+
+        const labels = [
+          { txt: prefix + '₁', ang: a1 },
+          { txt: prefix + '₂', ang: a2 },
+          { txt: prefix + '₃', ang: a3 },
+          { txt: prefix + '₄', ang: a4 }
+        ];
+        labels.forEach(item => {
+          const lx = pt.x + Math.cos(item.ang) * dist;
+          const ly = pt.y + Math.sin(item.ang) * dist;
+          drawPoint(lx, ly, item.txt, 0, 0, '#0f172a', 0);
+        });
+      }
+      drawCornerLabels(g.A, 'A');
+      drawCornerLabels(g.B, 'B');
+
+      // Intersection vertices A and B
+      drawPoint(g.A.x, g.A.y, 'A', -16, -15, '#0f172a', 4.5);
+      drawPoint(g.B.x, g.B.y, 'B', -16, 17, '#0f172a', 4.5);
+
+      // Draggable handles on transversal c
+      drawDragHandle(g.p1.x, g.p1.y, 't1_p1', '#2563eb');
+      drawDragHandle(g.p2.x, g.p2.y, 't1_p2', '#2563eb');
+    }
+
+    // ============================================================================
+    // TOPIC 2: TAM GIÁC CÂN VÀ TAM GIÁC ĐỀU
+    // ============================================================================
+    function getTopic2Geometry() {
+      const W = appState.width;
+      const H = appState.height;
+      const cx = W * 0.5;
+      const baseY = H * 0.77;
+
+      if (appState.t2.type === 'equilateral') {
+        const side = appState.t2.eqSide;
+        const h = side * Math.sqrt(3) / 2;
+        const A = { x: cx, y: baseY - h };
+        const B = { x: cx - side / 2, y: baseY };
+        const C = { x: cx + side / 2, y: baseY };
+        const M = { x: cx, y: baseY };
+        return { A, B, C, M, ab: side, ac: side, bc: side, angA: 60, angB: 60, angC: 60 };
+      } else {
+        const bc = appState.t2.baseWidth;
+        const h = appState.t2.height;
+        const A = { x: cx, y: baseY - h };
+        const B = { x: cx - bc / 2, y: baseY };
+        const C = { x: cx + bc / 2, y: baseY };
+        const M = { x: cx, y: baseY };
+        const ab = Math.hypot(bc / 2, h);
+        const angB = Math.round(Math.atan2(h, bc / 2) * 180 / Math.PI);
+        const angA = 180 - 2 * angB;
+        return { A, B, C, M, ab, ac: ab, bc, angA, angB, angC: angB };
+      }
+    }
+
+    function drawTopic2() {
+      const g = getTopic2Geometry();
+      const isEq = appState.t2.type === 'equilateral';
+
+      // Optional auxiliary proof line AM (angle bisector of A)
+      if (appState.t2.showProofLine) {
+        // Tint left triangle ABM and right triangle ACM
+        ctx.save();
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.08)';
+        ctx.beginPath();
+        ctx.moveTo(g.A.x, g.A.y);
+        ctx.lineTo(g.B.x, g.B.y);
+        ctx.lineTo(g.M.x, g.M.y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
+        ctx.beginPath();
+        ctx.moveTo(g.A.x, g.A.y);
+        ctx.lineTo(g.C.x, g.C.y);
+        ctx.lineTo(g.M.x, g.M.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Dashed segment AM
+        drawLine(g.A.x, g.A.y, g.M.x, g.M.y, '#7c3aed', 2.2, [7, 5]);
+        drawPoint(g.M.x, g.M.y, 'M', 0, 18, '#7c3aed', 4);
+
+        // Equal sub-angles BAM and CAM
+        const angAB = Math.atan2(g.B.y - g.A.y, g.B.x - g.A.x);
+        const angAM = Math.atan2(g.M.y - g.A.y, g.M.x - g.A.x);
+        const angAC = Math.atan2(g.C.y - g.A.y, g.C.x - g.A.x);
+        drawAngleArc(g.A.x, g.A.y, angAB, angAM, 34, 'rgba(124, 58, 237, 0.2)', '#7c3aed', 1, false);
+        drawAngleArc(g.A.x, g.A.y, angAM, angAC, 38, 'rgba(124, 58, 237, 0.2)', '#7c3aed', 1, false);
+      }
+
+      // Angle arcs at B, C (and A if equilateral)
+      const angBA = Math.atan2(g.A.y - g.B.y, g.A.x - g.B.x);
+      const angBC = 0;
+      const angCA = Math.atan2(g.A.y - g.C.y, g.A.x - g.C.x);
+      const angCB = Math.PI;
+
+      drawAngleArc(g.B.x, g.B.y, angBA, angBC, 32, 'rgba(5, 150, 105, 0.2)', '#059669', 1, false);
+      drawAngleArc(g.C.x, g.C.y, angCB, angCA, 32, 'rgba(5, 150, 105, 0.2)', '#059669', 1, false);
+
+      if (isEq) {
+        const angAB = Math.atan2(g.B.y - g.A.y, g.B.x - g.A.x);
+        const angAC = Math.atan2(g.C.y - g.A.y, g.C.x - g.A.x);
+        drawAngleArc(g.A.x, g.A.y, angAB, angAC, 32, 'rgba(5, 150, 105, 0.2)', '#059669', 1, false);
+      }
+
+      // Main triangle sides
+      drawLine(g.A.x, g.A.y, g.B.x, g.B.y, '#0f172a', 2.8);
+      drawLine(g.A.x, g.A.y, g.C.x, g.C.y, '#0f172a', 2.8);
+      drawLine(g.B.x, g.B.y, g.C.x, g.C.y, '#0f172a', 2.8);
+
+      // Equal side tick marks
+      drawTickMarks(g.A.x, g.A.y, g.B.x, g.B.y, 1, '#dc2626');
+      drawTickMarks(g.A.x, g.A.y, g.C.x, g.C.y, 1, '#dc2626');
+      if (isEq) {
+        drawTickMarks(g.B.x, g.B.y, g.C.x, g.C.y, 1, '#dc2626');
+      }
+
+      // Degree badges near vertices
+      drawBadgeLabel(g.B.x - 10, g.B.y + 24, `${g.angB}°`, '#ecfdf5', '#047857', '#a7f3d0');
+      drawBadgeLabel(g.C.x + 10, g.C.y + 24, `${g.angC}°`, '#ecfdf5', '#047857', '#a7f3d0');
+      if (!appState.t2.showProofLine) {
+        drawBadgeLabel(g.A.x, g.A.y - 28, `${g.angA}°`, isEq ? '#ecfdf5' : '#eff6ff', isEq ? '#047857' : '#1d4ed8', isEq ? '#a7f3d0' : '#bfdbfe');
+      }
+
+      // Vertices & draggable handles
+      drawPoint(g.A.x, g.A.y, 'A', -16, -12, '#0f172a', 4.5);
+      drawPoint(g.B.x, g.B.y, 'B', -18, 4, '#0f172a', 4.5);
+      drawPoint(g.C.x, g.C.y, 'C', 18, 4, '#0f172a', 4.5);
+
+      drawDragHandle(g.A.x, g.A.y, 't2_A', '#2563eb');
+      drawDragHandle(g.C.x, g.C.y, 't2_C', '#2563eb');
+    }
+
+    // ============================================================================
+    // TOPIC 3: ĐƯỜNG TRUNG TRỰC CỦA ĐOẠN THẲNG
+    // ============================================================================
+    function getTopic3Geometry() {
+      const A = appState.t3.A;
+      const B = appState.t3.B;
+      const I = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+
+      const dx = B.x - A.x;
+      const dy = B.y - A.y;
+      const len = Math.max(1, Math.hypot(dx, dy));
+      // Unit normal vector perpendicular to AB (pointing "up" when A is left, B is right)
+      const nx = dy / len;
+      const ny = -dx / len;
+
+      const M = {
+        x: I.x + nx * appState.t3.mOffset,
+        y: I.y + ny * appState.t3.mOffset
+      };
+
+      const dTop = { x: I.x + nx * 240, y: I.y + ny * 240 };
+      const dBot = { x: I.x - nx * 240, y: I.y - ny * 240 };
+
+      const ma = Math.hypot(M.x - A.x, M.y - A.y);
+      const mb = Math.hypot(M.x - B.x, M.y - B.y);
+      const ab = len;
+
+      return { A, B, I, M, nx, ny, dTop, dBot, ma, mb, ab };
+    }
+
+    function drawTopic3() {
+      const g = getTopic3Geometry();
+
+      // Subtle shaded congruent right triangles MIA and MIB if M is not too close to I
+      if (Math.abs(appState.t3.mOffset) > 15) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.06)';
+        ctx.beginPath();
+        ctx.moveTo(g.M.x, g.M.y);
+        ctx.lineTo(g.I.x, g.I.y);
+        ctx.lineTo(g.A.x, g.A.y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(5, 150, 105, 0.06)';
+        ctx.beginPath();
+        ctx.moveTo(g.M.x, g.M.y);
+        ctx.lineTo(g.I.x, g.I.y);
+        ctx.lineTo(g.B.x, g.B.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Perpendicular bisector line d
+      drawLine(g.dTop.x, g.dTop.y, g.dBot.x, g.dBot.y, '#7c3aed', 2.4);
+      drawPoint(g.dTop.x + 14, g.dTop.y + 12, 'd', 0, 0, '#7c3aed', 0);
+
+      // Right angle symbol at I
+      drawRightAngle(g.I.x, g.I.y, g.dTop.x, g.dTop.y, g.B.x, g.B.y, 14, '#dc2626');
+
+      // Segment AB
+      drawLine(g.A.x, g.A.y, g.B.x, g.B.y, '#0f172a', 3);
+
+      // Equal tick marks on IA and IB
+      drawTickMarks(g.I.x, g.I.y, g.A.x, g.A.y, 1, '#059669');
+      drawTickMarks(g.I.x, g.I.y, g.B.x, g.B.y, 1, '#059669');
+
+      // Dashed segments MA and MB
+      drawLine(g.M.x, g.M.y, g.A.x, g.A.y, '#2563eb', 2.4, [7, 5]);
+      drawLine(g.M.x, g.M.y, g.B.x, g.B.y, '#2563eb', 2.4, [7, 5]);
+
+      // Double equal tick marks on MA and MB
+      drawTickMarks(g.M.x, g.M.y, g.A.x, g.A.y, 2, '#dc2626');
+      drawTickMarks(g.M.x, g.M.y, g.B.x, g.B.y, 2, '#dc2626');
+
+      // Live length badges on MA and MB
+      const midMA = { x: (g.M.x + g.A.x) / 2 - 36, y: (g.M.y + g.A.y) / 2 };
+      const midMB = { x: (g.M.x + g.B.x) / 2 + 36, y: (g.M.y + g.B.y) / 2 };
+      drawBadgeLabel(midMA.x, midMA.y, `MA = ${toCm(g.ma)} cm`, '#eff6ff', '#1d4ed8', '#bfdbfe');
+      drawBadgeLabel(midMB.x, midMB.y, `MB = ${toCm(g.mb)} cm`, '#eff6ff', '#1d4ed8', '#bfdbfe');
+
+      // Points A, B, I, M
+      drawPoint(g.I.x, g.I.y, 'I', -14, 16, '#0f172a', 4);
+      drawPoint(g.A.x, g.A.y, 'A', -16, 16, '#0f172a', 4.5);
+      drawPoint(g.B.x, g.B.y, 'B', 16, 16, '#0f172a', 4.5);
+      drawPoint(g.M.x, g.M.y, 'M', 18, -10, '#7c3aed', 5);
+
+      // Drag handles for A, B, M
+      drawDragHandle(g.A.x, g.A.y, 't3_A', '#0f172a');
+      drawDragHandle(g.B.x, g.B.y, 't3_B', '#0f172a');
+      drawDragHandle(g.M.x, g.M.y, 't3_M', '#7c3aed');
+    }
+
+    // ============================================================================
+    // TOPIC 4: TIA PHÂN GIÁC CỦA MỘT GÓC
+    // ============================================================================
+    function getTopic4Geometry() {
+      const O = appState.t4.O;
+      const rayLen = Math.min(appState.width * 0.68, 430);
+      const radBase = appState.t4.baseAngleDeg * Math.PI / 180;
+      const radSpread = appState.t4.angleDeg * Math.PI / 180;
+
+      // Ox is bottom-right ray, Oy is upper ray (counterclockwise in math, so negative Y in canvas)
+      const angX = radBase;
+      const angY = radBase - radSpread;
+      const angZ = radBase - radSpread / 2;
+
+      const X = { x: O.x + Math.cos(angX) * rayLen, y: O.y + Math.sin(angX) * rayLen };
+      const Y = { x: O.x + Math.cos(angY) * rayLen, y: O.y + Math.sin(angY) * rayLen };
+      const Z = { x: O.x + Math.cos(angZ) * (rayLen + 20), y: O.y + Math.sin(angZ) * (rayLen + 20) };
+
+      // Point M on Oz
+      const mDist = Math.min(appState.t4.mDist, rayLen - 35);
+      const M = { x: O.x + Math.cos(angZ) * mDist, y: O.y + Math.sin(angZ) * mDist };
+
+      // Orthogonal projections H onto line Ox and K onto line Oy
+      const ux = Math.cos(angX), uy = Math.sin(angX);
+      const tH = (M.x - O.x) * ux + (M.y - O.y) * uy;
+      const H = { x: O.x + tH * ux, y: O.y + tH * uy };
+
+      const vx = Math.cos(angY), vy = Math.sin(angY);
+      const tK = (M.x - O.x) * vx + (M.y - O.y) * vy;
+      const K = { x: O.x + tK * vx, y: O.y + tK * vy };
+
+      const distMH = Math.hypot(M.x - H.x, M.y - H.y);
+
+      return {
+        O, X, Y, Z, M, H, K,
+        angX, angY, angZ,
+        rayLen, mDist, tH, tK, distMH,
+        halfDeg: (appState.t4.angleDeg / 2).toFixed(1).replace('.0', '')
+      };
+    }
+
+    function drawTopic4() {
+      const g = getTopic4Geometry();
+
+      // Equal angle sectors xOz and zOy
+      drawAngleArc(g.O.x, g.O.y, g.angZ, g.angX, 46, 'rgba(37, 99, 235, 0.18)', '#2563eb', 1, false);
+      drawAngleArc(g.O.x, g.O.y, g.angY, g.angZ, 52, 'rgba(5, 150, 105, 0.18)', '#059669', 1, false);
+
+      // Rays Ox and Oy
+      drawLine(g.O.x, g.O.y, g.X.x, g.X.y, '#0f172a', 2.8);
+      drawLine(g.O.x, g.O.y, g.Y.x, g.Y.y, '#0f172a', 2.8);
+
+      // Bisector ray Oz
+      drawLine(g.O.x, g.O.y, g.Z.x, g.Z.y, '#dc2626', 2.5, [8, 4]);
+
+      // Ray labels x, y, z
+      drawPoint(g.X.x + 14, g.X.y + 4, 'x', 0, 0, '#0f172a', 0);
+      drawPoint(g.Y.x + 12, g.Y.y - 10, 'y', 0, 0, '#0f172a', 0);
+      drawPoint(g.Z.x + 14, g.Z.y - 4, 'z', 0, 0, '#dc2626', 0);
+
+      // Optional Property: Point M on Oz with perpendiculars MH ⊥ Ox, MK ⊥ Oy
+      if (appState.t4.showPointProp) {
+        // If angle is obtuse (>90°), projections H and K fall on opposite rays; draw dashed ray extensions
+        if (g.tH < 0) {
+          drawLine(g.O.x, g.O.y, g.H.x - Math.cos(g.angX) * 20, g.H.y - Math.sin(g.angX) * 20, '#94a3b8', 1.6, [4, 4]);
+        }
+        if (g.tK < 0) {
+          drawLine(g.O.x, g.O.y, g.K.x - Math.cos(g.angY) * 20, g.K.y - Math.sin(g.angY) * 20, '#94a3b8', 1.6, [4, 4]);
+        }
+
+        drawLine(g.M.x, g.M.y, g.H.x, g.H.y, '#2563eb', 2.2, [6, 4]);
+        drawLine(g.M.x, g.M.y, g.K.x, g.K.y, '#059669', 2.2, [6, 4]);
+
+        drawRightAngle(g.H.x, g.H.y, g.O.x, g.O.y, g.M.x, g.M.y, 12, '#dc2626');
+        drawRightAngle(g.K.x, g.K.y, g.O.x, g.O.y, g.M.x, g.M.y, 12, '#dc2626');
+
+        drawTickMarks(g.M.x, g.M.y, g.H.x, g.H.y, 2, '#dc2626');
+        drawTickMarks(g.M.x, g.M.y, g.K.x, g.K.y, 2, '#dc2626');
+
+        drawPoint(g.H.x, g.H.y, 'H', 4, 18, '#2563eb', 4);
+        drawPoint(g.K.x, g.K.y, 'K', -12, -14, '#059669', 4);
+        drawPoint(g.M.x, g.M.y, 'M', 14, -14, '#dc2626', 4.5);
+
+        drawBadgeLabel((g.M.x + g.H.x) / 2 + 44, (g.M.y + g.H.y) / 2, `MH = ${toCm(g.distMH)} cm`, '#eff6ff', '#1d4ed8', '#bfdbfe');
+        drawBadgeLabel((g.M.x + g.K.x) / 2 - 44, (g.M.y + g.K.y) / 2 - 8, `MK = ${toCm(g.distMH)} cm`, '#ecfdf5', '#047857', '#a7f3d0');
+
+        drawDragHandle(g.M.x, g.M.y, 't4_M', '#dc2626');
+      }
+
+      // Angle measurement labels
+      const midAng1 = (g.angX + g.angZ) / 2;
+      const midAng2 = (g.angY + g.angZ) / 2;
+      drawBadgeLabel(g.O.x + Math.cos(midAng1) * 86, g.O.y + Math.sin(midAng1) * 86, `${g.halfDeg}°`, '#eff6ff', '#1d4ed8', '#bfdbfe');
+      drawBadgeLabel(g.O.x + Math.cos(midAng2) * 86, g.O.y + Math.sin(midAng2) * 86, `${g.halfDeg}°`, '#ecfdf5', '#047857', '#a7f3d0');
+
+      drawPoint(g.O.x, g.O.y, 'O', -16, 4, '#0f172a', 5);
+      drawDragHandle(g.Y.x, g.Y.y, 't4_Y', '#2563eb');
+    }
+
+    // ============================================================================
+    // TOPIC 5: CÁC TRƯỜNG HỢP BẰNG NHAU CỦA TAM GIÁC VUÔNG
+    // ============================================================================
+    function drawSingleRightTriangle(A, B, C, labels, caseIdx, isGhost = false) {
+      const alpha = isGhost ? 0.85 : 1;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      // Subtle fill
+      ctx.fillStyle = isGhost ? 'rgba(124, 58, 237, 0.08)' : 'rgba(37, 99, 235, 0.05)';
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(B.x, B.y);
+      ctx.lineTo(C.x, C.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // Right angle at A
+      drawRightAngle(A.x, A.y, B.x, B.y, C.x, C.y, 14, '#dc2626');
+
+      // Angle arcs according to case
+      const angBA = Math.atan2(A.y - B.y, A.x - B.x);
+      const angBC = Math.atan2(C.y - B.y, C.x - B.x);
+      const angCA = Math.atan2(A.y - C.y, A.x - C.x);
+      const angCB = Math.atan2(B.y - C.y, B.x - C.x);
+
+      if (caseIdx === 1 || caseIdx === 2) {
+        // B = B' highlighted
+        drawAngleArc(B.x, B.y, angBA, angBC, 28, 'rgba(5, 150, 105, 0.22)', '#059669', 1, false);
+      }
+      if (caseIdx === 2) {
+        // Derived complementary angle C = C' shown in lighter amber
+        drawAngleArc(C.x, C.y, angCB, angCA, 28, 'rgba(217, 119, 6, 0.18)', '#d97706', 2, true);
+      }
+
+      // Sides
+      const strokeCol = isGhost ? '#7c3aed' : '#0f172a';
+      drawLine(A.x, A.y, B.x, B.y, strokeCol, 2.7);
+      drawLine(A.x, A.y, C.x, C.y, strokeCol, 2.7);
+      drawLine(B.x, B.y, C.x, C.y, strokeCol, 2.7);
+
+      // Equal tick marks according to case
+      if (caseIdx === 0) {
+        // 2 cạnh góc vuông: AB = A'B' (1 tick), AC = A'C' (2 ticks)
+        drawTickMarks(A.x, A.y, B.x, B.y, 1, '#dc2626');
+        drawTickMarks(A.x, A.y, C.x, C.y, 2, '#2563eb');
+      } else if (caseIdx === 1) {
+        // Cạnh góc vuông - góc nhọn kề: AB = A'B' (1 tick)
+        drawTickMarks(A.x, A.y, B.x, B.y, 1, '#dc2626');
+      } else if (caseIdx === 2) {
+        // Cạnh huyền - góc nhọn: BC = B'C' (1 tick)
+        drawTickMarks(B.x, B.y, C.x, C.y, 1, '#dc2626');
+      } else if (caseIdx === 3) {
+        // Cạnh huyền - cạnh góc vuông: AB = A'B' (1 tick), BC = B'C' (2 ticks)
+        drawTickMarks(A.x, A.y, B.x, B.y, 1, '#dc2626');
+        drawTickMarks(B.x, B.y, C.x, C.y, 2, '#2563eb');
+      }
+
+      // Vertex labels
+      drawPoint(A.x, A.y, labels[0], -15, 14, strokeCol, 4.2);
+      drawPoint(B.x, B.y, labels[1], -14, -14, strokeCol, 4.2);
+      drawPoint(C.x, C.y, labels[2], 16, 14, strokeCol, 4.2);
+
+      ctx.restore();
+    }
+
+    function drawTopic5() {
+      const W = appState.width;
+      const H = appState.height;
+      const ab = appState.t5.legAB;
+      const ac = appState.t5.legAC;
+      const caseIdx = appState.t5.caseIndex;
+
+      // Left triangle ABC
+      const baseY = H * 0.74;
+      const leftAx = Math.max(60, W * 0.14);
+      const A = { x: leftAx, y: baseY };
+      const B = { x: leftAx, y: baseY - ab };
+      const C = { x: leftAx + ac, y: baseY };
+
+      // Right triangle A'B'C' initial position
+      const rightAxStart = Math.max(leftAx + ac + 75, W * 0.56);
+      const p = appState.t5.overlayProgress; // 0 -> 1
+      const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+      const curAx = rightAxStart + (leftAx - rightAxStart) * ease;
+      const A2 = { x: curAx, y: baseY };
+      const B2 = { x: curAx, y: baseY - ab };
+      const C2 = { x: curAx + ac, y: baseY };
+
+      // Special Pedagogical Visualization for Case 4 (Cạnh huyền - Cạnh góc vuông):
+      // Attach A'B'C' back-to-back along equal leg AB so C, A, C'' become collinear, forming isosceles △BCC''!
+      if (caseIdx === 3 && appState.t5.showBackToBack) {
+        const mergeCx = Math.max(W * 0.5, ac + 50);
+        const mA = { x: mergeCx, y: baseY };
+        const mB = { x: mergeCx, y: baseY - ab };
+        const mC = { x: mergeCx + ac, y: baseY };
+        const mC2 = { x: mergeCx - ac, y: baseY }; // Flipped across AB!
+
+        // Draw isosceles triangle BCC''
+        ctx.save();
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.10)';
+        ctx.beginPath();
+        ctx.moveTo(mB.x, mB.y);
+        ctx.lineTo(mC.x, mC.y);
+        ctx.lineTo(mC2.x, mC2.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Shared altitude/leg AB
+        drawLine(mB.x, mB.y, mA.x, mA.y, '#dc2626', 2.4, [6, 4]);
+        drawTickMarks(mB.x, mB.y, mA.x, mA.y, 1, '#dc2626');
+
+        // Two right angles at A summing to 180°
+        drawRightAngle(mA.x, mA.y, mB.x, mB.y, mC.x, mC.y, 13, '#dc2626');
+        drawRightAngle(mA.x, mA.y, mB.x, mB.y, mC2.x, mC2.y, 13, '#dc2626');
+
+        // Collinear base C'' - A - C
+        drawLine(mC2.x, mC2.y, mC.x, mC.y, '#0f172a', 2.8);
+
+        // Two equal hypotenuses BC = BC'' -> Isosceles triangle!
+        drawLine(mB.x, mB.y, mC.x, mC.y, '#2563eb', 3);
+        drawLine(mB.x, mB.y, mC2.x, mC2.y, '#2563eb', 3);
+        drawTickMarks(mB.x, mB.y, mC.x, mC.y, 2, '#2563eb');
+        drawTickMarks(mB.x, mB.y, mC2.x, mC2.y, 2, '#2563eb');
+
+        // Equal base angles at C and C''
+        const angCB = Math.atan2(mB.y - mC.y, mB.x - mC.x);
+        const angC2B = Math.atan2(mB.y - mC2.y, mB.x - mC2.x);
+        drawAngleArc(mC.x, mC.y, Math.PI, angCB, 30, 'rgba(5, 150, 105, 0.22)', '#059669', 1, false);
+        drawAngleArc(mC2.x, mC2.y, angC2B, 0, 30, 'rgba(5, 150, 105, 0.22)', '#059669', 1, false);
+
+        drawPoint(mA.x, mA.y, 'A ≡ A\'', 0, 18, '#0f172a', 4.5);
+        drawPoint(mB.x, mB.y, 'B ≡ B\'', 0, -16, '#0f172a', 4.5);
+        drawPoint(mC.x, mC.y, 'C', 16, 12, '#0f172a', 4.5);
+        drawPoint(mC2.x, mC2.y, 'C\'', -16, 12, '#7c3aed', 4.5);
+
+        drawBadgeLabel(mergeCx, 36, 'Ghép sát cạnh AB = A\'B\' ⇒ C\', A, C thẳng hàng (90° + 90° = 180°) ⇒ △BCC\' cân tại B!', '#fef3c7', '#92400e', '#fcd34d');
+        return;
+      }
+
+      // Normal side-by-side view (with optional translation overlay animation)
+      drawSingleRightTriangle(A, B, C, ['A', 'B', 'C'], caseIdx, false);
+      drawSingleRightTriangle(A2, B2, C2, p > 0.92 ? ['', '', ''] : ['A\'', 'B\'', 'C\''], caseIdx, true);
+
+      if (p > 0.92) {
+        drawBadgeLabel(leftAx + ac / 2, baseY + 34, '△A\'B\'C\' chồng khít hoàn toàn lên △ABC!', '#ecfdf5', '#047857', '#6ee7b7');
+      }
+    }
+
+    // ============================================================================
+    // MASTER RENDER LOOP
+    // ============================================================================
+    function render() {
+      ctx.clearRect(0, 0, appState.width, appState.height);
+      drawGrid();
+
+      switch (appState.activeTab) {
+        case 0: drawTopic1(); break;
+        case 1: drawTopic2(); break;
+        case 2: drawTopic3(); break;
+        case 3: drawTopic4(); break;
+        case 4: drawTopic5(); break;
+      }
+    }
+
+    // Animation loop for Topic 5 superimposition
+    function stepAnimation() {
+      if (appState.activeTab === 4 && appState.t5.isOverlaying) {
+        appState.t5.overlayProgress += 0.025;
+        if (appState.t5.overlayProgress >= 1) {
+          appState.t5.overlayProgress = 1;
+          appState.t5.isOverlaying = false;
+        }
+        render();
+        if (appState.t5.isOverlaying) {
+          requestAnimationFrame(stepAnimation);
+        }
+      }
+    }
+
+    // ============================================================================
+    // INTERACTIVE POINTER (MOUSE & TOUCH) HANDLING
+    // ============================================================================
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    function getActiveHandles() {
+      const tab = appState.activeTab;
+      if (tab === 0) {
+        return [
+          { id: 't1_p1', x: appState.t1.handle1.x, y: appState.t1.handle1.y },
+          { id: 't1_p2', x: appState.t1.handle2.x, y: appState.t1.handle2.y }
+        ];
+      }
+      if (tab === 1) {
+        const g = getTopic2Geometry();
+        return [
+          { id: 't2_A', x: g.A.x, y: g.A.y },
+          { id: 't2_C', x: g.C.x, y: g.C.y }
+        ];
+      }
+      if (tab === 2) {
+        const g = getTopic3Geometry();
+        return [
+          { id: 't3_M', x: g.M.x, y: g.M.y },
+          { id: 't3_A', x: g.A.x, y: g.A.y },
+          { id: 't3_B', x: g.B.x, y: g.B.y }
+        ];
+      }
+      if (tab === 3) {
+        const g = getTopic4Geometry();
+        const list = [{ id: 't4_Y', x: g.Y.x, y: g.Y.y }];
+        if (appState.t4.showPointProp) {
+          list.unshift({ id: 't4_M', x: g.M.x, y: g.M.y });
+        }
+        return list;
+      }
+      return [];
+    }
+
+    function hitTestHandle(pos) {
+      const handles = getActiveHandles();
+      const hitRadius = 24;
+      for (const h of handles) {
+        if (Math.hypot(pos.x - h.x, pos.y - h.y) <= hitRadius) {
+          return h.id;
+        }
+      }
+      return null;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const pos = getPointerPos(e);
+      const hit = hitTestHandle(pos);
+      if (hit) {
+        appState.dragging = { handleId: hit };
+        canvas.setPointerCapture(e.pointerId);
+        render();
+      }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const pos = getPointerPos(e);
+      if (!appState.dragging) {
+        const hit = hitTestHandle(pos);
+        if (hit !== appState.hoveredHandle) {
+          appState.hoveredHandle = hit;
+          canvasWrapper.style.cursor = hit ? 'grab' : 'default';
+          render();
+        }
+        return;
+      }
+
+      canvasWrapper.style.cursor = 'grabbing';
+      const id = appState.dragging.handleId;
+      const W = appState.width;
+      const H = appState.height;
+
+      if (id === 't1_p1' || id === 't1_p2') {
+        const clampedX = Math.max(90, Math.min(W - 90, pos.x));
+        const clampedY = Math.max(40, Math.min(H - 40, pos.y));
+        if (id === 't1_p1') {
+          appState.t1.handle1.x = clampedX;
+          appState.t1.handle1.y = Math.min(H * 0.42, clampedY);
+        } else {
+          appState.t1.handle2.x = clampedX;
+          appState.t1.handle2.y = Math.max(H * 0.58, clampedY);
+        }
+        updatePedagogyLiveValues();
+      } else if (id === 't2_A') {
+        const baseY = H * 0.77;
+        if (appState.t2.type === 'isosceles') {
+          appState.t2.height = Math.max(90, Math.min(baseY - 45, baseY - pos.y));
+          const sliderH = document.getElementById('sliderT2Height');
+          if (sliderH) sliderH.value = Math.round(appState.t2.height);
+        } else {
+          const h = Math.max(100, Math.min(baseY - 45, baseY - pos.y));
+          appState.t2.eqSide = Math.round(h * 2 / Math.sqrt(3));
+          const sliderEq = document.getElementById('sliderT2EqSide');
+          if (sliderEq) sliderEq.value = appState.t2.eqSide;
+        }
+        updatePedagogyLiveValues();
+      } else if (id === 't2_C') {
+        const cx = W * 0.5;
+        const halfBase = Math.max(60, Math.min(W * 0.42, pos.x - cx));
+        if (appState.t2.type === 'isosceles') {
+          appState.t2.baseWidth = Math.round(halfBase * 2);
+          const sliderB = document.getElementById('sliderT2Base');
+          if (sliderB) sliderB.value = appState.t2.baseWidth;
+        } else {
+          appState.t2.eqSide = Math.round(halfBase * 2);
+          const sliderEq = document.getElementById('sliderT2EqSide');
+          if (sliderEq) sliderEq.value = appState.t2.eqSide;
+        }
+        updatePedagogyLiveValues();
+      } else if (id === 't3_M') {
+        const g = getTopic3Geometry();
+        // Project pointer onto normal vector passing through I
+        const proj = (pos.x - g.I.x) * g.nx + (pos.y - g.I.y) * g.ny;
+        appState.t3.mOffset = Math.max(-200, Math.min(200, proj));
+        const sliderM = document.getElementById('sliderT3M');
+        if (sliderM) sliderM.value = Math.round(appState.t3.mOffset);
+        updatePedagogyLiveValues();
+      } else if (id === 't3_A') {
+        appState.t3.A.x = Math.max(55, Math.min(appState.t3.B.x - 80, pos.x));
+        appState.t3.A.y = Math.max(90, Math.min(H - 70, pos.y));
+        updatePedagogyLiveValues();
+      } else if (id === 't3_B') {
+        appState.t3.B.x = Math.max(appState.t3.A.x + 80, Math.min(W - 55, pos.x));
+        appState.t3.B.y = Math.max(90, Math.min(H - 70, pos.y));
+        updatePedagogyLiveValues();
+      } else if (id === 't4_Y') {
+        const O = appState.t4.O;
+        const angClick = Math.atan2(pos.y - O.y, pos.x - O.x) * 180 / Math.PI;
+        let diff = appState.t4.baseAngleDeg - angClick;
+        while (diff < -180) diff += 360;
+        while (diff > 180) diff -= 360;
+        appState.t4.angleDeg = Math.round(Math.max(20, Math.min(160, diff)));
+        const sliderAng = document.getElementById('sliderT4Angle');
+        if (sliderAng) sliderAng.value = appState.t4.angleDeg;
+        updatePedagogyLiveValues();
+      } else if (id === 't4_M') {
+        const g = getTopic4Geometry();
+        const ux = Math.cos(g.angZ);
+        const uy = Math.sin(g.angZ);
+        const proj = (pos.x - g.O.x) * ux + (pos.y - g.O.y) * uy;
+        appState.t4.mDist = Math.max(70, Math.min(g.rayLen - 35, proj));
+        updatePedagogyLiveValues();
+      }
+
+      render();
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (appState.dragging) {
+        appState.dragging = null;
+        canvasWrapper.style.cursor = appState.hoveredHandle ? 'grab' : 'default';
+        render();
+      }
+    });
+
+    // ============================================================================
+    // UI CONTROLS & PEDAGOGICAL PANEL BUILDERS PER TOPIC
+    // ============================================================================
+    function buildTopicUI() {
+      const tab = appState.activeTab;
+
+      // Update active tab styling
+      document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+        const badge = btn.querySelector('.tab-badge');
+        if (idx === tab) {
+          btn.className = 'tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-semibold transition border bg-blue-600 text-white border-blue-600 shadow-sm';
+          badge.className = 'w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 tab-badge bg-white text-blue-700';
+        } else {
+          btn.className = 'tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs sm:text-sm font-semibold transition border bg-white text-slate-700 border-slate-200 hover:bg-slate-100';
+          badge.className = 'w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 tab-badge bg-slate-100 text-slate-600';
+        }
+      });
+
+      if (tab === 0) {
+        canvasTitle.textContent = '1. Hai đường thẳng song song (Góc so le trong & Đồng vị)';
+        canvasHint.textContent = 'Kéo thả 2 điểm tròn trên đường thẳng c để xoay & tịnh tiến';
+
+        canvasControls.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-semibold text-slate-600 mr-1">Chế độ kí hiệu góc:</span>
+              <button data-t1mode="alternate" class="t1-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Góc so le trong</button>
+              <button data-t1mode="corresponding" class="t1-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Góc đồng vị</button>
+              <button data-t1mode="all" class="t1-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Tất cả các góc</button>
+            </div>
+            <div class="flex items-center gap-2.5 min-w-[220px]">
+              <label for="sliderT1Gap" class="text-xs font-semibold text-slate-600 whitespace-nowrap">Khoảng cách a, b:</label>
+              <input id="sliderT1Gap" type="range" min="110" max="240" value="${appState.t1.lineGap}" class="w-full" />
+            </div>
+          </div>
+        `;
+
+        document.querySelectorAll('.t1-mode-btn').forEach(btn => {
+          const m = btn.dataset.t1mode;
+          if (m === appState.t1.mode) {
+            btn.className = 't1-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-blue-600 text-white border-blue-600 shadow-2xs';
+          } else {
+            btn.className = 't1-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+          }
+          btn.addEventListener('click', () => {
+            appState.t1.mode = m;
+            buildTopicUI();
+            render();
+          });
+        });
+
+        document.getElementById('sliderT1Gap').addEventListener('input', (e) => {
+          appState.t1.lineGap = Number(e.target.value);
+          updatePedagogyLiveValues();
+          render();
+        });
+
+        pedagogyContent.innerHTML = `
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 border-b border-slate-200">
+              Tính chất hai đường thẳng song song (GT – KL)
+            </div>
+            <div class="grid grid-cols-2 divide-x divide-slate-200 text-xs sm:text-sm">
+              <div class="p-3 bg-white">
+                <div class="font-bold text-blue-700 mb-1">Giả thiết (GT)</div>
+                <p class="text-slate-700 leading-relaxed">• Đường thẳng <strong>a ∥ b</strong><br>• Đường thẳng <strong>c</strong> cắt <strong>a</strong> tại <strong>A</strong>, cắt <strong>b</strong> tại <strong>B</strong></p>
+              </div>
+              <div class="p-3 bg-white">
+                <div class="font-bold text-emerald-700 mb-1">Kết luận (KL)</div>
+                <p class="text-slate-700 leading-relaxed">
+                  • So le trong: <strong>∠A₃ = ∠B₁</strong>; <strong>∠A₄ = ∠B₂</strong><br>
+                  • Đồng vị: <strong>∠A₁ = ∠B₁</strong>; <strong>∠A₂ = ∠B₂</strong>; <strong>∠A₃ = ∠B₃</strong>; <strong>∠A₄ = ∠B₄</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-800 mb-2">Số đo góc trực tiếp (Thời gian thực)</div>
+            <div id="t1LiveAngles" class="grid grid-cols-2 gap-2 text-xs sm:text-sm"></div>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 inline-flex items-center justify-center text-xs font-bold">!</span>
+              Mẹo ghi nhớ &amp; Vận dụng trong chứng minh
+            </h4>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <p><strong>1. Dấu hiệu nhận dạng vị trí góc:</strong></p>
+              <ul class="list-disc pl-5 space-y-1 text-slate-600">
+                <li><strong>Góc so le trong (chữ Z):</strong> Nằm <em>bên trong</em> hai đường thẳng <em>a, b</em> và ở <em>hai phía</em> khác nhau của cát tuyến <em>c</em> (∠A₃ và ∠B₁; ∠A₄ và ∠B₂).</li>
+                <li><strong>Góc đồng vị (chữ F):</strong> Nằm ở <em>cùng một phía</em> của cát tuyến <em>c</em> và cùng phía trên (hoặc cùng phía dưới) đối với <em>a</em> và <em>b</em>.</li>
+              </ul>
+              <p class="pt-1"><strong>2. Chiều suy luận ngược (Dấu hiệu nhận biết):</strong> Khi chứng minh hình học, nếu chỉ ra được <em>một cặp góc so le trong bằng nhau</em> hoặc <em>một cặp góc đồng vị bằng nhau</em> thì kết luận ngay <strong>a ∥ b</strong>.</p>
+            </div>
+          </div>
+        `;
+        updatePedagogyLiveValues();
+
+      } else if (tab === 1) {
+        canvasTitle.textContent = '2. Tam giác cân và Tam giác đều';
+        canvasHint.textContent = 'Kéo thả đỉnh A hoặc C để thay đổi kích thước tam giác';
+
+        const isEq = appState.t2.type === 'equilateral';
+        canvasControls.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5">
+              <button data-t2type="isosceles" class="t2-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Tam giác cân (AB = AC)</button>
+              <button data-t2type="equilateral" class="t2-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Tam giác đều (3 cạnh bằng nhau)</button>
+            </div>
+            <button id="btnT2Proof" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${appState.t2.showProofLine ? 'bg-purple-600 text-white border-purple-600' : 'bg-white text-purple-700 border-purple-300 hover:bg-purple-50'}">
+              ${appState.t2.showProofLine ? '✓ Đang hiện đường phụ AM' : '+ Bật đường phụ chứng minh (AM)'}
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            ${!isEq ? `
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-semibold text-slate-600 whitespace-nowrap">Cạnh đáy BC:</label>
+                <input id="sliderT2Base" type="range" min="130" max="380" value="${appState.t2.baseWidth}" class="w-full" />
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-semibold text-slate-600 whitespace-nowrap">Chiều cao:</label>
+                <input id="sliderT2Height" type="range" min="100" max="310" value="${appState.t2.height}" class="w-full" />
+              </div>
+            ` : `
+              <div class="sm:col-span-2 flex items-center gap-2">
+                <label class="text-xs font-semibold text-slate-600 whitespace-nowrap">Độ dài cạnh tam giác đều:</label>
+                <input id="sliderT2EqSide" type="range" min="140" max="330" value="${appState.t2.eqSide}" class="w-full" />
+              </div>
+            `}
+          </div>
+        `;
+
+        document.querySelectorAll('.t2-type-btn').forEach(btn => {
+          const t = btn.dataset.t2type;
+          if (t === appState.t2.type) {
+            btn.className = 't2-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-blue-600 text-white border-blue-600 shadow-2xs';
+          } else {
+            btn.className = 't2-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+          }
+          btn.addEventListener('click', () => {
+            appState.t2.type = t;
+            buildTopicUI();
+            render();
+          });
+        });
+
+        document.getElementById('btnT2Proof').addEventListener('click', () => {
+          appState.t2.showProofLine = !appState.t2.showProofLine;
+          buildTopicUI();
+          render();
+        });
+
+        if (!isEq) {
+          document.getElementById('sliderT2Base').addEventListener('input', (e) => {
+            appState.t2.baseWidth = Number(e.target.value);
+            updatePedagogyLiveValues();
+            render();
+          });
+          document.getElementById('sliderT2Height').addEventListener('input', (e) => {
+            appState.t2.height = Number(e.target.value);
+            updatePedagogyLiveValues();
+            render();
+          });
+        } else {
+          document.getElementById('sliderT2EqSide').addEventListener('input', (e) => {
+            appState.t2.eqSide = Number(e.target.value);
+            updatePedagogyLiveValues();
+            render();
+          });
+        }
+
+        pedagogyContent.innerHTML = `
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 border-b border-slate-200">
+              ${isEq ? 'Tính chất Tam giác đều (GT – KL)' : 'Tính chất Tam giác cân (GT – KL)'}
+            </div>
+            <div class="grid grid-cols-2 divide-x divide-slate-200 text-xs sm:text-sm">
+              <div class="p-3 bg-white">
+                <div class="font-bold text-blue-700 mb-1">Giả thiết (GT)</div>
+                <p class="text-slate-700">${isEq ? '△ABC đều<br>(AB = BC = CA)' : '△ABC cân tại A<br>(AB = AC)'}</p>
+              </div>
+              <div class="p-3 bg-white">
+                <div class="font-bold text-emerald-700 mb-1">Kết luận (KL)</div>
+                <p class="text-slate-700">${isEq ? '<strong>∠A = ∠B = ∠C = 60°</strong>' : 'Hai góc ở đáy bằng nhau:<br><strong>∠B = ∠C</strong>'}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">Kích thước &amp; Số đo góc hiện tại</div>
+            <div id="t2LiveStats" class="grid grid-cols-2 gap-2 text-xs sm:text-sm"></div>
+          </div>
+
+          <div class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <h4 class="font-bold text-slate-900">Tại sao hai góc ở đáy bằng nhau? (Hướng dẫn chứng minh)</h4>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <p>• Kẻ tia phân giác <strong>AM</strong> của góc <strong>BAC</strong> (<em>M ∈ BC</em>).</p>
+              <p>• Xét <strong>△ABM</strong> và <strong>△ACM</strong> có:</p>
+              <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                <li><strong>AB = AC</strong> (giả thiết △ABC cân tại A)</li>
+                <li><strong>∠BAM = ∠CAM</strong> (vì AM là tia phân giác của ∠BAC)</li>
+                <li><strong>AM</strong> là cạnh chung</li>
+              </ul>
+              <p>⇒ <strong>△ABM = △ACM</strong> (c.g.c) ⇒ <strong>∠B = ∠C</strong> (hai góc tương ứng).</p>
+              ${isEq ? `<p class="pt-1 text-emerald-800 font-medium">• Với <strong>tam giác đều</strong>: Cân tại A ⇒ ∠B = ∠C; Cân tại B ⇒ ∠A = ∠C. Vậy <strong>∠A = ∠B = ∠C = 180° : 3 = 60°</strong>.</p>` : ''}
+            </div>
+          </div>
+        `;
+        updatePedagogyLiveValues();
+
+      } else if (tab === 2) {
+        canvasTitle.textContent = '3. Đường trung trực của một đoạn thẳng';
+        canvasHint.textContent = 'Kéo thả điểm M trượt dọc theo đường trung trực d (hoặc kéo A, B)';
+
+        canvasControls.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 flex-1 min-w-[240px]">
+              <label for="sliderT3M" class="text-xs font-semibold text-purple-700 whitespace-nowrap">Vị trí điểm M trên đường trung trực d:</label>
+              <input id="sliderT3M" type="range" min="-190" max="190" value="${Math.round(appState.t3.mOffset)}" class="w-full" />
+            </div>
+            <button id="btnT3ToMidpoint" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition">
+              Đưa M trùng trung điểm I
+            </button>
+          </div>
+        `;
+
+        document.getElementById('sliderT3M').addEventListener('input', (e) => {
+          appState.t3.mOffset = Number(e.target.value);
+          updatePedagogyLiveValues();
+          render();
+        });
+
+        document.getElementById('btnT3ToMidpoint').addEventListener('click', () => {
+          appState.t3.mOffset = 0;
+          document.getElementById('sliderT3M').value = 0;
+          updatePedagogyLiveValues();
+          render();
+        });
+
+        pedagogyContent.innerHTML = `
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 border-b border-slate-200">
+              Định lí thuận về đường trung trực (GT – KL)
+            </div>
+            <div class="grid grid-cols-2 divide-x divide-slate-200 text-xs sm:text-sm">
+              <div class="p-3 bg-white">
+                <div class="font-bold text-blue-700 mb-1">Giả thiết (GT)</div>
+                <p class="text-slate-700">• <strong>d</strong> là đường trung trực của đoạn thẳng <strong>AB</strong> tại <strong>I</strong><br>• Điểm <strong>M ∈ d</strong></p>
+              </div>
+              <div class="p-3 bg-white">
+                <div class="font-bold text-emerald-700 mb-1">Kết luận (KL)</div>
+                <p class="text-slate-700">M cách đều hai đầu mút A và B:<br><strong>MA = MB</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-purple-50/70 border border-purple-200 p-3.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-purple-800 mb-2">Khoảng cách đo trực tiếp trên hình</div>
+            <div id="t3LiveDistances" class="grid grid-cols-3 gap-2 text-xs sm:text-sm"></div>
+          </div>
+
+          <div class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <h4 class="font-bold text-slate-900">Chứng minh chi tiết (MA = MB)</h4>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <p>• <strong>Trường hợp 1:</strong> Nếu <em>M ≡ I</em> (M trùng trung điểm I của AB) thì hiển nhiên <strong>MA = IA = IB = MB</strong>.</p>
+              <p>• <strong>Trường hợp 2:</strong> Nếu <em>M ∉ AB</em>. Xét hai tam giác vuông <strong>△MIA</strong> và <strong>△MIB</strong> có:</p>
+              <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                <li><strong>IA = IB</strong> (vì I là trung điểm của đoạn thẳng AB)</li>
+                <li><strong>∠MIA = ∠MIB = 90°</strong> (vì <em>d ⊥ AB</em> tại I)</li>
+                <li><strong>MI</strong> là cạnh chung</li>
+              </ul>
+              <p>⇒ <strong>△MIA = △MIB</strong> (hai cạnh góc vuông / c.g.c) ⇒ <strong>MA = MB</strong> (hai cạnh tương ứng).</p>
+            </div>
+          </div>
+        `;
+        updatePedagogyLiveValues();
+
+      } else if (tab === 3) {
+        canvasTitle.textContent = '4. Tia phân giác của một góc';
+        canvasHint.textContent = 'Kéo thả tay cầm trên tia Oy để thay đổi số đo góc xOy';
+
+        canvasControls.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 flex-1 min-w-[230px]">
+              <label for="sliderT4Angle" class="text-xs font-semibold text-slate-700 whitespace-nowrap">Số đo góc ∠xOy:</label>
+              <input id="sliderT4Angle" type="range" min="20" max="160" value="${appState.t4.angleDeg}" class="w-full" />
+              <span id="labelT4AngleVal" class="text-xs font-bold text-blue-700 w-10 text-right">${appState.t4.angleDeg}°</span>
+            </div>
+            <button id="btnT4Prop" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${appState.t4.showPointProp ? 'bg-red-600 text-white border-red-600' : 'bg-white text-red-700 border-red-300 hover:bg-red-50'}">
+              ${appState.t4.showPointProp ? '✓ Đang hiện điểm M ∈ Oz (MH = MK)' : '+ Minh họa điểm M trên tia phân giác'}
+            </button>
+          </div>
+        `;
+
+        document.getElementById('sliderT4Angle').addEventListener('input', (e) => {
+          appState.t4.angleDeg = Number(e.target.value);
+          document.getElementById('labelT4AngleVal').textContent = appState.t4.angleDeg + '°';
+          updatePedagogyLiveValues();
+          render();
+        });
+
+        document.getElementById('btnT4Prop').addEventListener('click', () => {
+          appState.t4.showPointProp = !appState.t4.showPointProp;
+          buildTopicUI();
+          render();
+        });
+
+        pedagogyContent.innerHTML = `
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 border-b border-slate-200">
+              Định nghĩa &amp; Tính chất tia phân giác
+            </div>
+            <div class="grid grid-cols-2 divide-x divide-slate-200 text-xs sm:text-sm">
+              <div class="p-3 bg-white">
+                <div class="font-bold text-blue-700 mb-1">Giả thiết (GT)</div>
+                <p class="text-slate-700">Tia <strong>Oz</strong> là tia phân giác của góc <strong>∠xOy</strong></p>
+              </div>
+              <div class="p-3 bg-white">
+                <div class="font-bold text-emerald-700 mb-1">Kết luận (KL)</div>
+                <p class="text-slate-700">Tia Oz nằm giữa Ox, Oy và:<br><strong>∠xOz = ∠zOy = ½ ∠xOy</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-800 mb-2">Số đo góc trực tiếp</div>
+            <div id="t4LiveAngles" class="grid grid-cols-3 gap-2 text-xs sm:text-sm"></div>
+          </div>
+
+          <div class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <h4 class="font-bold text-slate-900">Mở rộng: Tính chất điểm nằm trên tia phân giác</h4>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <p>Điểm nằm trên tia phân giác của một góc thì <strong>cách đều hai cạnh</strong> của góc đó (<em>MH = MK</em>).</p>
+              <p><strong>Chứng minh:</strong> Kẻ <em>MH ⊥ Ox</em> và <em>MK ⊥ Oy</em>. Xét hai tam giác vuông <strong>△OHM</strong> và <strong>△OKM</strong> có:</p>
+              <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                <li><strong>OM</strong> là cạnh huyền chung</li>
+                <li><strong>∠HOM = ∠KOM</strong> (vì Oz là tia phân giác của ∠xOy)</li>
+              </ul>
+              <p>⇒ <strong>△OHM = △OKM</strong> (cạnh huyền – góc nhọn) ⇒ <strong>MH = MK</strong> (hai cạnh tương ứng).</p>
+            </div>
+          </div>
+        `;
+        updatePedagogyLiveValues();
+
+      } else if (tab === 4) {
+        canvasTitle.textContent = '5. Các trường hợp bằng nhau của tam giác vuông';
+        canvasHint.textContent = 'Chọn từng trường hợp bên dưới để xem kí hiệu & giải mã bản chất';
+
+        const cases = [
+          '1. Hai cạnh góc vuông',
+          '2. Cạnh góc vuông – Góc nhọn kề',
+          '3. Cạnh huyền – Góc nhọn',
+          '4. Cạnh huyền – Cạnh góc vuông'
+        ];
+
+        canvasControls.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            ${cases.map((label, idx) => `
+              <button data-t5case="${idx}" class="t5-case-btn px-2.5 py-2 rounded-lg text-xs font-semibold border transition text-center leading-tight ${appState.t5.caseIndex === idx ? 'bg-blue-600 text-white border-blue-600 shadow-2xs' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">
+                ${label}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-3 flex-1 min-w-[220px]">
+              <label class="text-xs font-semibold text-slate-600 whitespace-nowrap">Cạnh AB:</label>
+              <input id="sliderT5AB" type="range" min="95" max="195" value="${appState.t5.legAB}" class="w-full" />
+              <label class="text-xs font-semibold text-slate-600 whitespace-nowrap">Cạnh AC:</label>
+              <input id="sliderT5AC" type="range" min="110" max="225" value="${appState.t5.legAC}" class="w-full" />
+            </div>
+
+            <div class="flex items-center gap-2">
+              ${appState.t5.caseIndex === 3 ? `
+                <button id="btnT5BackToBack" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${appState.t5.showBackToBack ? 'bg-amber-600 text-white border-amber-600' : 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100'}">
+                  ${appState.t5.showBackToBack ? '✓ Đang ghép thành △ cân' : '★ Ghép hình tạo tam giác cân'}
+                </button>
+              ` : ''}
+              <button id="btnT5Overlay" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-2xs">
+                ${appState.t5.overlayProgress > 0.5 ? '↺ Tách 2 tam giác ra' : '▶ Mô phỏng ghép chồng khít'}
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.querySelectorAll('.t5-case-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            appState.t5.caseIndex = Number(btn.dataset.t5case);
+            appState.t5.overlayProgress = 0;
+            appState.t5.isOverlaying = false;
+            if (appState.t5.caseIndex !== 3) appState.t5.showBackToBack = false;
+            buildTopicUI();
+            render();
+          });
+        });
+
+        document.getElementById('sliderT5AB').addEventListener('input', (e) => {
+          appState.t5.legAB = Number(e.target.value);
+          render();
+        });
+        document.getElementById('sliderT5AC').addEventListener('input', (e) => {
+          appState.t5.legAC = Number(e.target.value);
+          render();
+        });
+
+        if (appState.t5.caseIndex === 3) {
+          document.getElementById('btnT5BackToBack').addEventListener('click', () => {
+            appState.t5.showBackToBack = !appState.t5.showBackToBack;
+            appState.t5.overlayProgress = 0;
+            buildTopicUI();
+            render();
+          });
+        }
+
+        document.getElementById('btnT5Overlay').addEventListener('click', () => {
+          appState.t5.showBackToBack = false;
+          if (appState.t5.overlayProgress > 0.5) {
+            appState.t5.overlayProgress = 0;
+            appState.t5.isOverlaying = false;
+            buildTopicUI();
+            render();
+          } else {
+            appState.t5.overlayProgress = 0.01;
+            appState.t5.isOverlaying = true;
+            buildTopicUI();
+            requestAnimationFrame(stepAnimation);
+          }
+        });
+
+        updatePedagogyLiveValues();
+      }
+    }
+
+    // Update live measurements & case-specific explanations without rebuilding sliders
+    function updatePedagogyLiveValues() {
+      const tab = appState.activeTab;
+
+      if (tab === 0) {
+        const g = getTopic1Geometry();
+        const box = document.getElementById('t1LiveAngles');
+        if (!box) return;
+        box.innerHTML = `
+          <div class="bg-white p-2.5 rounded-lg border border-blue-100">
+            <div class="text-[11px] text-slate-500 font-medium">Cặp so le trong 1 &amp; đồng vị</div>
+            <div class="font-bold text-blue-700">∠A₃ = ∠B₁ = ∠A₁ = ∠B₃ = ${g.deg1}°</div>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-emerald-100">
+            <div class="text-[11px] text-slate-500 font-medium">Cặp so le trong 2 &amp; đồng vị</div>
+            <div class="font-bold text-emerald-700">∠A₄ = ∠B₂ = ∠A₂ = ∠B₄ = ${g.deg2}°</div>
+          </div>
+        `;
+      } else if (tab === 1) {
+        const g = getTopic2Geometry();
+        const box = document.getElementById('t2LiveStats');
+        if (!box) return;
+        box.innerHTML = `
+          <div class="bg-white p-2.5 rounded-lg border border-emerald-100">
+            <div class="text-[11px] text-slate-500 font-medium">Độ dài các cạnh</div>
+            <div class="font-bold text-slate-800">AB = AC = ${toCm(g.ab)} cm<br><span class="text-xs font-normal text-slate-500">BC = ${toCm(g.bc)} cm</span></div>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-emerald-100">
+            <div class="text-[11px] text-slate-500 font-medium">Số đo các góc trong</div>
+            <div class="font-bold text-emerald-700">∠B = ∠C = ${g.angB}°<br><span class="text-xs font-normal text-blue-700">∠A = ${g.angA}° (Tổng = 180°)</span></div>
+          </div>
+        `;
+      } else if (tab === 2) {
+        const g = getTopic3Geometry();
+        const box = document.getElementById('t3LiveDistances');
+        if (!box) return;
+        box.innerHTML = `
+          <div class="bg-white p-2 rounded-lg border border-purple-100 text-center">
+            <div class="text-[11px] text-slate-500">Đoạn MA</div>
+            <div class="font-bold text-blue-700">${toCm(g.ma)} cm</div>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-purple-100 text-center">
+            <div class="text-[11px] text-slate-500">Đoạn MB</div>
+            <div class="font-bold text-blue-700">${toCm(g.mb)} cm</div>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-emerald-200 text-center">
+            <div class="text-[11px] text-slate-500">So sánh</div>
+            <div class="font-bold text-emerald-700">MA = MB</div>
+          </div>
+        `;
+      } else if (tab === 3) {
+        const g = getTopic4Geometry();
+        const box = document.getElementById('t4LiveAngles');
+        if (!box) return;
+        box.innerHTML = `
+          <div class="bg-white p-2 rounded-lg border border-blue-100 text-center">
+            <div class="text-[11px] text-slate-500">Góc lớn ∠xOy</div>
+            <div class="font-bold text-slate-800">${appState.t4.angleDeg}°</div>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-blue-100 text-center">
+            <div class="text-[11px] text-slate-500">Góc ∠xOz</div>
+            <div class="font-bold text-blue-700">${g.halfDeg}°</div>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-emerald-100 text-center">
+            <div class="text-[11px] text-slate-500">Góc ∠zOy</div>
+            <div class="font-bold text-emerald-700">${g.halfDeg}°</div>
+          </div>
+        `;
+      } else if (tab === 4) {
+        const c = appState.t5.caseIndex;
+        const caseData = [
+          {
+            title: 'Trường hợp 1: Hai cạnh góc vuông',
+            gt: '△ABC vuông tại A, △A\'B\'C\' vuông tại A\'<br><strong>AB = A\'B\', AC = A\'C\'</strong>',
+            kl: '<strong>△ABC = △A\'B\'C\'</strong><br>(hai cạnh góc vuông)',
+            bridge: 'Quy về trường hợp <strong>cạnh – góc – cạnh (c.g.c)</strong> của tam giác thường',
+            why: `
+              <p>Trong hai tam giác vuông, hai cạnh góc vuông <em>AB</em> và <em>AC</em> luôn tạo với nhau một góc vuông bằng <strong>90°</strong>.</p>
+              <p>Vì vậy, khi có <strong>AB = A'B'</strong> và <strong>AC = A'C'</strong>, ta đã có sẵn góc xen giữa bằng nhau (<strong>∠A = ∠A' = 90°</strong>).</p>
+              <p class="font-semibold text-blue-800">⇒ Thực chất đây chính là trường hợp bằng nhau <em>cạnh – góc – cạnh (c.g.c)</em> nên ta có thể kết luận nhanh mà không cần viết lại bước ∠A = ∠A' = 90°!</p>
+            `
+          },
+          {
+            title: 'Trường hợp 2: Cạnh góc vuông – Góc nhọn kề',
+            gt: '△ABC vuông tại A, △A\'B\'C\' vuông tại A\'<br><strong>AB = A\'B\', ∠B = ∠B\'</strong>',
+            kl: '<strong>△ABC = △A\'B\'C\'</strong><br>(cạnh góc vuông – góc nhọn kề)',
+            bridge: 'Quy về trường hợp <strong>góc – cạnh – góc (g.c.g)</strong> của tam giác thường',
+            why: `
+              <p>Cạnh góc vuông <em>AB</em> nằm kề giữa góc vuông <strong>∠A</strong> và góc nhọn <strong>∠B</strong>.</p>
+              <p>Vì hai tam giác đã vuông tại A và A' nên luôn có <strong>∠A = ∠A' = 90°</strong>, kết hợp với <strong>AB = A'B'</strong> và <strong>∠B = ∠B'</strong>.</p>
+              <p class="font-semibold text-blue-800">⇒ Đủ ngay 3 yếu tố <em>góc – cạnh – góc (g.c.g)</em> của tam giác thường!</p>
+            `
+          },
+          {
+            title: 'Trường hợp 3: Cạnh huyền – Góc nhọn',
+            gt: '△ABC vuông tại A, △A\'B\'C\' vuông tại A\'<br><strong>BC = B\'C\', ∠B = ∠B\'</strong>',
+            kl: '<strong>△ABC = △A\'B\'C\'</strong><br>(cạnh huyền – góc nhọn)',
+            bridge: 'Suy ra góc nhọn còn lại bằng nhau (<strong>∠C = ∠C\'</strong>) ⇒ Quy về <strong>g.c.g</strong>',
+            why: `
+              <p>Cạnh huyền <em>BC</em> kề với hai góc nhọn <em>∠B</em> và <em>∠C</em> (chứ không kề góc vuông A).</p>
+              <p>Tuy nhiên, trong tam giác vuông, <strong>tổng hai góc nhọn luôn bằng 90°</strong>:</p>
+              <p class="pl-3 border-l-2 border-amber-400 text-slate-800 font-medium">∠C = 90° − ∠B &nbsp;và&nbsp; ∠C' = 90° − ∠B'<br>Mà ∠B = ∠B' ⇒ tự động suy ra <strong>∠C = ∠C'</strong> (cung góc màu cam trên hình).</p>
+              <p class="font-semibold text-blue-800">⇒ Lúc này cạnh huyền BC đã kề hai góc nhọn bằng nhau (∠B = ∠B', ∠C = ∠C'), quy về trường hợp <em>góc – cạnh – góc (g.c.g)</em>!</p>
+            `
+          },
+          {
+            title: 'Trường hợp 4: Cạnh huyền – Cạnh góc vuông',
+            gt: '△ABC vuông tại A, △A\'B\'C\' vuông tại A\'<br><strong>BC = B\'C\', AB = A\'B\'</strong>',
+            kl: '<strong>△ABC = △A\'B\'C\'</strong><br>(cạnh huyền – cạnh góc vuông)',
+            bridge: 'Ghép thành <strong>tam giác cân</strong> ⇒ Quy về <strong>Cạnh huyền – Góc nhọn</strong> (hoặc dùng Pythagore ⇒ <strong>c.c.c</strong>)',
+            why: `
+              <p><strong>Cách 1 (Trực quan hình học – Bấm nút "Ghép hình tạo tam giác cân" bên trái):</strong></p>
+              <p>Đặt △A'B'C' áp sát cạnh <em>A'B'</em> trùng với <em>AB</em> sao cho C và C' nằm ở hai phía của AB. Vì <strong>∠BAC + ∠BAC' = 90° + 90° = 180°</strong> nên ba điểm C, A, C' thẳng hàng.</p>
+              <p>Khi đó △BCC' có <strong>BC = BC'</strong> (= B'C') nên là <strong>tam giác cân tại B</strong> ⇒ <strong>∠C = ∠C'</strong>, đưa ngay về trường hợp <em>Cạnh huyền – Góc nhọn</em>!</p>
+              <p><strong>Cách 2 (Theo định lí Pythagore):</strong> <em>AC² = BC² − AB² = B'C'² − A'B'² = A'C'²</em> ⇒ <em>AC = A'C'</em> ⇒ hai tam giác bằng nhau theo <strong>c.c.c</strong>.</p>
+            `
+          }
+        ][c];
+
+        pedagogyContent.innerHTML = `
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 border-b border-slate-200">
+              ${caseData.title} (GT – KL)
+            </div>
+            <div class="grid grid-cols-2 divide-x divide-slate-200 text-xs sm:text-sm">
+              <div class="p-3 bg-white">
+                <div class="font-bold text-blue-700 mb-1">Giả thiết (GT)</div>
+                <p class="text-slate-700">${caseData.gt}</p>
+              </div>
+              <div class="p-3 bg-white">
+                <div class="font-bold text-emerald-700 mb-1">Kết luận (KL)</div>
+                <p class="text-slate-700">${caseData.kl}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-amber-50 border border-amber-300 p-3.5 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-amber-500 text-white text-[11px] font-bold uppercase">Giải mã bản chất</span>
+              <h4 class="text-xs sm:text-sm font-bold text-amber-950">Tại sao lại kết luận nhanh được như thế?</h4>
+            </div>
+            <div class="text-xs font-semibold text-blue-800 bg-white/90 px-2.5 py-1.5 rounded-lg border border-amber-200">
+              Cầu nối: ${caseData.bridge}
+            </div>
+            <div class="text-xs sm:text-sm text-slate-800 leading-relaxed space-y-2 pt-1">
+              ${caseData.why}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // ============================================================================
+    // TAB NAVIGATION & RESET HANDLERS
+    // ============================================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        appState.activeTab = Number(btn.dataset.tab);
+        appState.dragging = null;
+        appState.hoveredHandle = null;
+        buildTopicUI();
+        render();
+      });
+    });
+
+    document.getElementById('btnToggleGrid').addEventListener('click', () => {
+      appState.showGrid = !appState.showGrid;
+      const status = document.getElementById('gridStatusText');
+      status.textContent = appState.showGrid ? 'Bật' : 'Tắt';
+      status.className = appState.showGrid ? 'text-blue-600' : 'text-slate-500';
+      render();
+    });
+
+    document.getElementById('btnResetTopic').addEventListener('click', () => {
+      const W = appState.width;
+      const H = appState.height;
+      const tab = appState.activeTab;
+
+      if (tab === 0) {
+        appState.t1 = {
+          lineGap: 165,
+          handle1: { x: W * 0.62, y: Math.max(60, H * 0.16) },
+          handle2: { x: W * 0.38, y: Math.min(H - 60, H * 0.84) },
+          mode: 'alternate'
+        };
+      } else if (tab === 1) {
+        appState.t2 = {
+          type: 'isosceles',
+          baseWidth: 260,
+          height: 220,
+          eqSide: 250,
+          showProofLine: false
+        };
+      } else if (tab === 2) {
+        appState.t3 = {
+          A: { x: W * 0.28, y: H * 0.58 },
+          B: { x: W * 0.72, y: H * 0.58 },
+          mOffset: -135
+        };
+      } else if (tab === 3) {
+        appState.t4 = {
+          O: { x: Math.max(95, W * 0.2), y: H * 0.66 },
+          angleDeg: 64,
+          baseAngleDeg: -10,
+          showPointProp: false,
+          mDist: 230
+        };
+      } else if (tab === 4) {
+        appState.t5 = {
+          caseIndex: 0,
+          legAB: 145,
+          legAC: 185,
+          overlayProgress: 0,
+          isOverlaying: false,
+          showBackToBack: false
+        };
+      }
+      buildTopicUI();
+      render();
+    });
+
+    // ============================================================================
+    // INITIALIZATION ON LOAD
+    // ============================================================================
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      const W = appState.width;
+      const H = appState.height;
+      appState.t1.handle1 = { x: W * 0.62, y: Math.max(60, H * 0.16) };
+      appState.t1.handle2 = { x: W * 0.38, y: Math.min(H - 60, H * 0.84) };
+      appState.t3.A = { x: W * 0.28, y: H * 0.58 };
+      appState.t3.B = { x: W * 0.72, y: H * 0.58 };
+      appState.t4.O = { x: Math.max(95, W * 0.2), y: H * 0.66 };
+
+      buildTopicUI();
+      render();
+    });
+  </script>
+</body>
+</html>
