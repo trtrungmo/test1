@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hướng dẫn giải bài tập · Bài 11: Nén bằng từ điển và nén mất dữ liệu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              800: '#1e3a8a',
+              900: '#172554',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      body { background: white !important; }
+      .no-print { display: none !important; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Header Học thuật -->
+  <header class="bg-navy-800 text-white border-b border-navy-900">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1">
+          Giải thuật nền tảng của Khoa học dữ liệu · ĐHQGHN (UET)
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+          Hướng dẫn giải bài tập · Bài 11
+        </h1>
+        <p class="text-sm text-blue-100 mt-1">
+          Chủ đề: Nén bằng từ điển và nén mất dữ liệu (Mục 5 — Bài 3 &amp; Bài 4)
+        </p>
+      </div>
+      <div class="no-print flex items-center gap-2 self-start sm:self-center">
+        <button onclick="window.print()" class="px-3.5 py-2 text-xs font-medium bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/20 transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          In / Lưu PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- BÀI 3 -->
+    <section class="card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-slate-100/80 px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-bold text-navy-800">
+          Bài 3. Tính tay hệ số DCT một chiều S(3) và kiểm tra F(3,0)
+        </h2>
+        <span class="text-xs font-mono font-medium px-2.5 py-1 bg-blue-100 text-navy-800 rounded-md">
+          Mục 3.4 · DCT
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 text-sm sm:text-base leading-relaxed">
+        <!-- Đề bài -->
+        <div class="bg-slate-50 border-l-4 border-navy-800 px-4 py-3 rounded-r-lg text-slate-700">
+          <span class="font-semibold text-slate-900">Đề bài:</span> Tính tay <span class="font-mono font-semibold">S(3)</span> cho hàng mẫu đã dịch mức <span class="font-mono">f = [-68, -58, -48, -38, -28, -18, -8, 2]</span>. Kiểm tra <span class="font-mono font-semibold">F(3,0) = √2 · S(3) ≈ -19,05</span>.
+        </div>
+
+        <!-- Bước 1 -->
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1.5">1. Công thức và tính chất đối xứng</h3>
+          <p class="text-slate-700 mb-2">
+            Theo định nghĩa DCT một chiều (mục 3.4), tổng trọng số cosine tại tần số <span class="font-mono">u = 3</span> là:
+          </p>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            S(3) = ∑<sub>x=0..7</sub> f(x) · cos((2x + 1) · 3π / 16)
+          </div>
+          <p class="text-slate-700 mt-2.5">
+            Xét cặp chỉ số đối xứng <span class="font-mono">x</span> và <span class="font-mono">7 - x</span> (với <span class="font-mono">x ∈ {0, 1, 2, 3}</span>), góc của phần tử <span class="font-mono">7 - x</span> thỏa mãn:
+          </p>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 font-mono text-xs sm:text-sm text-center mt-1.5 overflow-x-auto">
+            cos((15 - 2x) · 3π / 16) = cos(3π - (2x + 1) · 3π / 16) = -cos((2x + 1) · 3π / 16)
+          </div>
+          <p class="text-slate-700 mt-2">
+            Do trọng số tại <span class="font-mono">7 - x</span> bằng đúng số đối của trọng số tại <span class="font-mono">x</span>, ta rút gọn biểu thức còn 4 số hạng:
+          </p>
+          <div class="bg-blue-50/60 border border-blue-200 rounded-lg px-4 py-2.5 font-mono text-xs sm:text-sm text-center font-medium text-navy-900 mt-1.5 overflow-x-auto">
+            S(3) = ∑<sub>x=0..3</sub> [f(x) - f(7 - x)] · cos((2x + 1) · 3π / 16)
+          </div>
+        </div>
+
+        <!-- Bước 2 -->
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">2. Bảng tính từng cặp đối xứng</h3>
+          <div class="overflow-x-auto border border-slate-200 rounded-lg">
+            <table class="w-full text-left border-collapse font-mono text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-semibold">x</th>
+                  <th class="py-2.5 px-3 font-semibold">f(x) - f(7-x)</th>
+                  <th class="py-2.5 px-3 font-semibold">Góc θ<sub>x</sub></th>
+                  <th class="py-2.5 px-3 font-semibold">Quy gọn &amp; giá trị cos(θ<sub>x</sub>)</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Tích đóng góp</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-2 px-3">0</td>
+                  <td class="py-2 px-3">-68 - 2 = <span class="font-semibold">-70</span></td>
+                  <td class="py-2 px-3">3π/16</td>
+                  <td class="py-2 px-3">cos(3π/16) ≈ +0,83147</td>
+                  <td class="py-2 px-3 text-right font-semibold">-58,2029</td>
+                </tr>
+                <tr class="bg-slate-50/50">
+                  <td class="py-2 px-3">1</td>
+                  <td class="py-2 px-3">-58 - (-8) = <span class="font-semibold">-50</span></td>
+                  <td class="py-2 px-3">9π/16</td>
+                  <td class="py-2 px-3">-cos(7π/16) ≈ -0,19509</td>
+                  <td class="py-2 px-3 text-right font-semibold">+9,7545</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3">2</td>
+                  <td class="py-2 px-3">-48 - (-18) = <span class="font-semibold">-30</span></td>
+                  <td class="py-2 px-3">15π/16</td>
+                  <td class="py-2 px-3">-cos(π/16) ≈ -0,98079</td>
+                  <td class="py-2 px-3 text-right font-semibold">+29,4237</td>
+                </tr>
+                <tr class="bg-slate-50/50">
+                  <td class="py-2 px-3">3</td>
+                  <td class="py-2 px-3">-38 - (-28) = <span class="font-semibold">-10</span></td>
+                  <td class="py-2 px-3">21π/16</td>
+                  <td class="py-2 px-3">-cos(5π/16) ≈ -0,55557</td>
+                  <td class="py-2 px-3 text-right font-semibold">+5,5557</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Kết luận Bài 3 -->
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 space-y-1.5">
+          <div class="font-bold text-navy-800 text-sm uppercase tracking-wide">Kết quả &amp; Kiểm chứng</div>
+          <p class="font-mono text-xs sm:text-sm text-slate-800">
+            • <strong>S(3)</strong> = -58,2029 + 9,7545 + 29,4237 + 5,5557 = <strong>-13,4690 ≈ -13,47</strong> (khớp với giá trị -13,5 trong bảng tài liệu).
+          </p>
+          <p class="font-mono text-xs sm:text-sm text-slate-800">
+            • Vì u = 3 ≠ 0 nên hệ số chuẩn hóa C(3) = 1. Áp dụng công thức F(u,0) = √2 · C(u) · S(u):<br>
+            &nbsp;&nbsp;<strong>F(3,0)</strong> = √2 · 1 · (-13,4690) ≈ 1,41421 · (-13,4690) = -19,0480 <strong>≈ -19,05</strong> (đúng như đề bài).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÀI 4 -->
+    <section class="card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-slate-100/80 px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-bold text-navy-800">
+          Bài 4. Ảnh hưởng của việc nhân đôi bảng lượng tử (Mục 3.5)
+        </h2>
+        <span class="text-xs font-mono font-medium px-2.5 py-1 bg-blue-100 text-navy-800 rounded-md">
+          Mục 3.5 · Lượng tử hóa
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 text-sm sm:text-base leading-relaxed">
+        <!-- Đề bài -->
+        <div class="bg-slate-50 border-l-4 border-navy-800 px-4 py-3 rounded-r-lg text-slate-700">
+          <span class="font-semibold text-slate-900">Đề bài:</span> Nhân đôi toàn bộ bảng lượng tử trong mục 3.5. Có bao nhiêu hệ số về 0, và sai lệch khi giải nén tăng hay giảm?
+        </div>
+
+        <!-- Bước 1 -->
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-2">1. Tính toán lượng tử hóa với bảng Q' = 2Q</h3>
+          <p class="text-slate-700 mb-2.5">
+            Trong khối 8×8 của mục 3.5, 7 hàng <span class="font-mono">v = 1..7</span> đều có <span class="font-mono">F(u,v) = 0</span>. Ta xét hàng <span class="font-mono">v = 0</span> với bước lượng tử mới <span class="font-mono">Q' = 2Q</span>, quy tắc <span class="font-mono">q' = round(F / Q')</span> (làm tròn nửa ra xa 0) và <span class="font-mono">F̃' = Q' · q'</span>:
+          </p>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-lg">
+            <table class="w-full text-center border-collapse font-mono text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2 px-2.5 text-left font-semibold">Chỉ số u</th>
+                  <th class="py-2 px-2">0</th>
+                  <th class="py-2 px-2">1</th>
+                  <th class="py-2 px-2">2</th>
+                  <th class="py-2 px-2">3</th>
+                  <th class="py-2 px-2">4</th>
+                  <th class="py-2 px-2">5</th>
+                  <th class="py-2 px-2">6</th>
+                  <th class="py-2 px-2">7</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-2 px-2.5 text-left font-sans font-medium text-slate-700">F(u,0) gốc</td>
+                  <td class="py-2 px-2">-264,00</td>
+                  <td class="py-2 px-2">-182,22</td>
+                  <td class="py-2 px-2">0</td>
+                  <td class="py-2 px-2">-19,05</td>
+                  <td class="py-2 px-2">0</td>
+                  <td class="py-2 px-2">-5,68</td>
+                  <td class="py-2 px-2">0</td>
+                  <td class="py-2 px-2">-1,43</td>
+                </tr>
+                <tr class="bg-slate-50/50">
+                  <td class="py-2 px-2.5 text-left font-sans font-medium text-slate-700">Q' = 2Q</td>
+                  <td class="py-2 px-2">32</td>
+                  <td class="py-2 px-2">22</td>
+                  <td class="py-2 px-2">20</td>
+                  <td class="py-2 px-2">32</td>
+                  <td class="py-2 px-2">48</td>
+                  <td class="py-2 px-2">80</td>
+                  <td class="py-2 px-2">102</td>
+                  <td class="py-2 px-2">122</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2.5 text-left font-sans font-medium text-slate-700">Thương F / Q'</td>
+                  <td class="py-2 px-2">-8,25</td>
+                  <td class="py-2 px-2">-8,28</td>
+                  <td class="py-2 px-2">0</td>
+                  <td class="py-2 px-2">-0,595</td>
+                  <td class="py-2 px-2">0</td>
+                  <td class="py-2 px-2">-0,071</td>
+                  <td class="py-2 px-2">0</td>
+                  <td class="py-2 px-2">-0,012</td>
+                </tr>
+                <tr class="bg-blue-50/40 font-semibold text-navy-900">
+                  <td class="py-2 px-2.5 text-left font-sans">q' = round(F/Q')</td>
+                  <td class="py-2 px-2">-8</td>
+                  <td class="py-2 px-2">-8</td>
+                  <td class="py-2 px-2 text-slate-400">0</td>
+                  <td class="py-2 px-2">-1</td>
+                  <td class="py-2 px-2 text-slate-400">0</td>
+                  <td class="py-2 px-2 text-slate-400">0</td>
+                  <td class="py-2 px-2 text-slate-400">0</td>
+                  <td class="py-2 px-2 text-slate-400">0</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2.5 text-left font-sans font-medium text-slate-700">Tái tạo F̃' = Q'q'</td>
+                  <td class="py-2 px-2">-256</td>
+                  <td class="py-2 px-2">-176</td>
+                  <td class="py-2 px-2 text-slate-400">0</td>
+                  <td class="py-2 px-2">-32</td>
+                  <td class="py-2 px-2 text-slate-400">0</td>
+                  <td class="py-2 px-2 text-slate-400">0</td>
+                  <td class="py-2 px-2 text-slate-400">0</td>
+                  <td class="py-2 px-2 text-slate-400">0</td>
+                </tr>
+                <tr class="bg-amber-50/50 text-amber-900">
+                  <td class="py-2 px-2.5 text-left font-sans font-medium">Lệch |F - F̃'| (cũ)</td>
+                  <td class="py-2 px-2">8,00 <span class="text-slate-400 text-xs">(8,00)</span></td>
+                  <td class="py-2 px-2">6,22 <span class="text-slate-400 text-xs">(4,78)</span></td>
+                  <td class="py-2 px-2">0</td>
+                  <td class="py-2 px-2 font-semibold">12,95 <span class="text-slate-400 font-normal text-xs">(3,05)</span></td>
+                  <td class="py-2 px-2">0</td>
+                  <td class="py-2 px-2">5,68</td>
+                  <td class="py-2 px-2">0</td>
+                  <td class="py-2 px-2">1,43</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Kết luận Bài 4 -->
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 space-y-2.5">
+          <div class="font-bold text-navy-800 text-sm uppercase tracking-wide">Kết luận</div>
+          <div class="text-slate-800 space-y-2 text-sm">
+            <p>
+              <strong>1. Số hệ số về 0:</strong> Trong hàng <span class="font-mono">v = 0</span> có <strong>5 hệ số về 0</strong> (tại <span class="font-mono">u = 2, 4, 5, 6, 7</span>) và còn lại 3 hệ số khác 0 (tại <span class="font-mono">u = 0, 1, 3</span>; lưu ý tại <span class="font-mono">u = 3</span>, <span class="font-mono">-19,05 / 32 ≈ -0,595</span> vẫn làm tròn thành <span class="font-mono">-1</span>). Tính trên toàn khối 8×8 (64 hệ số), có tổng cộng <strong>5 + 7×8 = 61 hệ số bằng 0</strong> (không đổi so với dùng bảng Q gốc).
+            </p>
+            <p>
+              <strong>2. Sai lệch khi giải nén:</strong> Sai lệch <strong>tăng lên</strong> vì hai cơ sở:
+            </p>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+              <li>
+                <em>Về lý thuyết:</em> Bước lượng tử tăng gấp đôi làm cận trên sai số lượng tử hóa tăng gấp đôi (<span class="font-mono">|F - F̃'| ≤ Q'/2 = Q</span>), lưới giá trị tái tạo thưa hơn nên làm mất nhiều thông tin biên độ hơn.
+              </li>
+              <li>
+                <em>Về thực nghiệm trên khối:</em> Sai số trên các hệ số khác 0 đều tăng rõ rệt (đặc biệt tại <span class="font-mono">u = 3</span> tăng từ <span class="font-mono">3,05</span> lên <span class="font-mono">12,95</span>; tại <span class="font-mono">u = 1</span> tăng từ <span class="font-mono">4,78</span> lên <span class="font-mono">6,22</span>). Do phép biến đổi DCT chuẩn hóa trực giao bảo toàn năng lượng sai số, sai số trên hệ số tăng kéo theo sai số RMS trên điểm ảnh tái tạo tăng lên.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
