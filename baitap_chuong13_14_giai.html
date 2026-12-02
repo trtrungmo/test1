@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng Dẫn Giải Bài Tập Vật Lý Đại Cương 2 - Tuần 11 | ĐHQGHN - ĐH Công Nghệ</title>
+
+  <!-- Google Fonts: Be Vietnam Pro (hỗ trợ tiếng Việt chuẩn xác) & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            uet: {
+              950: '#071733',
+              900: '#0B2447',
+              800: '#13376B',
+              700: '#194B8F',
+              600: '#1E5EB5',
+              100: '#E8F0FE',
+              50:  '#F4F7FC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX CDN để hiển thị công thức toán học & vật lý sắc nét -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMath()"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Tùy chỉnh thanh cuộn tinh tế */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Định dạng công thức KaTeX cho hài hòa với font Be Vietnam Pro */
+    .katex {
+      font-size: 1.04em;
+    }
+    .katex-display {
+      margin: 0.75rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25rem 0;
+    }
+
+    /* Hiệu ứng đóng/mở lời giải mượt mà */
+    .solution-wrapper {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .solution-wrapper.collapsed {
+      grid-template-rows: 0fr;
+    }
+    .solution-inner {
+      overflow: hidden;
+    }
+
+    /* Chế độ in ấn chuẩn mực tài liệu giảng dạy */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .solution-wrapper.collapsed {
+        grid-template-rows: 1fr !important;
+      }
+      .problem-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        margin-bottom: 1rem !important;
+      }
+      header {
+        background: #FFFFFF !important;
+        color: #0B2447 !important;
+        border-bottom: 2px solid #0B2447 !important;
+        padding: 1rem 0 !important;
+      }
+      header * {
+        color: #0B2447 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER HỌC THUẬT ĐHQGHN - ĐH CÔNG NGHỆ -->
+  <header class="bg-gradient-to-r from-uet-950 via-uet-900 to-uet-800 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-white/15 pb-5">
+        <div>
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-blue-200">
+            Đại Học Quốc Gia Hà Nội &bull; Trường Đại Học Công Nghệ (VNU-UET)
+          </p>
+          <p class="text-xs text-slate-300 mt-0.5">
+            Bộ môn Vật lý Kỹ thuật &bull; Học phần: Vật lý Đại cương 2 (Quang học &amp; Vật lý Lượng tử)
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 self-start md:self-auto bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-1.5 rounded-lg text-xs font-medium text-blue-100">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Tài liệu Hướng dẫn Giải Bài tập &bull; Tuần 11
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug">
+          Bài Tập Tuần 11: Quang Hình Học &amp; Giao Thoa Ánh Sáng
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">
+          Lời giải chi tiết theo chuẩn sư phạm cho toàn bộ <strong>19 bài tập</strong> thuộc
+          <span class="text-white font-medium">Chương 13 (Bản chất và sự truyền ánh sáng)</span> và
+          <span class="text-white font-medium">Chương 14 (Giao thoa)</span>, bám sát giáo trình <em>University Physics</em> (Sears &amp; Zemansky) và hệ thống ký hiệu bài giảng.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- THANH ĐIỀU HƯỚNG & CÔNG CỤ TƯƠNG TÁC (STICKY) -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        
+        <!-- Tabs chọn phần nội dung -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl" role="tablist" aria-label="Điều hướng nội dung">
+          <button type="button" onclick="setActiveTab('all')" id="tab-all"
+            class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-uet-900 text-white shadow-sm">
+            Tất cả (19 bài)
+          </button>
+          <button type="button" onclick="setActiveTab('ch13')" id="tab-ch13"
+            class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-uet-900 hover:bg-white/70 transition-all">
+            Chương 13 (13 bài)
+          </button>
+          <button type="button" onclick="setActiveTab('ch14')" id="tab-ch14"
+            class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-uet-900 hover:bg-white/70 transition-all">
+            Chương 14 (6 bài)
+          </button>
+          <button type="button" onclick="setActiveTab('formulas')" id="tab-formulas"
+            class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-uet-900 hover:bg-white/70 transition-all">
+            Tóm tắt công thức
+          </button>
+        </div>
+
+        <!-- Công cụ tự luyện & In ấn -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="toggleAllSolutions(true)"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors"
+            title="Mở toàn bộ lời giải">
+            <svg class="w-3.5 h-3.5 text-uet-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+            Mở tất cả lời giải
+          </button>
+          <button type="button" onclick="toggleAllSolutions(false)"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors"
+            title="Ẩn lời giải để tự làm bài trước">
+            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
+            Chế độ tự luyện (Ẩn giải)
+          </button>
+          <button type="button" onclick="window.print()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-uet-800 hover:bg-uet-900 text-white text-xs font-medium transition-colors shadow-sm"
+            title="In hoặc xuất ra PDF">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            In / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh tìm kiếm nhanh & Hằng số chuẩn -->
+      <div class="mt-2.5 pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="font-semibold text-uet-900">Hằng số &amp; Quy ước chuẩn:</span>
+          <span>\(c = 3{,}00 \times 10^8\text{ m/s}\)</span>
+          <span>\(n_{\text{không khí}} \approx 1{,}00\)</span>
+          <span>\(n_{\text{nước}} \approx 1{,}333\) (hoặc \(1{,}33\))</span>
+          <span>\(1\text{ nm} = 10^{-9}\text{ m}\)</span>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <input type="text" id="searchInput" oninput="filterProblems()" placeholder="Tìm bài (vd: 33.17, Brewster, nêm...)"
+            class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-uet-600 focus:bg-white transition-all" />
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- ===================================================================== -->
+    <!-- MỤC 0: BẢNG TÓM TẮT CÔNG THỨC TRỌNG TÂM                               -->
+    <!-- ===================================================================== -->
+    <section id="section-formulas" class="content-section">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-uet-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-uet-700">Hệ thống hóa kiến thức</span>
+            <h2 class="text-lg sm:text-xl font-bold text-uet-950 mt-0.5">Bảng Tóm Tắt Công Thức Trọng Tâm Tuần 11</h2>
+          </div>
+          <span class="hidden sm:inline-block text-xs font-mono bg-white border border-slate-200 text-slate-600 px-2.5 py-1 rounded-md">
+            Sears &amp; Zemansky &bull; Ch. 33 &amp; 35
+          </span>
+        </div>
+
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Cột Chương 13 -->
+          <div class="space-y-4">
+            <h3 class="text-sm font-bold uppercase tracking-wide text-uet-800 border-b border-slate-200 pb-2">
+              I. Chương 13: Bản chất &amp; Sự truyền ánh sáng
+            </h3>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+              <p class="text-xs font-semibold text-uet-900">1. Chiết suất, vận tốc và bước sóng trong môi trường</p>
+              <p class="text-sm">$$n = \frac{c}{v} \quad ; \quad \lambda = \frac{\lambda_0}{n} \quad ; \quad f = \frac{c}{\lambda_0} = \frac{v}{\lambda} = \text{const}$$</p>
+              <p class="text-xs text-slate-600">Khi ánh sáng truyền qua các môi trường khác nhau, <strong>tần số \(f\) không đổi</strong>, vận tốc \(v\) và bước sóng \(\lambda\) giảm \(n\) lần.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+              <p class="text-xs font-semibold text-uet-900">2. Định luật Phản xạ &amp; Khúc xạ (Snell)</p>
+              <p class="text-sm">$$\theta_r = \theta_1 \quad ; \quad n_1 \sin\theta_1 = n_2 \sin\theta_2$$</p>
+              <p class="text-xs text-slate-600">Lưu ý: Mọi góc \(\theta_1, \theta_r, \theta_2\) đều đo so với <strong>pháp tuyến</strong> của mặt phân cách tại điểm tới.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+              <p class="text-xs font-semibold text-uet-900">3. Phản xạ toàn phần (khi \(n_1 &gt; n_2\))</p>
+              <p class="text-sm">$$\sin\theta_c = \frac{n_2}{n_1} \quad (\text{với } \theta_2 = 90^\circ)$$</p>
+              <p class="text-xs text-slate-600">Xảy ra khi ánh sáng đi từ môi trường chiết quang hơn sang kém chiết quang hơn và góc tới \(\theta_1 \ge \theta_c\).</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+              <p class="text-xs font-semibold text-uet-900">4. Phân cực ánh sáng (Định luật Brewster &amp; Malus)</p>
+              <p class="text-sm">$$\tan\theta_p = \frac{n_2}{n_1} \quad ; \quad I = I_{\max} \cos^2\phi$$</p>
+              <p class="text-xs text-slate-600">Ánh sáng tự nhiên qua kính phân cực lý tưởng đầu tiên giảm một nửa cường độ: \(I_1 = \frac{1}{2}I_0\).</p>
+            </div>
+          </div>
+
+          <!-- Cột Chương 14 -->
+          <div class="space-y-4">
+            <h3 class="text-sm font-bold uppercase tracking-wide text-uet-800 border-b border-slate-200 pb-2">
+              II. Chương 14: Giao thoa ánh sáng &amp; Sóng kết hợp
+            </h3>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+              <p class="text-xs font-semibold text-uet-900">1. Giao thoa hai nguồn kết hợp cùng pha</p>
+              <p class="text-sm">$$\Delta r = r_2 - r_1 = \begin{cases} m\lambda &amp; \text{(cực đại tăng cường)} \\ \left(m + \frac{1}{2}\right)\lambda &amp; \text{(cực tiểu triệt tiêu)} \end{cases}$$</p>
+              <p class="text-xs text-slate-600">Với \(m = 0, \pm 1, \pm 2, \dots\)</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+              <p class="text-xs font-semibold text-uet-900">2. Giao thoa khe Young (góc nhỏ \(\sin\theta \approx \tan\theta \approx y/R\))</p>
+              <p class="text-sm">$$y_{\text{sáng}} = m\frac{\lambda R}{d} \quad ; \quad y_{\text{tối}} = \left(m + \frac{1}{2}\right)\frac{\lambda R}{d} \quad ; \quad \Delta y = \frac{\lambda R}{d}$$</p>
+              <p class="text-xs text-slate-600">Khoảng vân \(\Delta y\) là khoảng cách giữa hai vân sáng (hoặc hai vân tối) liên tiếp trên màn.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+              <p class="text-xs font-semibold text-uet-900">3. Giao thoa bản mỏng &amp; Nêm không khí (chiếu vuông góc)</p>
+              <p class="text-sm">$$2nt = \begin{cases} m\lambda_0 &amp; \text{(cùng loại đảo pha: } 0 \text{ hoặc } 2\text{ lần)} \\ \left(m + \frac{1}{2}\right)\lambda_0 &amp; \text{(khác loại đảo pha: } 1\text{ lần)} \end{cases}$$</p>
+              <p class="text-xs text-slate-600">Quy tắc đảo pha khi phản xạ: đi từ \(n_{\text{nhỏ}} \to n_{\text{lớn}}\) bị đảo pha \(\pi\) (tương đương \(\lambda/2\)); đi từ \(n_{\text{lớn}} \to n_{\text{nhỏ}}\) không đảo pha.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-uet-50 border border-uet-200/80 space-y-1">
+              <p class="text-xs font-semibold text-uet-900">Mẹo giải nhanh bài toán Nêm không khí (\(n = 1\)):</p>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Giữa hai vân cùng loại (hai vân sáng hoặc hai vân tối) liên tiếp, độ dày nêm không khí biến thiên một lượng không đổi:
+                \(\Delta t = \frac{\lambda_0}{2}\). Nếu góc nêm \(\alpha\) nhỏ thì \(\tan\alpha \approx \alpha = \frac{\Delta t}{\Delta x} = \frac{\lambda_0}{2\Delta x}\).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MỤC I: CHƯƠNG 13 - BẢN CHẤT VÀ SỰ TRUYỀN ÁNH SÁNG (13 BÀI)            -->
+    <!-- ===================================================================== -->
+    <section id="section-ch13" class="content-section space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 border-uet-900 pb-3 gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-uet-700">Phần I &bull; 13 Bài Tập</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-uet-950">Chương 13: Bản Chất và Sự Truyền Ánh Sáng</h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500">Giáo trình Sears &amp; Zemansky &ndash; Chương 33</span>
+      </div>
+
+      <!-- BÀI 1 (33.3) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="33.3 buoc song van toc chiet suat 650 nm 1.47">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 1 (33.3)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Vận tốc &amp; Bước sóng trong môi trường</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Ánh sáng có bước sóng trong chân không là \(650\text{ nm}\) truyền vào một chất lỏng có chiết suất \(n = 1{,}47\). Tính: (a) vận tốc của ánh sáng trong chất lỏng và (b) bước sóng của ánh sáng đó trong chất lỏng.
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(\lambda_0 = 650\text{ nm} = 6{,}50 \times 10^{-7}\text{ m}\)</span>
+                <span>\(n = 1{,}47\)</span>
+                <span>\(c = 3{,}00 \times 10^8\text{ m/s}\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(a) Vận tốc truyền ánh sáng trong chất lỏng:</p>
+                <p class="mt-1">Theo định nghĩa chiết suất tuyệt đối \(n = \dfrac{c}{v}\), vận tốc ánh sáng trong chất lỏng là:</p>
+                $$v = \frac{c}{n} = \frac{3{,}00 \times 10^8\text{ m/s}}{1{,}47} \approx 2{,}04 \times 10^8\text{ m/s}$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(b) Bước sóng của ánh sáng trong chất lỏng:</p>
+                <p class="mt-1">Khi truyền từ chân không vào môi trường chiết suất \(n\), tần số ánh sáng \(f\) không đổi nên bước sóng giảm \(n\) lần:</p>
+                $$\lambda = \frac{\lambda_0}{n} = \frac{650\text{ nm}}{1{,}47} \approx 442\text{ nm}$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> (a) \(v = 2{,}04 \times 10^8\text{ m/s}\); &nbsp;(b) \(\lambda = 442\text{ nm}\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 2 (33.4) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="33.4 tan so buoc song chan khong 5.80 1.52">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 2 (33.4)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Quan hệ tần số &ndash; bước sóng</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Ánh sáng có tần số \(5{,}80 \times 10^{14}\text{ Hz}\) truyền trong một khối thủy tinh có chiết suất \(1{,}52\). Tính bước sóng của ánh sáng đó: (a) trong chân không và (b) trong khối thủy tinh.
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(f = 5{,}80 \times 10^{14}\text{ Hz}\)</span>
+                <span>\(n = 1{,}52\)</span>
+                <span>\(c = 3{,}00 \times 10^8\text{ m/s}\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(a) Bước sóng của ánh sáng trong chân không:</p>
+                <p class="mt-1">Áp dụng hệ thức liên hệ giữa vận tốc, tần số và bước sóng trong chân không \(c = \lambda_0 f\):</p>
+                $$\lambda_0 = \frac{c}{f} = \frac{3{,}00 \times 10^8\text{ m/s}}{5{,}80 \times 10^{14}\text{ Hz}} \approx 5{,}17 \times 10^{-7}\text{ m} = 517\text{ nm}$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(b) Bước sóng của ánh sáng trong khối thủy tinh:</p>
+                <p class="mt-1">Vì tần số \(f\) không đổi khi ánh sáng truyền từ chân không vào thủy tinh, bước sóng trong thủy tinh là:</p>
+                $$\lambda = \frac{\lambda_0}{n} = \frac{517\text{ nm}}{1{,}52} \approx 340\text{ nm}$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> (a) \(\lambda_0 = 517\text{ nm}\); &nbsp;(b) \(\lambda = 340\text{ nm}\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 3 (33.5) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="33.5 tim chiet suat buoc song trong khong khi 1.94 355 nm">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 3 (33.5)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Xác định chiết suất chất rắn</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Một chùm ánh sáng truyền trong một chất rắn có vận tốc \(1{,}94 \times 10^8\text{ m/s}\) và bước sóng \(355\text{ nm}\). (a) Chiết suất của chất rắn này là bao nhiêu? (b) Bước sóng của ánh sáng này trong không khí là bao nhiêu?
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(v = 1{,}94 \times 10^8\text{ m/s}\)</span>
+                <span>\(\lambda = 355\text{ nm}\)</span>
+                <span>\(n_{\text{không khí}} \approx 1{,}00\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(a) Chiết suất của chất rắn:</p>
+                <p class="mt-1">Áp dụng công thức định nghĩa chiết suất:</p>
+                $$n = \frac{c}{v} = \frac{3{,}00 \times 10^8\text{ m/s}}{1{,}94 \times 10^8\text{ m/s}} \approx 1{,}546 \approx 1{,}55$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(b) Bước sóng của ánh sáng trong không khí:</p>
+                <p class="mt-1">Coi chiết suất của không khí \(n_{\text{kk}} \approx 1{,}00\), bước sóng trong không khí xấp xỉ bước sóng trong chân không \(\lambda_0 = n\lambda\):</p>
+                <ul class="list-disc list-inside space-y-1 ml-1 mt-1">
+                  <li>Sử dụng giá trị trung gian chưa làm tròn (\(n = \dfrac{3{,}00}{1{,}94} \approx 1{,}5464\)):
+                    $$\lambda_0 = \frac{3{,}00}{1{,}94} \times 355\text{ nm} \approx 549\text{ nm}$$
+                  </li>
+                  <li>Nếu sử dụng giá trị đã làm tròn \(n = 1{,}55\):
+                    $$\lambda_0 = 1{,}55 \times 355\text{ nm} \approx 550\text{ nm}$$
+                  </li>
+                </ul>
+                <p class="text-xs text-slate-500 italic mt-1">* Ghi chú sư phạm: Trong tính toán Vật lý, sinh viên nên giữ ít nhất 4 chữ số có nghĩa ở bước trung gian để tránh sai số làm tròn tích lũy; cả hai kết quả \(549\text{ nm}\) và \(550\text{ nm}\) đều được chấp nhận.</p>
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> (a) \(n = 1{,}55\); &nbsp;(b) \(\lambda_0 = 549\text{ nm}\) (hoặc \(550\text{ nm}\) nếu tính theo \(n = 1{,}55\)).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 4 (33.6) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="33.6 nuoc benzen 526 nm 1.333 1.501">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 4 (33.6)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Truyền ánh sáng qua hai môi trường</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Ánh sáng có bước sóng \(526\text{ nm}\) trong nước truyền vào benzen. Bước sóng của ánh sáng này trong benzen là bao nhiêu?
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt &amp; Tra bảng (Sears &amp; Zemansky, Bảng 33.1):</strong></span>
+                <span>\(\lambda_{\text{nước}} = 526\text{ nm}\)</span>
+                <span>\(n_{\text{nước}} = 1{,}333\)</span>
+                <span>\(n_{\text{benzen}} = 1{,}501\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Phân tích &amp; Tính toán:</p>
+                <p class="mt-1">Khi ánh sáng truyền từ nước sang benzen, tần số \(f\) của sóng ánh sáng không đổi, nên tích \(n\lambda = \lambda_0\) được bảo toàn:</p>
+                $$n_{\text{nước}} \lambda_{\text{nước}} = n_{\text{benzen}} \lambda_{\text{benzen}} \implies \lambda_{\text{benzen}} = \frac{n_{\text{nước}}}{n_{\text{benzen}}} \lambda_{\text{nước}}$$
+                <p class="mt-1">Thay số theo bảng chiết suất chuẩn của giáo trình (\(n_{\text{nước}} = 1{,}333\), \(n_{\text{benzen}} = 1{,}501\)):</p>
+                $$\lambda_{\text{benzen}} = \frac{1{,}333 \times 526\text{ nm}}{1{,}501} \approx 467\text{ nm}$$
+                <p class="text-xs text-slate-500 italic mt-1">* Lưu ý: Nếu sử dụng giá trị làm tròn phổ thông \(n_{\text{nước}} = 1{,}33\) và \(n_{\text{benzen}} = 1{,}50\), kết quả thu được là \(\lambda_{\text{benzen}} = \dfrac{1{,}33 \times 526}{1{,}50} \approx 466\text{ nm}\).</p>
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> Bước sóng của ánh sáng trong benzen là \(\lambda_{\text{benzen}} = 467\text{ nm}\) (hoặc \(466\text{ nm}\) theo giá trị chiết suất 3 chữ số).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 5 (33.7) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="33.7 snell phan xa khuc xa 47.5 1.66">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 5 (33.7)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Định luật Phản xạ &amp; Khúc xạ Snell</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Một chùm tia sáng song song trong không khí chiếu tới mặt phẳng của một tấm kính (\(n = 1{,}66\)) và tạo với bề mặt tấm kính một góc \(47{,}5^\circ\). Xác định góc hợp bởi bề mặt tấm kính với: (a) tia phản xạ và (b) tia khúc xạ.
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(\alpha_{\text{tới}} = 47{,}5^\circ\) (góc với mặt kính)</span>
+                <span>\(n_1 = 1{,}00\)</span>
+                <span>\(n_2 = 1{,}66\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Xác định góc tới \(\theta_1\):</p>
+                <p class="mt-1">Vì pháp tuyến vuông góc với bề mặt tấm kính, góc tới \(\theta_1\) (góc giữa tia tới và pháp tuyến) là:</p>
+                $$\theta_1 = 90^\circ - 47{,}5^\circ = 42{,}5^\circ$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(a) Góc giữa tia phản xạ và bề mặt tấm kính:</p>
+                <p class="mt-1">Theo định luật phản xạ ánh sáng, góc phản xạ bằng góc tới: \(\theta_r = \theta_1 = 42{,}5^\circ\).</p>
+                <p>Do đó, góc hợp bởi tia phản xạ và bề mặt tấm kính là:</p>
+                $$\alpha_{\text{phản xạ}} = 90^\circ - \theta_r = 90^\circ - 42{,}5^\circ = 47{,}5^\circ$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(b) Góc giữa tia khúc xạ và bề mặt tấm kính:</p>
+                <p class="mt-1">Áp dụng định luật khúc xạ Snell tại mặt phân cách không khí &ndash; kính:</p>
+                $$n_1 \sin\theta_1 = n_2 \sin\theta_2 \implies 1{,}00 \cdot \sin 42{,}5^\circ = 1{,}66 \cdot \sin\theta_2$$
+                $$\sin\theta_2 = \frac{\sin 42{,}5^\circ}{1{,}66} \approx \frac{0{,}6756}{1{,}66} \approx 0{,}4070 \implies \theta_2 \approx 24{,}0^\circ$$
+                <p>Vậy góc hợp bởi tia khúc xạ và bề mặt tấm kính là:</p>
+                $$\alpha_{\text{khúc xạ}} = 90^\circ - \theta_2 = 90^\circ - 24{,}0^\circ = 66{,}0^\circ$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> (a) Tia phản xạ hợp với mặt kính góc \(47{,}5^\circ\); &nbsp;(b) Tia khúc xạ hợp với mặt kính góc \(66{,}0^\circ\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 6 (33.8) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="33.8 tre thoi gian 6.25 ns 2.50 m chiet suat">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 6 (33.8)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Thời gian truyền quang &amp; Chiết suất</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Một chùm ánh sáng truyền qua một khối vật liệu trong suốt dài \(2{,}50\text{ m}\) mất nhiều thời gian hơn so với khi truyền trên cùng một quãng đường trong không khí là \(6{,}25\text{ ns}\). Tìm chiết suất của vật liệu này.
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(L = 2{,}50\text{ m}\)</span>
+                <span>\(\Delta t = 6{,}25\text{ ns} = 6{,}25 \times 10^{-9}\text{ s}\)</span>
+                <span>\(n_{\text{kk}} \approx 1{,}00\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Thiết lập phương trình độ trễ thời gian:</p>
+                <p class="mt-1">Thời gian ánh sáng đi hết quãng đường \(L\) trong không khí (xấp xỉ chân không) là \(t_0 = \dfrac{L}{c}\).</p>
+                <p>Thời gian ánh sáng đi hết chiều dài \(L\) trong vật liệu chiết suất \(n\) (với vận tốc \(v = c/n\)) là:</p>
+                $$t = \frac{L}{v} = \frac{nL}{c}$$
+                <p>Độ trễ thời gian \(\Delta t\) giữa hai trường hợp là:</p>
+                $$\Delta t = t - t_0 = \frac{nL}{c} - \frac{L}{c} = \frac{L}{c}(n - 1)$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Giải tìm chiết suất \(n\):</p>
+                $$n = 1 + \frac{c\,\Delta t}{L} = 1 + \frac{(3{,}00 \times 10^8\text{ m/s})(6{,}25 \times 10^{-9}\text{ s})}{2{,}50\text{ m}} = 1 + 0{,}750 = 1{,}75$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> Chiết suất của khối vật liệu là \(n = 1{,}75\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 7 (33.16) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="33.16 phan xa toan phan kinh nuoc 36.2 49.8">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 7 (33.16)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Phản xạ toàn phần kính &ndash; nước</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Một tia sáng truyền trong một miếng kính chiếu tới mặt phân cách giữa kính và nước với góc tới \(\theta_a = 36{,}2^\circ\). Tia khúc xạ trong nước hợp với pháp tuyến một góc \(\theta_b = 49{,}8^\circ\). Hỏi góc tới nhỏ nhất của tia sáng trong kính là bao nhiêu để không có tia khúc xạ đi vào nước?
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(\theta_a = 36{,}2^\circ\) (trong kính)</span>
+                <span>\(\theta_b = 49{,}8^\circ\) (trong nước)</span>
+                <span>\(n_{\text{nước}} = 1{,}333\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Bước 1: Xác định tỉ số chiết suất giữa nước và kính</p>
+                <p class="mt-1">Áp dụng định luật Snell tại mặt phân cách kính &ndash; nước:</p>
+                $$n_{\text{kính}} \sin\theta_a = n_{\text{nước}} \sin\theta_b \implies \frac{n_{\text{nước}}}{n_{\text{kính}}} = \frac{\sin 36{,}2^\circ}{\sin 49{,}8^\circ} \approx \frac{0{,}5906}{0{,}7638} \approx 0{,}7733$$
+                <p class="text-xs text-slate-500 mt-1">(Từ đây có thể thấy \(n_{\text{kính}} = \dfrac{1{,}333}{0{,}7733} \approx 1{,}724\), lớn hơn \(n_{\text{nước}}\) nên có thể xảy ra phản xạ toàn phần).</p>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Bước 2: Tìm góc tới hạn phản xạ toàn phần \(\theta_c\)</p>
+                <p class="mt-1">Để không có tia khúc xạ vào nước, góc tới tối thiểu phải bằng góc tới hạn \(\theta_c\) (ứng với góc khúc xạ \(\theta_2 = 90^\circ\)):</p>
+                $$\sin\theta_c = \frac{n_{\text{nước}}}{n_{\text{kính}}} = 0{,}7733 \implies \theta_c = \arcsin(0{,}7733) \approx 50{,}6^\circ \text{ (hoặc } 50{,}7^\circ\text{)}$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> Góc tới tối thiểu của tia sáng trong kính để xảy ra phản xạ toàn phần là \(\theta_{\min} = \theta_c \approx 50{,}7^\circ\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 8 (33.17) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="33.17 goc toi han 42.5 35.0 chat long">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 8 (33.17)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Góc tới hạn &amp; Khúc xạ hai chiều</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Góc tới hạn đối với phản xạ toàn phần tại mặt phân cách giữa một chất lỏng và không khí là \(42{,}5^\circ\). (a) Nếu một tia sáng truyền trong chất lỏng tới mặt phân cách với góc tới \(35{,}0^\circ\) thì góc khúc xạ trong không khí bằng bao nhiêu? (b) Nếu một tia sáng truyền trong không khí tới mặt phân cách với góc tới \(35{,}0^\circ\) thì góc khúc xạ trong chất lỏng bằng bao nhiêu?
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(\theta_c = 42{,}5^\circ\)</span>
+                <span>\(\theta_1 = 35{,}0^\circ\)</span>
+                <span>\(n_{\text{kk}} = 1{,}00\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Xác định chiết suất của chất lỏng:</p>
+                $$\sin\theta_c = \frac{n_{\text{kk}}}{n_{\text{lỏng}}} \implies n_{\text{lỏng}} = \frac{1{,}00}{\sin 42{,}5^\circ} \approx \frac{1{,}00}{0{,}6756} \approx 1{,}480$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(a) Tia sáng đi từ chất lỏng ra không khí (\(\theta_1 = 35{,}0^\circ &lt; \theta_c\)):</p>
+                <p class="mt-1">Vì góc tới nhỏ hơn góc tới hạn nên tia sáng khúc xạ ra không khí. Áp dụng định luật Snell:</p>
+                $$n_{\text{lỏng}} \sin 35{,}0^\circ = n_{\text{kk}} \sin\theta_2 \implies \sin\theta_2 = 1{,}480 \times \sin 35{,}0^\circ \approx 1{,}480 \times 0{,}5736 \approx 0{,}8489$$
+                $$\implies \theta_2 = \arcsin(0{,}8489) \approx 58{,}1^\circ$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(b) Tia sáng đi từ không khí vào chất lỏng (\(\theta_1 = 35{,}0^\circ\)):</p>
+                $$n_{\text{kk}} \sin 35{,}0^\circ = n_{\text{lỏng}} \sin\theta_2 \implies \sin\theta_2 = \frac{1{,}00 \times \sin 35{,}0^\circ}{1{,}480} \approx \frac{0{,}5736}{1{,}480} \approx 0{,}3875$$
+                $$\implies \theta_2 = \arcsin(0{,}3875) \approx 22{,}8^\circ$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> (a) \(\theta_2 = 58{,}1^\circ\); &nbsp;(b) \(\theta_2 = 22{,}8^\circ\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 9 (33.22) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="33.22 tan sac kim cuong tim do 2.46 2.41 53.5">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 9 (33.22)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Tán sắc ánh sáng trong kim cương</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Chiết suất của một viên kim cương đối với ánh sáng tím là \(2{,}46\) và đối với ánh sáng đỏ là \(2{,}41\). Một chùm ánh sáng trắng trong không khí chiếu tới mặt phẳng của viên kim cương với góc tới \(53{,}5^\circ\). Tìm góc hợp bởi tia khúc xạ màu tím và tia khúc xạ màu đỏ bên trong viên kim cương.
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(n_{\text{tím}} = 2{,}46\)</span>
+                <span>\(n_{\text{đỏ}} = 2{,}41\)</span>
+                <span>\(\theta_1 = 53{,}5^\circ\)</span>
+                <span>\(n_{\text{kk}} = 1{,}00\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">1. Góc khúc xạ của tia màu tím:</p>
+                <p class="mt-1">Áp dụng định luật Snell \(n_{\text{kk}} \sin\theta_1 = n_{\text{tím}} \sin\theta_{\text{tím}}\):</p>
+                $$\sin\theta_{\text{tím}} = \frac{1{,}00 \cdot \sin 53{,}5^\circ}{2{,}46} \approx \frac{0{,}80386}{2{,}46} \approx 0{,}32677 \implies \theta_{\text{tím}} \approx 19{,}07^\circ$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">2. Góc khúc xạ của tia màu đỏ:</p>
+                <p class="mt-1">Áp dụng định luật Snell \(n_{\text{kk}} \sin\theta_1 = n_{\text{đỏ}} \sin\theta_{\text{đỏ}}\):</p>
+                $$\sin\theta_{\text{đỏ}} = \frac{1{,}00 \cdot \sin 53{,}5^\circ}{2{,}41} \approx \frac{0{,}80386}{2{,}41} \approx 0{,}33355 \implies \theta_{\text{đỏ}} \approx 19{,}48^\circ$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">3. Góc tách (độ tán sắc góc) giữa hai tia trong kim cương:</p>
+                $$\Delta\theta = \theta_{\text{đỏ}} - \theta_{\text{tím}} = 19{,}48^\circ - 19{,}07^\circ = 0{,}41^\circ$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> Tia khúc xạ màu tím và tia khúc xạ màu đỏ hợp với nhau một góc \(\Delta\theta = 0{,}41^\circ\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 10 (33.30) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="33.30 brewster phan cuc hoan toan 1.66 nuoc khong khi">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 10 (33.30)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Góc phân cực Brewster</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Chiết suất của một loại kính là \(1{,}66\). Tính góc phân cực hoàn toàn (góc Brewster) đối với ánh sáng phản xạ trên bề mặt tấm kính này khi nó được đặt trong: (a) không khí và (b) nước.
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(n_2 = n_{\text{kính}} = 1{,}66\)</span>
+                <span>\(n_{\text{kk}} = 1{,}00\)</span>
+                <span>\(n_{\text{nước}} = 1{,}333\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Công thức góc Brewster:</p>
+                <p class="mt-1">Khi ánh sáng tới dưới góc Brewster \(\theta_p\), tia phản xạ và tia khúc xạ vuông góc với nhau, ánh sáng phản xạ phân cực hoàn toàn vuông góc với mặt phẳng tới:</p>
+                $$\tan\theta_p = \frac{n_2}{n_1}$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(a) Khi tấm kính đặt trong không khí (\(n_1 = 1{,}00\)):</p>
+                $$\tan\theta_p = \frac{1{,}66}{1{,}00} = 1{,}66 \implies \theta_p = \arctan(1{,}66) \approx 58{,}9^\circ$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(b) Khi tấm kính nhúng trong nước (\(n_1 = 1{,}333\)):</p>
+                $$\tan\theta_p = \frac{1{,}66}{1{,}333} \approx 1{,}245 \implies \theta_p = \arctan(1{,}245) \approx 51{,}2^\circ$$
+                <p class="text-xs text-slate-500 italic mt-1">* Lưu ý: Nếu lấy \(n_{\text{nước}} = 1{,}33\), ta được \(\tan\theta_p = 1{,}66 / 1{,}33 \approx 1{,}248 \implies \theta_p \approx 51{,}3^\circ\).</p>
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> (a) Trong không khí: \(\theta_p = 58{,}9^\circ\); &nbsp;(b) Trong nước: \(\theta_p = 51{,}2^\circ\) (hoặc \(51{,}3^\circ\)).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 11 (33.31) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="33.31 malus phan cuc goc u theta mot nua cuong do">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 11 (33.31)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Định luật Malus (Biến đổi biểu thức)</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Ánh sáng phân cực thẳng đi qua một kính phân cực có trục truyền qua hợp với phương phân cực của ánh sáng tới một góc \(u\) (tức góc \(\theta\)). Cần xoay kính phân cực đến góc mới \(\theta'\) bằng bao nhiêu (tính theo góc ban đầu) để cường độ ánh sáng ló ra giảm đi một nửa?
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="bg-amber-50 border border-amber-200/80 rounded-lg px-3.5 py-2 text-xs text-amber-900">
+                <strong>Lưu ý ký hiệu đề bài:</strong> Trong bản in PDF tiếng Việt, ký hiệu chữ Hy Lạp \(\theta\) bị lỗi phông hiển thị thành chữ <code>u</code>. Trong lời giải dưới đây ta dùng ký hiệu chuẩn \(\theta\) (hoặc giữ nguyên tên biến \(u\) tương đương).
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Áp dụng định luật Malus:</p>
+                <p class="mt-1">Gọi \(I_0\) là cường độ của chùm ánh sáng phân cực tới kính phân cực.</p>
+                <ul class="list-disc list-inside space-y-1 ml-1 mt-1">
+                  <li>Ở vị trí ban đầu (góc \(\theta\)), cường độ ánh sáng ló ra là:
+                    $$I = I_0 \cos^2\theta$$
+                  </li>
+                  <li>Ở vị trí mới (góc \(\theta'\)), cường độ ánh sáng ló ra là:
+                    $$I' = I_0 \cos^2\theta'$$
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Thiết lập điều kiện \(I' = \dfrac{1}{2}I\):</p>
+                $$I_0 \cos^2\theta' = \frac{1}{2} I_0 \cos^2\theta \implies \cos^2\theta' = \frac{\cos^2\theta}{2}$$
+                <p class="mt-1">Lấy căn bậc hai hai vế:</p>
+                $$\cos\theta' = \pm \frac{\cos\theta}{\sqrt{2}} \implies \theta' = \arccos\left(\pm \frac{\cos\theta}{\sqrt{2}}\right)$$
+                <p class="text-xs text-slate-600 mt-1">Nếu chỉ xét góc nhọn trong khoảng \([0^\circ, 90^\circ]\), ta lấy dấu dương: \(\theta' = \arccos\left(\dfrac{\cos\theta}{\sqrt{2}}\right)\) (hay viết theo ký hiệu đề in là \(u' = \arccos\left(\dfrac{\cos u}{\sqrt{2}}\right)\)).</p>
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> Góc mới của kính phân cực là \(\theta' = \arccos\left(\pm \dfrac{\cos\theta}{\sqrt{2}}\right)\) (góc nhọn: \(\theta' = \arccos\left(\dfrac{\cos\theta}{\sqrt{2}}\right)\)).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 12 (33.32) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="33.32 ba kinh phan cuc 23.0 62.0 55.0 W/cm2">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 12 (33.32)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Hệ 3 kính phân cực nối tiếp</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Ánh sáng không phân cực đi qua hệ ba kính phân cực liên tiếp. Trục truyền qua của kính thứ hai hợp với kính thứ nhất một góc \(23{,}0^\circ\), còn trục truyền qua của kính thứ ba hợp với kính thứ nhất một góc \(62{,}0^\circ\) (cùng chiều quay). Cường độ ánh sáng ló ra khỏi kính thứ ba là \(55{,}0\text{ W/cm}^2\). Nếu rút bỏ kính phân cực thứ hai ra khỏi hệ thì cường độ ánh sáng ló ra khỏi kính thứ ba là bao nhiêu?
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(\phi_{12} = 23{,}0^\circ\)</span>
+                <span>\(\phi_{13} = 62{,}0^\circ\)</span>
+                <span>\(I_3 = 55{,}0\text{ W/cm}^2\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Bước 1: Tìm cường độ ánh sáng sau kính phân cực thứ nhất (\(I_1\))</p>
+                <p class="mt-1">Gọi \(I_0\) là cường độ ánh sáng tự nhiên ban đầu:</p>
+                <ul class="list-disc list-inside space-y-1.5 ml-1 mt-1">
+                  <li>Sau kính 1: \(I_1 = \dfrac{1}{2}I_0\).</li>
+                  <li>Sau kính 2 (góc lệch so với kính 1 là \(\phi_{12} = 23{,}0^\circ\)):
+                    $$I_2 = I_1 \cos^2 23{,}0^\circ$$
+                  </li>
+                  <li>Sau kính 3 (góc lệch giữa trục kính 2 và trục kính 3 là \(\phi_{23} = 62{,}0^\circ - 23{,}0^\circ = 39{,}0^\circ\)):
+                    $$I_3 = I_2 \cos^2 39{,}0^\circ = I_1 \cos^2 23{,}0^\circ \cos^2 39{,}0^\circ = 55{,}0\text{ W/cm}^2$$
+                  </li>
+                </ul>
+                <p class="mt-2">Từ đó tính được cường độ ánh sáng \(I_1\) sau kính thứ nhất:</p>
+                $$I_1 = \frac{55{,}0}{\cos^2 23{,}0^\circ \cos^2 39{,}0^\circ} \approx \frac{55{,}0}{(0{,}92050)^2 \times (0{,}77715)^2} \approx \frac{55{,}0}{0{,}84733 \times 0{,}60396} \approx 107{,}47\text{ W/cm}^2$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Bước 2: Tính cường độ ló ra \(I'_3\) khi rút bỏ kính thứ hai</p>
+                <p class="mt-1">Khi bỏ kính 2, ánh sáng từ kính 1 chiếu trực tiếp tới kính 3 với góc hợp bởi hai trục truyền qua là \(\phi_{13} = 62{,}0^\circ\):</p>
+                $$I'_3 = I_1 \cos^2 62{,}0^\circ = 107{,}47 \times (0{,}46947)^2 \approx 107{,}47 \times 0{,}22040 \approx 23{,}7\text{ W/cm}^2$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> Khi rút bỏ kính phân cực thứ hai, cường độ ánh sáng ló ra khỏi kính thứ ba là \(I'_3 = 23{,}7\text{ W/cm}^2\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 13 (33.33) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="33.33 hai kinh phan cuc 20.0 W/cm2 25.0 62.0">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 13 (33.33)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Hệ 2 kính phân cực</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Ánh sáng không phân cực có cường độ \(20{,}0\text{ W/cm}^2\) chiếu tới hai kính phân cực lý tưởng. Kính thứ nhất có trục truyền qua hợp với phương thẳng đứng một góc \(25{,}0^\circ\) ngược chiều kim đồng hồ, và kính thứ hai có trục truyền qua hợp với phương thẳng đứng một góc \(62{,}0^\circ\) ngược chiều kim đồng hồ. Tính cường độ ánh sáng truyền qua cả hai kính phân cực.
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(I_0 = 20{,}0\text{ W/cm}^2\)</span>
+                <span>\(\alpha_1 = 25{,}0^\circ\)</span>
+                <span>\(\alpha_2 = 62{,}0^\circ\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">1. Cường độ ánh sáng sau kính phân cực thứ nhất:</p>
+                <p class="mt-1">Ánh sáng tới là ánh sáng tự nhiên (không phân cực), nên sau khi đi qua kính phân cực lý tưởng thứ nhất, cường độ giảm một nửa:</p>
+                $$I_1 = \frac{1}{2} I_0 = \frac{20{,}0\text{ W/cm}^2}{2} = 10{,}0\text{ W/cm}^2$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">2. Cường độ ánh sáng sau kính phân cực thứ hai:</p>
+                <p class="mt-1">Góc hợp bởi trục truyền qua của kính 1 và kính 2 (cùng quay ngược chiều kim đồng hồ từ phương thẳng đứng) là:</p>
+                $$\phi = 62{,}0^\circ - 25{,}0^\circ = 37{,}0^\circ$$
+                <p>Áp dụng định luật Malus cho kính phân cực thứ hai:</p>
+                $$I_2 = I_1 \cos^2 37{,}0^\circ = 10{,}0 \times (0{,}79864)^2 \approx 10{,}0 \times 0{,}6378 \approx 6{,}38\text{ W/cm}^2$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> Cường độ ánh sáng truyền qua cả hai kính phân cực là \(I_2 = 6{,}38\text{ W/cm}^2\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MỤC II: CHƯƠNG 14 - GIAO THOA (6 BÀI)                                 -->
+    <!-- ===================================================================== -->
+    <section id="section-ch14" class="content-section space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 border-uet-900 pb-3 gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-uet-700">Phần II &bull; 6 Bài Tập</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-uet-950">Chương 14: Giao Thoa</h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500">Giáo trình Sears &amp; Zemansky &ndash; Chương 35</span>
+      </div>
+
+      <!-- BÀI 1 (35.2) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="35.2 hai loa 15.0 m 250 Hz 340 m/s giao thoa song am">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 1 (35.2)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Giao thoa hai nguồn kết hợp</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Hai loa đặt cách nhau \(15{,}0\text{ m}\) phát ra sóng âm đồng pha có cùng tần số \(250{,}0\text{ Hz}\). Tốc độ truyền âm trong không khí là \(340{,}0\text{ m/s}\). Một người đứng tại điểm chính giữa đoạn thẳng nối hai loa. (a) Tại điểm chính giữa đó, cô ấy nghe thấy giao thoa tăng cường hay triệt tiêu? Giải thích. (b) Cô ấy cần bước về phía một trong hai loa một đoạn ngắn nhất bằng bao nhiêu để nghe thấy âm thanh triệt tiêu (cực tiểu) lần đầu tiên? (c) Cô ấy cần bước về phía một trong hai loa một đoạn ngắn nhất bằng bao nhiêu để lại nghe thấy giao thoa tăng cường (cực đại) tiếp theo?
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(D = 15{,}0\text{ m}\)</span>
+                <span>\(f = 250{,}0\text{ Hz}\)</span>
+                <span>\(v = 340{,}0\text{ m/s}\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Bước sóng của sóng âm:</p>
+                $$\lambda = \frac{v}{f} = \frac{340{,}0\text{ m/s}}{250{,}0\text{ Hz}} = 1{,}36\text{ m}$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(a) Tại điểm chính giữa hai loa:</p>
+                <p class="mt-1">Khoảng cách từ người nghe tới hai loa bằng nhau: \(r_1 = r_2 = \dfrac{15{,}0}{2} = 7{,}50\text{ m}\).</p>
+                <p>Hiệu đường đi từ hai nguồn tới người nghe là \(\Delta r = r_2 - r_1 = 0\). Vì hai loa phát sóng <strong>cùng pha</strong> và \(\Delta r = 0 = 0\cdot\lambda\) (ứng với \(m = 0\)), tại điểm chính giữa xảy ra <strong>giao thoa tăng cường</strong> (nghe thấy âm thanh cực đại).</p>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(b) Khoảng dịch chuyển \(x\) để gặp cực tiểu giao thoa đầu tiên:</p>
+                <p class="mt-1">Khi dịch chuyển từ điểm giữa về phía một loa một đoạn \(x\), khoảng cách tới hai loa lần lượt là \(r_1 = 7{,}50 - x\) và \(r_2 = 7{,}50 + x\). Hiệu đường đi của hai sóng là:</p>
+                $$\Delta r = r_2 - r_1 = (7{,}50 + x) - (7{,}50 - x) = 2x$$
+                <p>Điều kiện giao thoa triệt tiêu lần đầu tiên (\(m = 0\) trong \(\Delta r = \left(m + \frac{1}{2}\right)\lambda\)):</p>
+                $$\Delta r = \frac{\lambda}{2} \implies 2x = \frac{\lambda}{2} \implies x = \frac{\lambda}{4} = \frac{1{,}36\text{ m}}{4} = 0{,}340\text{ m}$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">(c) Khoảng dịch chuyển \(x\) để gặp cực đại tăng cường tiếp theo:</p>
+                <p class="mt-1">Cực đại tăng cường tiếp theo kể từ điểm giữa ứng với bậc \(m = 1\) (\(\Delta r = \lambda\)):</p>
+                $$\Delta r = \lambda \implies 2x = \lambda \implies x = \frac{\lambda}{2} = \frac{1{,}36\text{ m}}{2} = 0{,}680\text{ m}$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> (a) Giao thoa tăng cường; &nbsp;(b) \(x = 0{,}340\text{ m}\); &nbsp;(c) \(x = 0{,}680\text{ m}\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 2 (35.7) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="35.7 khe young 502 nm 1.20 m van sang bac 20 10.6 mm">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 2 (35.7)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Thí nghiệm khe Young</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Ánh sáng đơn sắc có bước sóng \(502\text{ nm}\) chiếu tới hai khe hẹp song song cách nhau một khoảng \(d\). Hình ảnh giao thoa được quan sát trên một màn đặt cách hai khe \(1{,}20\text{ m}\). Vân sáng bậc \(20\) nằm cách vân sáng trung tâm một đoạn \(10{,}6\text{ mm}\). Tìm khoảng cách \(d\) giữa hai khe.
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(\lambda = 502\text{ nm} = 5{,}02 \times 10^{-7}\text{ m}\)</span>
+                <span>\(R = 1{,}20\text{ m}\)</span>
+                <span>\(m = 20\)</span>
+                <span>\(y_{20} = 10{,}6\text{ mm} = 1{,}06 \times 10^{-2}\text{ m}\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Công thức vị trí vân sáng trong giao thoa hai khe:</p>
+                <p class="mt-1">Vì \(y_{20} \ll R\) (góc nhiễu xạ rất nhỏ, \(\sin\theta \approx \tan\theta \approx \dfrac{y_m}{R}\)), tọa độ vân sáng bậc \(m\) so với vân trung tâm là:</p>
+                $$y_m = \frac{m \lambda R}{d}$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Tính khoảng cách \(d\) giữa hai khe:</p>
+                $$d = \frac{m \lambda R}{y_m} = \frac{20 \times (5{,}02 \times 10^{-7}\text{ m}) \times (1{,}20\text{ m})}{1{,}06 \times 10^{-2}\text{ m}} \approx 1{,}1366 \times 10^{-3}\text{ m} \approx 1{,}14\text{ mm}$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> Khoảng cách giữa hai khe là \(d = 1{,}14\text{ mm}\) (hay \(1{,}14 \times 10^{-3}\text{ m}\)).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 3 (35.9) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="35.9 van toi 0.450 mm 75.0 cm 500 nm khoang van">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 3 (35.9)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Khoảng cách giữa các vân tối</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Hai khe hẹp cách nhau \(0{,}450\text{ mm}\) được chiếu sáng bởi ánh sáng đơn sắc có bước sóng \(500\text{ nm}\). Quan sát hệ vân giao thoa trên màn đặt cách hai khe \(75{,}0\text{ cm}\). Tính khoảng cách giữa vạch tối thứ hai và vạch tối thứ ba tính từ vân sáng trung tâm.
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(d = 0{,}450\text{ mm} = 4{,}50 \times 10^{-4}\text{ m}\)</span>
+                <span>\(R = 75{,}0\text{ cm} = 0{,}750\text{ m}\)</span>
+                <span>\(\lambda = 500\text{ nm} = 5{,}00 \times 10^{-7}\text{ m}\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Phân tích vị trí vân tối:</p>
+                <p class="mt-1">Vị trí các vân tối trong giao thoa hai khe được xác định bởi:</p>
+                $$y_{\text{tối}} = \left(m + \frac{1}{2}\right)\frac{\lambda R}{d} \quad (m = 0, 1, 2, \dots)$$
+                <ul class="list-disc list-inside space-y-1 ml-1 mt-1">
+                  <li>Vạch tối thứ hai (ứng với \(m = 1\)): \(y_{\text{tối 2}} = \dfrac{3}{2}\dfrac{\lambda R}{d}\).</li>
+                  <li>Vạch tối thứ ba (ứng với \(m = 2\)): \(y_{\text{tối 3}} = \dfrac{5}{2}\dfrac{\lambda R}{d}\).</li>
+                </ul>
+                <p class="mt-1">Khoảng cách giữa vạch tối thứ hai và vạch tối thứ ba chính bằng một khoảng vân \(\Delta y\):</p>
+                $$\Delta y = y_{\text{tối 3}} - y_{\text{tối 2}} = \left(\frac{5}{2} - \frac{3}{2}\right)\frac{\lambda R}{d} = \frac{\lambda R}{d}$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">Thay số tính toán:</p>
+                $$\Delta y = \frac{(5{,}00 \times 10^{-7}\text{ m}) \times (0{,}750\text{ m})}{4{,}50 \times 10^{-4}\text{ m}} \approx 8{,}33 \times 10^{-4}\text{ m} = 0{,}833\text{ mm}$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> Khoảng cách giữa vạch tối thứ hai và vạch tối thứ ba là \(\Delta y = 0{,}833\text{ mm}\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 4 (35.25) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="35.25 nem khong khi 546 nm 15.0 van/cm goc nem">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 4 (35.25)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Giao thoa nêm không khí (Tìm góc nêm)</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Hai tấm kính phẳng tạo với nhau một nêm không khí góc nhỏ \(\alpha\). Chiếu vuông góc ánh sáng đơn sắc có bước sóng \(546\text{ nm}\) vào mặt nêm. Quan sát theo phương phản xạ thấy các vân giao thoa sáng tối xen kẽ, cứ mỗi centimet dọc theo mặt nêm có \(15{,}0\) vân tối. Tìm góc ở đỉnh nêm \(\alpha\).
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(\lambda = 546\text{ nm} = 5{,}46 \times 10^{-7}\text{ m}\)</span>
+                <span>\(n = 1{,}00\)</span>
+                <span>Mật độ vân: \(15{,}0\text{ vân/cm}\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">1. Phân tích điều kiện giao thoa ở nêm không khí:</p>
+                <p class="mt-1">Tia phản xạ tại mặt dưới nêm không khí (chuyển từ không khí \(n=1\) sang thủy tinh \(n \approx 1{,}5\)) bị đảo pha \(\pi\), còn tia phản xạ tại mặt trên (thủy tinh sang không khí) không bị đảo pha. Điều kiện cực tiểu (vân tối) tại độ dày \(t\) là:</p>
+                $$2t = m\lambda \quad (m = 0, 1, 2, \dots)$$
+                <p>Do đó, giữa hai vân tối liên tiếp (\(\Delta m = 1\)), độ dày của lớp không khí thay đổi một lượng:</p>
+                $$\Delta t = \frac{\lambda}{2}$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">2. Khoảng cách giữa hai vân tối liên tiếp dọc theo mặt nêm:</p>
+                <p class="mt-1">Vì có \(15{,}0\) vân tối trên mỗi centimet (\(10^{-2}\text{ m}\)), khoảng vân dọc theo mặt nêm là:</p>
+                $$\Delta x = \frac{1\text{ cm}}{15{,}0} = \frac{1{,}00 \times 10^{-2}\text{ m}}{15{,}0} \approx 6{,}667 \times 10^{-4}\text{ m}$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">3. Tính góc ở đỉnh nêm \(\alpha\):</p>
+                <p class="mt-1">Vì góc \(\alpha\) rất nhỏ nên \(\tan\alpha \approx \alpha\) (tính bằng radian):</p>
+                $$\alpha \approx \tan\alpha = \frac{\Delta t}{\Delta x} = \frac{\lambda / 2}{\Delta x} = \frac{5{,}46 \times 10^{-7}\text{ m} / 2}{6{,}667 \times 10^{-4}\text{ m}} = \frac{2{,}73 \times 10^{-7}}{6{,}667 \times 10^{-4}} \approx 4{,}10 \times 10^{-4}\text{ rad}$$
+                <p class="text-xs text-slate-600 mt-1">Đổi sang đơn vị độ: \(\alpha = 4{,}10 \times 10^{-4} \times \dfrac{180^\circ}{\pi} \approx 0{,}0235^\circ\).</p>
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> Góc ở đỉnh nêm là \(\alpha = 4{,}10 \times 10^{-4}\text{ rad}\) (tương đương \(0{,}0235^\circ\)).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 5 (35.26) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="35.26 nem khong khi 9.00 cm 0.0800 mm 656 nm mat do van">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 5 (35.26)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Giao thoa nêm không khí (Tìm mật độ vân)</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài:</strong> Hai tấm kính phẳng dài \(9{,}00\text{ cm}\) tiếp xúc nhau ở một đầu và được ngăn cách ở đầu kia bởi một sợi dây mảnh có đường kính \(0{,}0800\text{ mm}\), tạo thành một nêm không khí. Chiếu vuông góc ánh sáng đơn sắc có bước sóng \(656\text{ nm}\) vào mặt nêm. Hỏi quan sát thấy bao nhiêu vân giao thoa (sáng hoặc tối) trên mỗi centimet chiều dài của tấm kính?
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(l = 9{,}00\text{ cm} = 0{,}0900\text{ m}\)</span>
+                <span>\(h = 0{,}0800\text{ mm} = 8{,}00 \times 10^{-5}\text{ m}\)</span>
+                <span>\(\lambda = 656\text{ nm} = 6{,}56 \times 10^{-7}\text{ m}\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">1. Tổng số khoảng vân trên toàn bộ chiều dài \(l\) của nêm:</p>
+                <p class="mt-1">Độ dày của nêm không khí tăng tuyến tính từ \(t = 0\) (ở đầu tiếp xúc) đến \(t = h = 8{,}00 \times 10^{-5}\text{ m}\) (ở đầu chèn sợi dây). Cứ mỗi khi độ dày nêm tăng thêm \(\Delta t = \dfrac{\lambda}{2}\) thì xuất hiện thêm \(1\) vân giao thoa cùng loại.</p>
+                <p>Do đó, tổng số khoảng vân trên cả chiều dài \(9{,}00\text{ cm}\) là:</p>
+                $$N_{\text{tổng}} = \frac{h}{\Delta t} = \frac{h}{\lambda / 2} = \frac{2h}{\lambda} = \frac{2 \times (8{,}00 \times 10^{-5}\text{ m})}{6{,}56 \times 10^{-7}\text{ m}} \approx 243{,}9\text{ vân}$$
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">2. Số vân giao thoa trên mỗi centimet chiều dài:</p>
+                $$n_{\text{vân}} = \frac{N_{\text{tổng}}}{l\text{ (cm)}} = \frac{243{,}9\text{ vân}}{9{,}00\text{ cm}} \approx 27{,}1\text{ vân/cm}$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> Mật độ vân giao thoa quan sát được là \(27{,}1\text{ vân/cm}\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BÀI 6 (35.29) -->
+      <article class="problem-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="35.29 mang dau nuoc 575 nm 1.45 1.33 phan xa tang cuong ban mong">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-uet-900 text-white text-xs font-bold">Bài 6 (35.29)</span>
+              <span class="text-xs font-medium text-uet-700 bg-uet-50 border border-uet-100 px-2.5 py-0.5 rounded-md">Giao thoa bản mỏng (Màng dầu trên nước)</span>
+            </div>
+            <button type="button" onclick="toggleSingleSolution(this)" class="no-print text-xs font-semibold text-uet-700 hover:text-uet-950 px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors shrink-0">
+              Thu gọn
+            </button>
+          </div>
+
+          <div class="mt-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed bg-slate-50/80 p-4 rounded-xl border border-slate-100">
+            <strong>Đề bài (bổ sung đầy đủ theo nguyên bản Sears &amp; Zemansky 35.29):</strong> Một nhà vật lý đo độ dày của một màng dầu (chiết suất \(n_{\text{dầu}} = 1{,}45\)) nổi trên mặt nước (chiết suất \(n_{\text{nước}} = 1{,}33\)). Khi chiếu ánh sáng trắng gần như vuông góc từ trên không khí xuống màng dầu, ông nhận thấy ánh sáng phản xạ bị tăng cường mạnh nhất ở bước sóng \(575\text{ nm}\). Tính độ dày nhỏ nhất có thể có của màng dầu này.
+          </div>
+
+          <div class="solution-wrapper mt-4">
+            <div class="solution-inner space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-4">
+              <div class="bg-amber-50 border border-amber-200/80 rounded-lg px-3.5 py-2 text-xs text-amber-900">
+                <strong>Ghi chú của Giảng viên:</strong> Trong tài liệu PDF bài tập tuần 11, đề bài 35.29 bị khuyết dòng mở đầu chứa chiết suất màng dầu \(n_{\text{dầu}} = 1{,}45\). Khi đi thi hoặc làm bài kiểm tra, dữ kiện chiết suất màng mỏng sẽ luôn được cung cấp đầy đủ.
+              </div>
+
+              <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono bg-blue-50/60 text-uet-900 px-3.5 py-2 rounded-lg border border-blue-100">
+                <span><strong>Tóm tắt:</strong></span>
+                <span>\(n_1 = 1{,}00\) (không khí)</span>
+                <span>\(n_2 = 1{,}45\) (màng dầu)</span>
+                <span>\(n_3 = 1{,}33\) (nước)</span>
+                <span>\(\lambda_0 = 575\text{ nm}\)</span>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">1. Phân tích sự đảo pha khi phản xạ tại hai mặt màng dầu:</p>
+                <ul class="list-disc list-inside space-y-1.5 ml-1 mt-1">
+                  <li><strong>Tia phản xạ 1</strong> (tại mặt phân cách không khí \(n_1 = 1{,}00 \to\) màng dầu \(n_2 = 1{,}45\)): vì \(n_1 &lt; n_2\) nên tia phản xạ <strong>bị đảo pha \(\pi\)</strong> (tương đương quang lộ cộng thêm \(\lambda_0/2\)).</li>
+                  <li><strong>Tia phản xạ 2</strong> (tại mặt phân cách màng dầu \(n_2 = 1{,}45 \to\) nước \(n_3 = 1{,}33\)): vì \(n_2 &gt; n_3\) nên tia phản xạ <strong>không bị đảo pha</strong>.</li>
+                </ul>
+                <p class="mt-1.5">Như vậy giữa hai tia phản xạ có <strong>đúng 1 lần đảo pha \(\pi\)</strong> (rơi vào <em>Trường hợp B</em> trong bài giảng).</p>
+              </div>
+
+              <div>
+                <p class="font-semibold text-uet-900">2. Điều kiện giao thoa tăng cường mạnh nhất (cực đại phản xạ):</p>
+                $$2 n_{\text{dầu}} t = \left(m + \frac{1}{2}\right)\lambda_0 \quad (m = 0, 1, 2, \dots)$$
+                <p class="mt-1">Màng dầu có độ dày nhỏ nhất \(t_{\min} &gt; 0\) ứng với bậc giao thoa \(m = 0\):</p>
+                $$2 n_{\text{dầu}} t_{\min} = \frac{\lambda_0}{2} \implies t_{\min} = \frac{\lambda_0}{4 n_{\text{dầu}}} = \frac{575\text{ nm}}{4 \times 1{,}45} \approx 99{,}1\text{ nm}$$
+              </div>
+
+              <div class="bg-emerald-50/70 border-l-4 border-emerald-600 px-3.5 py-2 rounded-r-lg text-xs sm:text-sm text-slate-800">
+                <strong>Kết luận:</strong> Độ dày nhỏ nhất của màng dầu là \(t_{\min} = 99{,}1\text{ nm}\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- THÔNG BÁO KHI KHÔNG TÌM THẤY KẾT QUẢ -->
+    <div id="emptySearchState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+      <p class="text-slate-600 font-medium">Không tìm thấy bài tập nào khớp với từ khóa của bạn.</p>
+      <button type="button" onclick="resetSearch()" class="mt-3 px-4 py-1.5 bg-uet-900 text-white text-xs font-semibold rounded-lg hover:bg-uet-800 transition-colors">
+        Hiển thị lại toàn bộ bài tập
+      </button>
+    </div>
+
+  </main>
+
+  <!-- FOOTER HỌC THUẬT -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>
+        <span class="font-semibold text-uet-900">Vật Lý Đại Cương 2 &bull; ĐHQGHN - Trường Đại Học Công Nghệ (UET)</span>
+        <span class="hidden sm:inline"> &mdash; Tài liệu hỗ trợ học tập Tuần 11 (Chương 13 &amp; Chương 14).</span>
+      </div>
+      <div class="text-slate-400">
+        Nguồn bài tập: <em>University Physics with Modern Physics</em> (Sears &amp; Zemansky)
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT ĐIỀU KHIỂN TƯƠNG TÁC & RENDER TOÁN HỌC -->
+  <script>
+    // Render công thức KaTeX toàn trang với cơ chế kiểm tra an toàn
+    function renderMath() {
+      try {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\[', right: '\\]', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      } catch (err) {
+        console.warn('KaTeX render fallback:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMath();
+    });
+
+    // Chuyển đổi giữa các Tab: Tất cả / Chương 13 / Chương 14 / Công thức
+    function setActiveTab(tabKey) {
+      const tabs = ['all', 'ch13', 'ch14', 'formulas'];
+      tabs.forEach((key) => {
+        const btn = document.getElementById('tab-' + key);
+        if (!btn) return;
+        if (key === tabKey) {
+          btn.classList.remove('text-slate-600', 'hover:text-uet-900', 'hover:bg-white/70', 'font-medium');
+          btn.classList.add('bg-uet-900', 'text-white', 'shadow-sm', 'font-semibold');
+        } else {
+          btn.classList.remove('bg-uet-900', 'text-white', 'shadow-sm', 'font-semibold');
+          btn.classList.add('text-slate-600', 'hover:text-uet-900', 'hover:bg-white/70', 'font-medium');
+        }
+      });
+
+      const secFormulas = document.getElementById('section-formulas');
+      const secCh13 = document.getElementById('section-ch13');
+      const secCh14 = document.getElementById('section-ch14');
+
+      // Reset ô tìm kiếm khi đổi tab
+      document.getElementById('searchInput').value = '';
+      document.getElementById('emptySearchState').classList.add('hidden');
+      document.querySelectorAll('.problem-card').forEach((card) => card.classList.remove('hidden'));
+
+      if (tabKey === 'all') {
+        secFormulas.classList.remove('hidden');
+        secCh13.classList.remove('hidden');
+        secCh14.classList.remove('hidden');
+      } else if (tabKey === 'ch13') {
+        secFormulas.classList.add('hidden');
+        secCh13.classList.remove('hidden');
+        secCh14.classList.add('hidden');
+      } else if (tabKey === 'ch14') {
+        secFormulas.classList.add('hidden');
+        secCh13.classList.add('hidden');
+        secCh14.classList.remove('hidden');
+      } else if (tabKey === 'formulas') {
+        secFormulas.classList.remove('hidden');
+        secCh13.classList.add('hidden');
+        secCh14.classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Đóng / mở lời giải của một bài tập cụ thể
+    function toggleSingleSolution(buttonEl) {
+      const card = buttonEl.closest('.problem-card');
+      if (!card) return;
+      const wrapper = card.querySelector('.solution-wrapper');
+      if (!wrapper) return;
+
+      const isCollapsed = wrapper.classList.toggle('collapsed');
+      buttonEl.textContent = isCollapsed ? 'Xem lời giải' : 'Thu gọn';
+      if (isCollapsed) {
+        buttonEl.classList.add('bg-uet-50', 'text-uet-800');
+      } else {
+        buttonEl.classList.remove('bg-uet-50', 'text-uet-800');
+      }
+    }
+
+    // Mở tất cả hoặc Ẩn tất cả lời giải (Chế độ tự luyện tập)
+    function toggleAllSolutions(expand) {
+      document.querySelectorAll('.problem-card').forEach((card) => {
+        const wrapper = card.querySelector('.solution-wrapper');
+        const btn = card.querySelector('button');
+        if (!wrapper || !btn) return;
+
+        if (expand) {
+          wrapper.classList.remove('collapsed');
+          btn.textContent = 'Thu gọn';
+          btn.classList.remove('bg-uet-50', 'text-uet-800');
+        } else {
+          wrapper.classList.add('collapsed');
+          btn.textContent = 'Xem lời giải';
+          btn.classList.add('bg-uet-50', 'text-uet-800');
+        }
+      });
+    }
+
+    // Tìm kiếm nhanh bài tập theo mã bài (vd: 33.17, 35.25) hoặc từ khóa vật lý
+    function filterProblems() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const secFormulas = document.getElementById('section-formulas');
+      const secCh13 = document.getElementById('section-ch13');
+      const secCh14 = document.getElementById('section-ch14');
+      const emptyState = document.getElementById('emptySearchState');
+
+      if (!query) {
+        setActiveTab('all');
+        return;
+      }
+
+      secFormulas.classList.add('hidden');
+      secCh13.classList.remove('hidden');
+      secCh14.classList.remove('hidden');
+
+      let visibleCh13 = 0;
+      let visibleCh14 = 0;
+
+      secCh13.querySelectorAll('.problem-card').forEach((card) => {
+        const text = (card.innerText + ' ' + (card.dataset.keywords || '')).toLowerCase();
+        if (text.includes(query)) {
+          card.classList.remove('hidden');
+          visibleCh13++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      secCh14.querySelectorAll('.problem-card').forEach((card) => {
+        const text = (card.innerText + ' ' + (card.dataset.keywords || '')).toLowerCase();
+        if (text.includes(query)) {
+          card.classList.remove('hidden');
+          visibleCh14++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      secCh13.classList.toggle('hidden', visibleCh13 === 0);
+      secCh14.classList.toggle('hidden', visibleCh14 === 0);
+      emptyState.classList.toggle('hidden', visibleCh13 + visibleCh14 > 0);
+    }
+
+    function resetSearch() {
+      document.getElementById('searchInput').value = '';
+      setActiveTab('all');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vật lý Đại cương 2 | Hướng dẫn giải Bài tập Chương 15: Nhiễu xạ (VNU-UET)</title>
+    
+    <!-- Tải Tailwind CSS để xây dựng bố cục tối giản, đáp ứng mọi thiết bị -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tải phông chữ Inter & JetBrains Mono hỗ trợ tiếng Việt đầy đủ, không lỗi dấu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Cấu hình và tải MathJax 3 để hiển thị công thức Vật lý/Toán học sắc nét -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        uet: {
+                            navy: '#0f294a',
+                            blue: '#1d4ed8',
+                            light: '#eff6ff',
+                            border: '#cbd5e1',
+                            slate: '#334155'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tinh chỉnh hiển thị chung và chống tràn ngang */
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Định dạng thanh cuộn mảnh, tinh tế */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Hiệu ứng ẩn/hiện lời giải mượt mà cho chế độ tự luyện */
+        .solution-content {
+            transition: all 0.25s ease-in-out;
+        }
+        .solution-hidden .solution-body {
+            display: none;
+        }
+        .solution-hidden .solution-placeholder {
+            display: flex;
+        }
+        .solution-placeholder {
+            display: none;
+        }
+
+        /* Tối ưu định dạng công thức MathJax trên màn hình nhỏ */
+        mjx-container {
+            overflow-x: auto;
+            overflow-y: hidden;
+            max-width: 100%;
+            padding: 2px 0;
+        }
+
+        /* Chế độ in ấn / Xuất PDF sạch sẽ cho sinh viên */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .exercise-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                break-inside: avoid;
+                margin-bottom: 1.5rem !important;
+            }
+            .solution-hidden .solution-body {
+                display: block !important;
+            }
+            .solution-placeholder {
+                display: none !important;
+            }
+            header {
+                background: #0f294a !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- HEADER HỌC THUẬT VNU-UET -->
+    <header class="bg-uet-navy text-white border-b border-slate-700 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-900/70 border border-blue-400/30 text-blue-200 text-xs font-semibold tracking-wide uppercase mb-2.5">
+                        <span>ĐHQGHN • Trường Đại học Công nghệ (VNU-UET)</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                        Vật lý Đại cương 2 — Tuần 12
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base mt-1">
+                        Hướng dẫn giải chi tiết Bài tập trọng tâm <strong class="text-white font-semibold">Chương 15: Nhiễu xạ (Diffraction)</strong>
+                    </p>
+                </div>
+                <div class="no-print flex flex-wrap items-center gap-2.5">
+                    <button id="toggleAllBtn" onclick="toggleAllSolutions()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-medium border border-white/20 transition cursor-pointer">
+                        <svg id="toggleAllIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                        </svg>
+                        <span id="toggleAllText">Chế độ tự luyện (Ẩn lời giải)</span>
+                    </button>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-uet-blue hover:bg-blue-600 text-white text-sm font-medium shadow-sm transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        <span>In / Lưu PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- THANH CÔNG CỤ LỌC & TÌM KIẾM NHANH -->
+    <nav class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <!-- Các nút lọc chủ đề -->
+                <div class="flex flex-wrap items-center gap-1.5" id="filterTabs">
+                    <button onclick="filterCategory('all')" data-cat="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-sm font-medium bg-uet-navy text-white transition cursor-pointer">
+                        Tất cả (10 bài)
+                    </button>
+                    <button onclick="filterCategory('slits')" data-cat="slits" class="filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                        Nhóm 1: Khe đơn & Hai khe (Bài 1–5)
+                    </button>
+                    <button onclick="filterCategory('grating-circular')" data-cat="grating-circular" class="filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                        Nhóm 2: Cách tử, Tia X & Lỗ tròn (Bài 6–9)
+                    </button>
+                    <a href="#theory-summary" class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-blue-50 text-uet-blue border border-blue-200 hover:bg-blue-100 transition">
+                        Tóm tắt Lý thuyết Ch.15
+                    </a>
+                </div>
+
+                <!-- Ô tìm kiếm theo từ khóa hoặc số bài -->
+                <div class="relative w-full lg:w-64">
+                    <input type="text" id="searchInput" oninput="searchExercises()" placeholder="Tìm bài (vd: Bài 4, Bragg, Airy...)" class="w-full pl-9 pr-3 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-uet-blue focus:border-uet-blue transition">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+        <!-- LỜI DẶN DÒ CỦA GIẢNG VIÊN -->
+        <section class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+            <div class="flex items-start gap-3.5">
+                <div class="p-2.5 rounded-lg bg-uet-light text-uet-blue shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <div class="space-y-2 text-sm sm:text-base text-slate-700">
+                    <h2 class="font-bold text-uet-navy text-base sm:text-lg">Hướng dẫn phương pháp học & giải bài tập Chương 15</h2>
+                    <p>
+                        Chào các em sinh viên. Trong Chương 15 (<strong>Nhiễu xạ Fraunhofer</strong>), toàn bộ các bài toán đều xoay quanh việc xác định hiệu quang trình giữa các nguồn sóng thứ cấp Huygens. Khi làm bài, các em cần đặc biệt lưu ý 3 quy tắc cốt lõi sau để tránh mất điểm đáng tiếc:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-1 text-slate-600 text-sm">
+                        <li><strong>Phân biệt rõ điều kiện Cực tiểu và Cực đại:</strong> Với <em>khe đơn</em> bề rộng $a$, công thức $a\sin\theta = m\lambda$ ($m = \pm 1, \pm 2, \dots$) là điều kiện <strong>cực tiểu (vân tối)</strong>. Ngược lại, với <em>nhiều khe / cách tử</em> chu kỳ $d$, công thức $d\sin\theta = m\lambda$ ($m = 0, \pm 1, \pm 2, \dots$) là điều kiện <strong>cực đại chính (vân sáng)</strong>.</li>
+                        <li><strong>Đơn vị góc trong hàm cường độ:</strong> Khi tính giá trị hàm $\left[\frac{\sin(\beta/2)}{\beta/2}\right]^2$, giá trị $\beta/2$ ở mẫu số <strong>bắt buộc phải tính theo đơn vị radian (rad)</strong>, và máy tính cầm tay phải chuyển sang chế độ <code>RAD</code> khi bấm $\sin(\beta/2)$.</li>
+                        <li><strong>Điều kiện gần đúng góc nhỏ:</strong> Chỉ áp dụng $\sin\theta \approx \tan\theta \approx \frac{y}{x}$ khi góc lệch $\theta$ nhỏ (thường $\theta < 10^\circ$, tức $y \ll x$). Ở các bài góc lớn (như Bài 3, 6, 7, 9), phải tính trực tiếp qua hàm lượng giác $\sin\theta$.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- BẢNG TÓM TẮT CÔNG THỨC LÝ THUYẾT CHƯƠNG 15 (THEO SLIDE BÀI GIẢNG TUẦN 12) -->
+        <section id="theory-summary" class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
+            <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-uet-blue">Cơ sở lý thuyết (Slide Tuần 12)</span>
+                    <h2 class="text-lg font-bold text-uet-navy mt-0.5">Hệ thống công thức trọng tâm Chương 15: Nhiễu xạ</h2>
+                </div>
+            </div>
+            <div class="p-5 sm:p-6 overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="border-b-2 border-slate-200 text-uet-navy bg-slate-50/70">
+                            <th class="py-2.5 px-3 font-semibold w-1/4">Hiện tượng / Mô hình</th>
+                            <th class="py-2.5 px-3 font-semibold w-2/5">Công thức toán học</th>
+                            <th class="py-2.5 px-3 font-semibold w-1/3">Giải thích đại lượng & Lưu ý</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-700">
+                        <tr>
+                            <td class="py-3 px-3 font-medium text-slate-900">1. Nhiễu xạ qua một khe hẹp (Bề rộng $a$)</td>
+                            <td class="py-3 px-3">
+                                <div>Vân tối: $a\sin\theta = m\lambda \quad (m = \pm 1, \pm 2, \dots)$</div>
+                                <div class="mt-1">Góc nhỏ: $y_m \approx x \frac{m\lambda}{a}$</div>
+                            </td>
+                            <td class="py-3 px-3 text-xs sm:text-sm">$m=0$ là tâm vân sáng trung tâm. Bề rộng vân trung tâm: $\Delta y_0 = 2y_1 = \frac{2x\lambda}{a}$.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-3 font-medium text-slate-900">2. Cường độ nhiễu xạ một khe</td>
+                            <td class="py-3 px-3">
+                                <div>$I(\theta) = I_0 \left[\frac{\sin(\beta/2)}{\beta/2}\right]^2$</div>
+                                <div class="mt-1">với $\beta = \frac{2\pi a\sin\theta}{\lambda} \Rightarrow \frac{\beta}{2} = \frac{\pi a\sin\theta}{\lambda}$</div>
+                            </td>
+                            <td class="py-3 px-3 text-xs sm:text-sm">$I_0$: cường độ tại $\theta = 0$. $\beta$ là độ lệch pha giữa hai mép khe (tính theo <strong>rad</strong>).</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-3 font-medium text-slate-900">3. Giao thoa & Nhiễu xạ hai khe hữu hạn</td>
+                            <td class="py-3 px-3">
+                                <div>$I(\theta) = I_0 \cos^2\left(\frac{\varphi}{2}\right) \left[\frac{\sin(\beta/2)}{\beta/2}\right]^2$</div>
+                                <div class="mt-1">với $\varphi = \frac{2\pi d\sin\theta}{\lambda}$; $\beta = \frac{2\pi a\sin\theta}{\lambda}$</div>
+                            </td>
+                            <td class="py-3 px-3 text-xs sm:text-sm">Cực đại khuyết (missing orders) xảy ra khi $d\sin\theta = m_i\lambda$ trùng $a\sin\theta = m_d\lambda \Rightarrow \frac{m_i}{m_d} = \frac{d}{a}$.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-3 font-medium text-slate-900">4. Cách tử nhiễu xạ (Chu kỳ $d$)</td>
+                            <td class="py-3 px-3">
+                                <div>Cực đại chính: $d\sin\theta = m\lambda \quad (m = 0, \pm 1, \pm 2, \dots)$</div>
+                                <div class="mt-1">Độ phân giải: $R = \frac{\lambda}{\Delta\lambda} = Nm$</div>
+                            </td>
+                            <td class="py-3 px-3 text-xs sm:text-sm">Nếu mật độ vạch là $n$ (vạch/cm) thì $d = \frac{1}{n}$ (cm). Điều kiện tồn tại cực đại: $|\sin\theta| \le 1$.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-3 font-medium text-slate-900">5. Nhiễu xạ tia X trên tinh thể (Bragg)</td>
+                            <td class="py-3 px-3">
+                                <div>$2d\sin\theta = m\lambda \quad (m = 1, 2, 3, \dots)$</div>
+                            </td>
+                            <td class="py-3 px-3 text-xs sm:text-sm">$d$: khoảng cách giữa các mặt phẳng nguyên tử. $\theta$: <strong>góc trượt</strong> (góc giữa tia tới và mặt phẳng tinh thể).</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-3 font-medium text-slate-900">6. Nhiễu xạ qua lỗ tròn & Tiêu chuẩn Rayleigh</td>
+                            <td class="py-3 px-3">
+                                <div>Vòng tối thứ nhất: $\sin\theta_1 = 1,22\frac{\lambda}{D}$</div>
+                                <div class="mt-1">Giới hạn phân giải: $\theta_{\min} \approx 1,22\frac{\lambda}{D}$</div>
+                            </td>
+                            <td class="py-3 px-3 text-xs sm:text-sm">$D$: đường kính lỗ tròn / khẩu độ ống kính ($D = f / N$ với khẩu độ $f/N$). Đĩa Airy có bán kính góc $\theta_1$.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- DANH SÁCH MỤC LỤC NHANH CÁC BÀI TẬP -->
+        <section class="no-print bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Mục lục nhanh 10 bài tập trong phiếu bài tập Tuần 12</div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs sm:text-sm">
+                <a href="#bai-1" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-uet-blue hover:bg-uet-light text-slate-700 hover:text-uet-blue font-medium transition truncate">Bài 1 (36.1): Khe đơn</a>
+                <a href="#bai-2" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-uet-blue hover:bg-uet-light text-slate-700 hover:text-uet-blue font-medium transition truncate">Bài 2 (36.11): Bề rộng vân</a>
+                <a href="#bai-3" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-uet-blue hover:bg-uet-light text-slate-700 hover:text-uet-blue font-medium transition truncate">Bài 3 (36.13): Cực tiểu $90^\circ$</a>
+                <a href="#bai-4" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-uet-blue hover:bg-uet-light text-slate-700 hover:text-uet-blue font-medium transition truncate">Bài 4 (36.18): Cường độ 2 khe</a>
+                <a href="#bai-5" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-uet-blue hover:bg-uet-light text-slate-700 hover:text-uet-blue font-medium transition truncate">Bài 5 (36.20): Vân khuyết $d=3a$</a>
+                <a href="#bai-6" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-uet-blue hover:bg-uet-light text-slate-700 hover:text-uet-blue font-medium transition truncate">Bài 6 (36.23): Cách tử</a>
+                <a href="#bai-7" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-uet-blue hover:bg-uet-light text-slate-700 hover:text-uet-blue font-medium transition truncate">Bài 7 (36.36): Nhiễu xạ Bragg</a>
+                <a href="#bai-8" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-uet-blue hover:bg-uet-light text-slate-700 hover:text-uet-blue font-medium transition truncate">Bài 8 (36.37): Đĩa Airy</a>
+                <a href="#bai-8b" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-uet-blue hover:bg-uet-light text-slate-700 hover:text-uet-blue font-medium transition truncate">Bài 8b (36.44): Nhiếp ảnh</a>
+                <a href="#bai-9" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-uet-blue hover:bg-uet-light text-slate-700 hover:text-uet-blue font-medium transition truncate">Bài 9 (36.49): Số vân tối max</a>
+            </div>
+        </section>
+
+        <!-- THÔNG BÁO KHI TÌM KIẾM KHÔNG CÓ KẾT QUẢ -->
+        <div id="noResultMsg" class="hidden bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500">
+            Không tìm thấy bài tập nào phù hợp với từ khóa tìm kiếm. Vui lòng thử lại với từ khóa khác.
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- BÀI 1 (36.1) -->
+        <!-- ===================================================================== -->
+        <article id="bai-1" data-category="slits" class="exercise-card bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-md bg-uet-navy text-white text-xs font-bold">BÀI 1</span>
+                    <span class="text-xs font-mono text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded">Mã bài: 36.1 **</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">Nhiễu xạ qua một khe hẹp — Xác định bước sóng ánh sáng</h3>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print text-xs font-medium text-uet-blue hover:text-blue-800 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition cursor-pointer">
+                    Ẩn/Hiện lời giải
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <!-- Đề bài -->
+                <div class="bg-slate-50/80 border-l-4 border-uet-navy p-4 rounded-r-lg text-slate-800 text-sm sm:text-base">
+                    <p class="font-semibold text-uet-navy text-xs uppercase tracking-wider mb-1">Đề bài:</p>
+                    <p>Ánh sáng đơn sắc từ một nguồn ở rất xa tới một khe có bề rộng $0,750\text{ mm}$. Trên một màn cách khe $2,00\text{ m}$, khoảng cách từ vân cực đại trung tâm đến vân cực tiểu thứ nhất được đo là $1,35\text{ mm}$. Tính bước sóng của ánh sáng.</p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-placeholder items-center justify-center p-6 bg-slate-50 rounded-lg border border-dashed border-slate-300 text-slate-500 text-sm">
+                        Lời giải đang được ẩn để tự luyện. Nhấn "Ẩn/Hiện lời giải" ở góc trên bên phải bài để đối chiếu kết quả.
+                    </div>
+                    <div class="solution-body space-y-4 text-sm sm:text-base text-slate-700">
+                        <!-- Tóm tắt -->
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                1. Tóm tắt dữ kiện & Quy đổi đơn vị chuẩn SI
+                            </h4>
+                            <ul class="mt-1.5 pl-4 space-y-1 text-slate-600">
+                                <li>Bề rộng khe đơn: $a = 0,750\text{ mm} = 0,750 \times 10^{-3}\text{ m} = 7,50 \times 10^{-4}\text{ m}$.</li>
+                                <li>Khoảng cách từ khe đến màn quan sát: $x = 2,00\text{ m}$.</li>
+                                <li>Vị trí vân cực tiểu thứ nhất ($m = 1$) so với tâm vân sáng trung tâm: $y_1 = 1,35\text{ mm} = 1,35 \times 10^{-3}\text{ m}$.</li>
+                                <li>Yêu cầu: Tính bước sóng $\lambda$ (thường biểu diễn ra đơn vị $\text{nm}$).</li>
+                            </ul>
+                        </div>
+
+                        <!-- Lý thuyết -->
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                2. Cơ sở lý thuyết & Lời giải chi tiết
+                            </h4>
+                            <p class="mt-1.5">
+                                Vì nguồn sáng ở rất xa khe nên chùm tia tới là chùm tia song song, đây là hiện tượng <strong>nhiễu xạ Fraunhofer qua một khe hẹp</strong> (Mục 15.2, Slide 12–14). Điều kiện để tại góc lệch $\theta_m$ xuất hiện vân cực tiểu (vân tối) bậc $m$ là:
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$a\sin\theta_m = m\lambda \quad (m = \pm 1, \pm 2, \pm 3, \dots)$$
+                            </div>
+                            <p>
+                                Xét vân cực tiểu thứ nhất ứng với $m = 1$. Do khoảng cách trên màn $y_1 = 1,35\text{ mm}$ rất nhỏ so với khoảng cách $x = 2,00\text{ m}$ ($y_1 \ll x$), góc lệch $\theta_1$ rất nhỏ nên ta áp dụng phép gần đúng góc nhỏ:
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\sin\theta_1 \approx \tan\theta_1 = \frac{y_1}{x}$$
+                            </div>
+                            <p>Thay vào điều kiện vân tối bậc $m = 1$, ta rút ra biểu thức tính bước sóng $\lambda$:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$a \cdot \frac{y_1}{x} = 1 \cdot \lambda \implies \lambda = \frac{a \cdot y_1}{x}$$
+                            </div>
+                            <p>Thay các giá trị đã quy đổi về hệ SI vào công thức:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\lambda = \frac{(7,50 \times 10^{-4}\text{ m}) \cdot (1,35 \times 10^{-3}\text{ m})}{2,00\text{ m}} = 5,0625 \times 10^{-7}\text{ m} \approx 506\text{ nm}$$
+                            </div>
+                        </div>
+
+                        <!-- Kết luận -->
+                        <div class="bg-uet-light/70 border border-blue-200 rounded-lg px-4 py-3 text-uet-navy font-medium">
+                            <strong>Đáp số:</strong> Bước sóng của ánh sáng đơn sắc là $\lambda = 5,06 \times 10^{-7}\text{ m} = 506\text{ nm}$ (ánh sáng vùng màu lục - lam).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===================================================================== -->
+        <!-- BÀI 2 (36.11) -->
+        <!-- ===================================================================== -->
+        <article id="bai-2" data-category="slits" class="exercise-card bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-md bg-uet-navy text-white text-xs font-bold">BÀI 2</span>
+                    <span class="text-xs font-mono text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded">Mã bài: 36.11 **</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">Bề rộng vân sáng trung tâm và vân sáng bậc nhất</h3>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print text-xs font-medium text-uet-blue hover:text-blue-800 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition cursor-pointer">
+                    Ẩn/Hiện lời giải
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <div class="bg-slate-50/80 border-l-4 border-uet-navy p-4 rounded-r-lg text-slate-800 text-sm sm:text-base">
+                    <p class="font-semibold text-uet-navy text-xs uppercase tracking-wider mb-1">Đề bài:</p>
+                    <p>Ánh sáng đỏ có bước sóng $633\text{ nm}$ từ laser heli-neon đi qua một khe rộng $0,350\text{ mm}$. Hình nhiễu xạ quan sát được trên màn cách khe $3,00\text{ m}$. Định nghĩa bề rộng một vân sáng là khoảng cách giữa hai cực tiểu nằm hai bên nó.<br>
+                    (a) Bề rộng vân sáng trung tâm là bao nhiêu?<br>
+                    (b) Bề rộng của vân sáng thứ nhất nằm hai bên vân trung tâm là bao nhiêu?</p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-placeholder items-center justify-center p-6 bg-slate-50 rounded-lg border border-dashed border-slate-300 text-slate-500 text-sm">
+                        Lời giải đang được ẩn để tự luyện. Nhấn "Ẩn/Hiện lời giải" để xem chi tiết.
+                    </div>
+                    <div class="solution-body space-y-4 text-sm sm:text-base text-slate-700">
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                1. Tóm tắt dữ kiện & Quy đổi đơn vị chuẩn SI
+                            </h4>
+                            <ul class="mt-1.5 pl-4 space-y-1 text-slate-600">
+                                <li>Bước sóng laser He-Ne: $\lambda = 633\text{ nm} = 633 \times 10^{-9}\text{ m} = 6,33 \times 10^{-7}\text{ m}$.</li>
+                                <li>Bề rộng khe đơn: $a = 0,350\text{ mm} = 3,50 \times 10^{-4}\text{ m}$.</li>
+                                <li>Khoảng cách từ khe tới màn: $x = 3,00\text{ m}$.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                2. Lời giải chi tiết
+                            </h4>
+                            <p class="mt-1.5">
+                                Vì $\lambda \ll a$ ($6,33 \times 10^{-7}\text{ m} \ll 3,50 \times 10^{-4}\text{ m}$), các góc nhiễu xạ đều rất nhỏ ($\sin\theta \approx \tan\theta \approx y/x$). Tọa độ của vân cực tiểu (vân tối) bậc $m$ trên màn tính từ tâm $O$ là (Slide 14):
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$y_m = x\frac{m\lambda}{a} \quad (m = \pm 1, \pm 2, \pm 3, \dots)$$
+                            </div>
+
+                            <p class="font-semibold text-slate-900 mt-3">(a) Tính bề rộng vân sáng trung tâm ($\Delta y_0$):</p>
+                            <p>
+                                Vân sáng trung tâm nằm đối xứng qua tâm $O$ và được giới hạn bởi hai vân cực tiểu bậc nhất ở hai phía ($m = -1$ và $m = +1$). Do đó, bề rộng vân sáng trung tâm bằng hai lần khoảng cách từ tâm đến vân tối thứ nhất:
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\Delta y_0 = y_{+1} - y_{-1} = 2y_1 = \frac{2x\lambda}{a}$$
+                            </div>
+                            <p>Thay số vào biểu thức:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\Delta y_0 = \frac{2 \times (3,00\text{ m}) \times (6,33 \times 10^{-7}\text{ m})}{3,50 \times 10^{-4}\text{ m}} = 1,085 \times 10^{-2}\text{ m} \approx 10,9\text{ mm}$$
+                            </div>
+
+                            <p class="font-semibold text-slate-900 mt-3">(b) Tính bề rộng của vân sáng thứ nhất nằm hai bên vân trung tâm ($\Delta y_1$):</p>
+                            <p>
+                                Vân sáng thứ nhất ở mỗi bên được giới hạn bởi vân cực tiểu bậc nhất ($m = 1$) và vân cực tiểu bậc hai ($m = 2$) ở cùng phía đó (tương tự với $m = -1$ và $m = -2$ ở phía đối diện). Vậy bề rộng của mỗi vân sáng thứ nhất là:
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\Delta y_1 = y_2 - y_1 = x\frac{2\lambda}{a} - x\frac{\lambda}{a} = \frac{x\lambda}{a} = \frac{\Delta y_0}{2}$$
+                            </div>
+                            <p>Thay số:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\Delta y_1 = \frac{(3,00\text{ m}) \times (6,33 \times 10^{-7}\text{ m})}{3,50 \times 10^{-4}\text{ m}} = 5,426 \times 10^{-3}\text{ m} \approx 5,43\text{ mm}$$
+                            </div>
+                            <p class="text-xs text-slate-500 italic">
+                                * Nhận xét lý thuyết (Slide 19): Đúng như đặc điểm của nhiễu xạ một khe, vân sáng trung tâm có bề rộng gấp đôi bề rộng của các vân sáng phụ hai bên ($\Delta y_0 = 2\Delta y_1$).
+                            </p>
+                        </div>
+
+                        <div class="bg-uet-light/70 border border-blue-200 rounded-lg px-4 py-3 text-uet-navy font-medium">
+                            <strong>Đáp số:</strong> (a) Bề rộng vân sáng trung tâm là $10,9\text{ mm}$ ($10,85\text{ mm}$); (b) Bề rộng mỗi vân sáng thứ nhất ở hai bên là $5,43\text{ mm}$.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===================================================================== -->
+        <!-- BÀI 3 (36.13) -->
+        <!-- ===================================================================== -->
+        <article id="bai-3" data-category="slits" class="exercise-card bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-md bg-uet-navy text-white text-xs font-bold">BÀI 3</span>
+                    <span class="text-xs font-mono text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded">Mã bài: 36.13 **</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">Nhiễu xạ góc rộng & Phân bố cường độ sáng</h3>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print text-xs font-medium text-uet-blue hover:text-blue-800 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition cursor-pointer">
+                    Ẩn/Hiện lời giải
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <div class="bg-slate-50/80 border-l-4 border-uet-navy p-4 rounded-r-lg text-slate-800 text-sm sm:text-base">
+                    <p class="font-semibold text-uet-navy text-xs uppercase tracking-wider mb-1">Đề bài:</p>
+                    <p>Ánh sáng đơn sắc có bước sóng $580\text{ nm}$ đi qua một khe hẹp và hình nhiễu xạ được quan sát trên màn. Nguồn sáng và màn đủ xa để có thể coi là nhiễu xạ Fraunhofer.<br>
+                    (a) Nếu cực tiểu nhiễu xạ bậc một xuất hiện tại $\pm 90,0^\circ$, nghĩa là cực đại trung tâm chiếm trọn màn, thì độ rộng khe là bao nhiêu?<br>
+                    (b) Với độ rộng khe vừa tính ở (a), tỉ số cường độ tại góc $\theta = 45,0^\circ$ so với cường độ tại $\theta = 0$ là bao nhiêu?</p>
+                    <p class="text-xs text-amber-700 mt-1.5"><em>* Lưu ý sư phạm: Trong file đề PDF gốc, ký hiệu góc $\theta$ ở ý (b) bị lỗi phông chữ thành chữ "l = 45.0°", ký hiệu vật lý chính xác là $\theta = 45,0^\circ$.</em></p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-placeholder items-center justify-center p-6 bg-slate-50 rounded-lg border border-dashed border-slate-300 text-slate-500 text-sm">
+                        Lời giải đang được ẩn để tự luyện. Nhấn "Ẩn/Hiện lời giải" để xem chi tiết.
+                    </div>
+                    <div class="solution-body space-y-4 text-sm sm:text-base text-slate-700">
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                1. Tóm tắt dữ kiện
+                            </h4>
+                            <ul class="mt-1.5 pl-4 space-y-1 text-slate-600">
+                                <li>Bước sóng ánh sáng: $\lambda = 580\text{ nm} = 580 \times 10^{-9}\text{ m}$.</li>
+                                <li>Cực tiểu bậc một ($m = \pm 1$) nằm ở góc $\theta_1 = \pm 90,0^\circ$.</li>
+                                <li>Tính: (a) Độ rộng khe $a$; (b) Tỉ số cường độ $I(\theta) / I_0$ tại góc $\theta = 45,0^\circ$.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                2. Lời giải chi tiết
+                            </h4>
+                            <p class="font-semibold text-slate-900 mt-2">(a) Tính độ rộng khe $a$:</p>
+                            <p>
+                                Vì góc nhiễu xạ ở đây rất lớn ($\theta_1 = 90,0^\circ$), ta <strong>không được dùng gần đúng góc nhỏ</strong> mà phải dùng trực tiếp phương trình chính xác của vân cực tiểu khe đơn (Slide 12):
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$a\sin\theta_m = m\lambda$$
+                            </div>
+                            <p>Với $m = 1$ và $\theta_1 = 90,0^\circ$, ta có $\sin(90,0^\circ) = 1$, suy ra:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$a \cdot \sin(90,0^\circ) = 1 \cdot \lambda \implies a = \lambda = 580\text{ nm} = 5,80 \times 10^{-7}\text{ m}$$
+                            </div>
+                            <p class="text-xs text-slate-500 italic">
+                                * Liên hệ Slide 20 (Hình a): Khi độ rộng khe bằng đúng bước sóng ($a = \lambda$), vân trung tâm mở rộng ra toàn bộ góc không gian từ $-90^\circ$ đến $+90^\circ$ và không có các cực đại phụ hai bên.
+                            </p>
+
+                            <p class="font-semibold text-slate-900 mt-3">(b) Tính tỉ số cường độ $I / I_0$ tại góc $\theta = 45,0^\circ$:</p>
+                            <p>
+                                Theo biểu thức phân bố cường độ trong mô hình nhiễu xạ một khe (Mục 15.3, Slide 17):
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\frac{I(\theta)}{I_0} = \left[\frac{\sin(\beta/2)}{\beta/2}\right]^2 \quad \text{với} \quad \frac{\beta}{2} = \frac{\pi a \sin\theta}{\lambda}$$
+                            </div>
+                            <p>Thay $a = \lambda$ (từ câu a) và $\theta = 45,0^\circ$ vào biểu thức pha $\beta/2$:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\frac{\beta}{2} = \frac{\pi \lambda \sin(45,0^\circ)}{\lambda} = \pi \cdot \frac{\sqrt{2}}{2} \approx 2,2214\text{ rad}$$
+                            </div>
+                            <p>Thay giá trị $\beta/2$ (tính bằng radian) vào công thức tỉ số cường độ:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\frac{I(45,0^\circ)}{I_0} = \left[\frac{\sin(2,2214\text{ rad})}{2,2214\text{ rad}}\right]^2 = \left(\frac{0,79597}{2,22144}\right)^2 = (0,35831)^2 \approx 0,128$$
+                            </div>
+                        </div>
+
+                        <div class="bg-uet-light/70 border border-blue-200 rounded-lg px-4 py-3 text-uet-navy font-medium">
+                            <strong>Đáp số:</strong> (a) Độ rộng khe là $a = 580\text{ nm}$ ($5,80 \times 10^{-7}\text{ m}$); (b) Tỉ số cường độ sáng là $I/I_0 = 0,128$ (hay $12,8\%$).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===================================================================== -->
+        <!-- BÀI 4 (36.18) -->
+        <!-- ===================================================================== -->
+        <article id="bai-4" data-category="slits" class="exercise-card bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-md bg-uet-navy text-white text-xs font-bold">BÀI 4</span>
+                    <span class="text-xs font-mono text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded">Mã bài: 36.18 *</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">Kết hợp Giao thoa và Nhiễu xạ qua hai khe hữu hạn</h3>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print text-xs font-medium text-uet-blue hover:text-blue-800 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition cursor-pointer">
+                    Ẩn/Hiện lời giải
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <div class="bg-slate-50/80 border-l-4 border-uet-navy p-4 rounded-r-lg text-slate-800 text-sm sm:text-base">
+                    <p class="font-semibold text-uet-navy text-xs uppercase tracking-wider mb-1">Đề bài:</p>
+                    <p>Chùm tia sáng đơn sắc song song có bước sóng $568\text{ nm}$ chiếu vào hai khe giống hệt nhau và tạo nên một vân giao thoa trên màn cách khe $75,0\text{ cm}$. Tâm của hai khe cách nhau $0,640\text{ mm}$ và bề rộng mỗi khe là $0,434\text{ mm}$. Nếu cường độ tại tâm của cực đại trung tâm là $5,00 \times 10^{-4}\text{ W/m}^2$ thì cường độ tại một điểm trên màn cách tâm cực đại trung tâm $0,900\text{ mm}$ là bao nhiêu?</p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-placeholder items-center justify-center p-6 bg-slate-50 rounded-lg border border-dashed border-slate-300 text-slate-500 text-sm">
+                        Lời giải đang được ẩn để tự luyện. Nhấn "Ẩn/Hiện lời giải" để xem chi tiết.
+                    </div>
+                    <div class="solution-body space-y-4 text-sm sm:text-base text-slate-700">
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                1. Tóm tắt dữ kiện & Quy đổi đơn vị chuẩn SI
+                            </h4>
+                            <ul class="mt-1.5 pl-4 space-y-1 text-slate-600">
+                                <li>Bước sóng ánh sáng: $\lambda = 568\text{ nm} = 5,68 \times 10^{-7}\text{ m}$.</li>
+                                <li>Khoảng cách từ mặt phẳng hai khe đến màn: $x = 75,0\text{ cm} = 0,750\text{ m}$.</li>
+                                <li>Khoảng cách giữa hai tâm khe: $d = 0,640\text{ mm} = 6,40 \times 10^{-4}\text{ m}$.</li>
+                                <li>Bề rộng mỗi khe: $a = 0,434\text{ mm} = 4,34 \times 10^{-4}\text{ m}$.</li>
+                                <li>Cường độ cực đại trung tâm: $I_0 = 5,00 \times 10^{-4}\text{ W/m}^2$.</li>
+                                <li>Tọa độ điểm quan sát trên màn: $y = 0,900\text{ mm} = 9,00 \times 10^{-4}\text{ m}$.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                2. Cơ sở lý thuyết & Lời giải chi tiết
+                            </h4>
+                            <p class="mt-1.5">
+                                Vì mỗi khe có bề rộng hữu hạn $a$, hệ vân trên màn là sự kết hợp giữa <strong>giao thoa hai khe</strong> và <strong>đường bao nhiễu xạ một khe</strong> (Mục 15.4B, Slide 23). Cường độ sáng tổng hợp tại góc lệch $\theta$ là:
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$I(\theta) = I_0 \cos^2\left(\frac{\varphi}{2}\right) \left[\frac{\sin(\beta/2)}{\beta/2}\right]^2$$
+                            </div>
+                            <p>trong đó $\varphi = \frac{2\pi d \sin\theta}{\lambda}$ là độ lệch pha giao thoa giữa hai khe, và $\beta = \frac{2\pi a \sin\theta}{\lambda}$ là độ lệch pha nhiễu xạ giữa hai mép của một khe.</p>
+
+                            <p class="font-semibold text-slate-900 mt-3">Bước 1: Xác định $\sin\theta$ tại điểm quan sát $y = 0,900\text{ mm}$</p>
+                            <p>Do $y = 0,900\text{ mm} \ll x = 750\text{ mm}$, góc lệch $\theta$ rất nhỏ nên:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\sin\theta \approx \tan\theta = \frac{y}{x} = \frac{9,00 \times 10^{-4}\text{ m}}{0,750\text{ m}} = 1,20 \times 10^{-3}$$
+                            </div>
+
+                            <p class="font-semibold text-slate-900 mt-3">Bước 2: Tính các góc pha $\varphi/2$ và $\beta/2$ (đơn vị radian)</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\frac{\varphi}{2} = \frac{\pi d \sin\theta}{\lambda} = \frac{\pi \times (6,40 \times 10^{-4}\text{ m}) \times (1,20 \times 10^{-3})}{5,68 \times 10^{-7}\text{ m}} = \frac{7,68}{5,68}\pi \approx 1,3521\pi\text{ rad} \approx 4,2478\text{ rad}$$
+                                $$\frac{\beta}{2} = \frac{\pi a \sin\theta}{\lambda} = \frac{\pi \times (4,34 \times 10^{-4}\text{ m}) \times (1,20 \times 10^{-3})}{5,68 \times 10^{-7}\text{ m}} = \frac{5,208}{5,68}\pi \approx 0,9169\pi\text{ rad} \approx 2,8805\text{ rad}$$
+                            </div>
+
+                            <p class="font-semibold text-slate-900 mt-3">Bước 3: Tính thừa số giao thoa và thừa số nhiễu xạ</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\cos^2\left(\frac{\varphi}{2}\right) = \cos^2(4,2478\text{ rad}) \approx (-0,44795)^2 \approx 0,20066$$
+                                $$\left[\frac{\sin(\beta/2)}{\beta/2}\right]^2 = \left[\frac{\sin(2,8805\text{ rad})}{2,8805\text{ rad}}\right]^2 = \left(\frac{0,25812}{2,8805}\right)^2 \approx (0,08961)^2 \approx 0,008030$$
+                            </div>
+
+                            <p class="font-semibold text-slate-900 mt-3">Bước 4: Tính cường độ sáng $I$ tại điểm đang xét</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$I = (5,00 \times 10^{-4}\text{ W/m}^2) \times 0,20066 \times 0,008030 \approx 8,06 \times 10^{-7}\text{ W/m}^2$$
+                            </div>
+                        </div>
+
+                        <div class="bg-uet-light/70 border border-blue-200 rounded-lg px-4 py-3 text-uet-navy font-medium">
+                            <strong>Đáp số:</strong> Cường độ sáng tại điểm cách tâm cực đại trung tâm $0,900\text{ mm}$ là $I = 8,06 \times 10^{-7}\text{ W/m}^2$.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===================================================================== -->
+        <!-- BÀI 5 (36.20) -->
+        <!-- ===================================================================== -->
+        <article id="bai-5" data-category="slits" class="exercise-card bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-md bg-uet-navy text-white text-xs font-bold">BÀI 5</span>
+                    <span class="text-xs font-mono text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded">Mã bài: 36.20 **</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">Phân tích cực đại bị khuyết (Missing Orders) với $d = 3a$</h3>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print text-xs font-medium text-uet-blue hover:text-blue-800 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition cursor-pointer">
+                    Ẩn/Hiện lời giải
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <div class="bg-slate-50/80 border-l-4 border-uet-navy p-4 rounded-r-lg text-slate-800 text-sm sm:text-base">
+                    <p class="font-semibold text-uet-navy text-xs uppercase tracking-wider mb-1">Đề bài:</p>
+                    <p>Xét hình giao thoa tạo bởi hai khe song song, mỗi khe có bề rộng $a$ và khoảng cách giữa hai tâm khe là $d = 3a$. Hai khe được chiếu sáng bởi ánh sáng tới vuông góc có bước sóng $\lambda$.<br>
+                    (a) Trước hết, bỏ qua hiệu ứng nhiễu xạ do độ rộng khe. Ở những góc $\theta$ nào so với cực đại trung tâm sẽ xuất hiện bốn cực đại tiếp theo trong hình giao thoa hai khe? (Trả lời theo $d$ và $\lambda$).<br>
+                    (b) Bây giờ xét thêm hiệu ứng nhiễu xạ. Nếu cường độ tại $\theta = 0^\circ$ là $I_0$, thì cường độ tại các góc trong phần (a) là bao nhiêu?<br>
+                    (c) Những cực đại giao thoa hai khe nào bị mất trong hình?<br>
+                    (d) So sánh kết quả của bạn với hình minh họa trong Hình 36.12c (Slide 23 bài giảng). Điểm khác nhau ở đâu?</p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-placeholder items-center justify-center p-6 bg-slate-50 rounded-lg border border-dashed border-slate-300 text-slate-500 text-sm">
+                        Lời giải đang được ẩn để tự luyện. Nhấn "Ẩn/Hiện lời giải" để xem chi tiết.
+                    </div>
+                    <div class="solution-body space-y-4 text-sm sm:text-base text-slate-700">
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                Lời giải chi tiết từng phần
+                            </h4>
+
+                            <p class="font-semibold text-slate-900 mt-2">(a) Góc của 4 cực đại giao thoa tiếp theo khi bỏ qua nhiễu xạ:</p>
+                            <p>
+                                Khi bỏ qua bề rộng khe, điều kiện cực đại giao thoa hai khe là $d\sin\theta = m_i\lambda$ ($m_i = 0, \pm 1, \pm 2, \dots$), từ đó $\theta_{m_i} = \arcsin\left(\frac{m_i\lambda}{d}\right)$.
+                            </p>
+                            <ul class="mt-1.5 pl-4 space-y-1 text-slate-700">
+                                <li>Xét ở <strong>một phía</strong> của cực đại trung tâm ($m_i = 0$), 4 cực đại liên tiếp tiếp theo ứng với $m_i = 1, 2, 3, 4$ có góc lệch lần lượt là:
+                                    $$\theta_1 = \arcsin\left(\frac{\lambda}{d}\right), \quad \theta_2 = \arcsin\left(\frac{2\lambda}{d}\right), \quad \theta_3 = \arcsin\left(\frac{3\lambda}{d}\right), \quad \theta_4 = \arcsin\left(\frac{4\lambda}{d}\right)$$
+                                </li>
+                                <li><em>(Lưu ý mở rộng: Nếu tính đối xứng cả hai phía của cực đại trung tâm thì 4 cực đại gần tâm nhất ứng với $m_i = \pm 1$ và $m_i = \pm 2$, tức là $\theta = \pm\arcsin(\lambda/d)$ và $\theta = \pm\arcsin(2\lambda/d)$).</em></li>
+                            </ul>
+
+                            <p class="font-semibold text-slate-900 mt-3">(b) Cường độ tại các góc trên khi tính thêm hiệu ứng nhiễu xạ:</p>
+                            <p>
+                                Tại các vị trí cực đại giao thoa $d\sin\theta = m_i\lambda$, thừa số giao thoa đạt cực đại $\cos^2(\varphi/2) = 1$. Khi đó, cường độ chỉ còn phụ thuộc vào đường bao nhiễu xạ:
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$I = I_0 \left[\frac{\sin(\beta/2)}{\beta/2}\right]^2$$
+                            </div>
+                            <p>Vì $d = 3a \implies a = \frac{d}{3}$, tại góc $\sin\theta = \frac{m_i\lambda}{d}$, pha nhiễu xạ $\beta/2$ là:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\frac{\beta}{2} = \frac{\pi a \sin\theta}{\lambda} = \frac{\pi (d/3) (m_i\lambda / d)}{\lambda} = \frac{m_i\pi}{3}$$
+                            </div>
+                            <p>Thay lần lượt $m_i = 1, 2, 3, 4$ vào biểu thức cường độ:</p>
+                            <ul class="mt-1.5 pl-4 space-y-2 text-slate-700">
+                                <li>Với $m_i = 1$ ($\beta/2 = \pi/3$):
+                                    $$I_1 = I_0 \left[\frac{\sin(\pi/3)}{\pi/3}\right]^2 = I_0 \left(\frac{\sqrt{3}/2}{\pi/3}\right)^2 = \frac{27}{4\pi^2}I_0 \approx 0,684\,I_0$$
+                                </li>
+                                <li>Với $m_i = 2$ ($\beta/2 = 2\pi/3$):
+                                    $$I_2 = I_0 \left[\frac{\sin(2\pi/3)}{2\pi/3}\right]^2 = I_0 \left(\frac{\sqrt{3}/2}{2\pi/3}\right)^2 = \frac{27}{16\pi^2}I_0 \approx 0,171\,I_0$$
+                                </li>
+                                <li>Với $m_i = 3$ ($\beta/2 = \pi$):
+                                    $$I_3 = I_0 \left[\frac{\sin(\pi)}{\pi}\right]^2 = 0$$
+                                </li>
+                                <li>Với $m_i = 4$ ($\beta/2 = 4\pi/3$):
+                                    $$I_4 = I_0 \left[\frac{\sin(4\pi/3)}{4\pi/3}\right]^2 = I_0 \left(\frac{-\sqrt{3}/2}{4\pi/3}\right)^2 = \frac{27}{64\pi^2}I_0 \approx 0,0427\,I_0$$
+                                </li>
+                            </ul>
+
+                            <p class="font-semibold text-slate-900 mt-3">(c) Các cực đại giao thoa hai khe bị mất (Missing orders):</p>
+                            <p>
+                                Cực đại giao thoa bậc $m_i$ bị triệt tiêu khi vị trí của nó trùng với cực tiểu nhiễu xạ bậc $m_d$ ($m_d = \pm 1, \pm 2, \dots$):
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\frac{d\sin\theta}{a\sin\theta} = \frac{m_i\lambda}{m_d\lambda} \implies \frac{m_i}{m_d} = \frac{d}{a} = 3 \implies m_i = 3m_d$$
+                            </div>
+                            <p>Do đó, tất cả các cực đại giao thoa có bậc là bội số nguyên khác 0 của 3, tức là $m_i = \pm 3, \pm 6, \pm 9, \dots$ đều bị mất.</p>
+
+                            <p class="font-semibold text-slate-900 mt-3">(d) So sánh với Hình 36.12c (Slide 23 bài giảng):</p>
+                            <ul class="mt-1.5 pl-4 space-y-1 text-slate-700">
+                                <li><strong>Trong Hình 36.12c ($d = 4a$):</strong> Cứ mỗi cực đại giao thoa thứ tư bị triệt tiêu ($m_i = \pm 4, \pm 8, \dots$). Do đó, bên trong đỉnh nhiễu xạ trung tâm có tổng cộng <strong>7 vân sáng giao thoa</strong> ($m_i = 0, \pm 1, \pm 2, \pm 3$).</li>
+                                <li><strong>Trong bài toán này ($d = 3a$):</strong> Cứ mỗi cực đại giao thoa thứ ba bị triệt tiêu ($m_i = \pm 3, \pm 6, \dots$). Vì vậy, bên trong đỉnh nhiễu xạ trung tâm chỉ còn <strong>5 vân sáng giao thoa</strong> ($m_i = 0, \pm 1, \pm 2$).</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-uet-light/70 border border-blue-200 rounded-lg px-4 py-3 text-uet-navy font-medium">
+                            <strong>Đáp số:</strong> (a) $\theta = \arcsin(m_i\lambda/d)$ với $m_i = 1, 2, 3, 4$; (b) $I_1 = 0,684I_0$, $I_2 = 0,171I_0$, $I_3 = 0$, $I_4 = 0,0427I_0$; (c) Bị mất các bậc $m_i = \pm 3, \pm 6, \pm 9, \dots$; (d) Đỉnh nhiễu xạ trung tâm chứa 5 vân sáng thay vì 7 vân sáng như hình $d = 4a$.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===================================================================== -->
+        <!-- BÀI 6 (36.23) -->
+        <!-- ===================================================================== -->
+        <article id="bai-6" data-category="grating-circular" class="exercise-card bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-md bg-uet-navy text-white text-xs font-bold">BÀI 6</span>
+                    <span class="text-xs font-mono text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded">Mã bài: 36.23 *</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">Cách tử nhiễu xạ — Mật độ vạch & Các bậc phổ cực đại</h3>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print text-xs font-medium text-uet-blue hover:text-blue-800 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition cursor-pointer">
+                    Ẩn/Hiện lời giải
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <div class="bg-slate-50/80 border-l-4 border-uet-navy p-4 rounded-r-lg text-slate-800 text-sm sm:text-base">
+                    <p class="font-semibold text-uet-navy text-xs uppercase tracking-wider mb-1">Đề bài:</p>
+                    <p>Khi ánh sáng laser có bước sóng $632,8\text{ nm}$ đi qua một cách tử nhiễu xạ, các vân sáng bậc một xuất hiện ở góc $\pm 17,8^\circ$ so với cực đại trung tâm.<br>
+                    (a) Mật độ vạch ($\text{số vạch/cm}$) của cách tử này là bao nhiêu?<br>
+                    (b) Có bao nhiêu vân sáng bổ sung ngoài các vân bậc một, và chúng xuất hiện ở những góc nào?</p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-placeholder items-center justify-center p-6 bg-slate-50 rounded-lg border border-dashed border-slate-300 text-slate-500 text-sm">
+                        Lời giải đang được ẩn để tự luyện. Nhấn "Ẩn/Hiện lời giải" để xem chi tiết.
+                    </div>
+                    <div class="solution-body space-y-4 text-sm sm:text-base text-slate-700">
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                1. Tóm tắt dữ kiện
+                            </h4>
+                            <ul class="mt-1.5 pl-4 space-y-1 text-slate-600">
+                                <li>Bước sóng laser: $\lambda = 632,8\text{ nm} = 6,328 \times 10^{-7}\text{ m} = 6,328 \times 10^{-5}\text{ cm}$.</li>
+                                <li>Góc cực đại bậc nhất ($m = \pm 1$): $\theta_1 = \pm 17,8^\circ$.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                2. Lời giải chi tiết
+                            </h4>
+                            <p class="font-semibold text-slate-900 mt-2">(a) Tính mật độ vạch của cách tử ($n$, đơn vị $\text{vạch/cm}$):</p>
+                            <p>
+                                Điều kiện cực đại chính của cách tử nhiễu xạ (Mục 15.5B, Slide 28) là:
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$d\sin\theta_m = m\lambda \quad (m = 0, \pm 1, \pm 2, \dots)$$
+                            </div>
+                            <p>Với bậc $m = 1$ và $\theta_1 = 17,8^\circ$, chu kỳ cách tử $d$ (khoảng cách giữa hai khe kề nhau) bằng:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$d = \frac{1 \cdot \lambda}{\sin(17,8^\circ)} = \frac{6,328 \times 10^{-5}\text{ cm}}{0,30570} \approx 2,070 \times 10^{-4}\text{ cm}$$
+                            </div>
+                            <p>Mật độ vạch (số khe trên một đơn vị chiều dài $1\text{ cm}$) là nghịch đảo của chu kỳ $d$:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$n = \frac{1}{d} = \frac{1}{2,070 \times 10^{-4}\text{ cm}} \approx 4,83 \times 10^3\text{ vạch/cm} \quad (4830\text{ vạch/cm})$$
+                            </div>
+
+                            <p class="font-semibold text-slate-900 mt-3">(b) Số vân sáng bổ sung ngoài bậc một và góc xuất hiện:</p>
+                            <p>
+                                Để một cực đại bậc $m$ quan sát được trên màn, góc lệch $\theta_m$ phải thỏa mãn điều kiện hình học $|\sin\theta_m| \le 1$:
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\frac{|m|\lambda}{d} \le 1 \implies |m| \le \frac{d}{\lambda} = \frac{1}{\sin(17,8^\circ)} \approx 3,27$$
+                            </div>
+                            <p>Vì $m$ là số nguyên nên bậc cực đại lớn nhất có thể quan sát được là $|m|_{\max} = 3$. Như vậy, ngoài cực đại trung tâm ($m = 0$) và hai vân bậc một ($m = \pm 1$), có thêm <strong>4 vân sáng bổ sung</strong> ứng với các bậc $m = \pm 2$ và $m = \pm 3$.</p>
+                            <p>Góc xuất hiện của các vân sáng bổ sung này là:</p>
+                            <ul class="mt-1.5 pl-4 space-y-1.5 text-slate-700">
+                                <li>Với bậc $m = \pm 2$:
+                                    $$\sin\theta_2 = \pm \frac{2\lambda}{d} = \pm 2\sin(17,8^\circ) = \pm 0,61139 \implies \theta_2 = \pm 37,7^\circ$$
+                                </li>
+                                <li>Với bậc $m = \pm 3$:
+                                    $$\sin\theta_3 = \pm \frac{3\lambda}{d} = \pm 3\sin(17,8^\circ) = \pm 0,91709 \implies \theta_3 = \pm 66,5^\circ$$
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-uet-light/70 border border-blue-200 rounded-lg px-4 py-3 text-uet-navy font-medium">
+                            <strong>Đáp số:</strong> (a) Mật độ vạch là $4,83 \times 10^3\text{ vạch/cm}$; (b) Có $4$ vân sáng bổ sung ở hai bên, xuất hiện tại các góc $\theta_2 = \pm 37,7^\circ$ (bậc 2) và $\theta_3 = \pm 66,5^\circ$ (bậc 3).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===================================================================== -->
+        <!-- BÀI 7 (36.36) -->
+        <!-- ===================================================================== -->
+        <article id="bai-7" data-category="grating-circular" class="exercise-card bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-md bg-uet-navy text-white text-xs font-bold">BÀI 7</span>
+                    <span class="text-xs font-mono text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded">Mã bài: 36.36 *</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">Nhiễu xạ tia X trên mạng tinh thể — Định luật Bragg</h3>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print text-xs font-medium text-uet-blue hover:text-blue-800 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition cursor-pointer">
+                    Ẩn/Hiện lời giải
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <div class="bg-slate-50/80 border-l-4 border-uet-navy p-4 rounded-r-lg text-slate-800 text-sm sm:text-base">
+                    <p class="font-semibold text-uet-navy text-xs uppercase tracking-wider mb-1">Đề bài:</p>
+                    <p>Tia X đơn sắc chiếu tới một tinh thể có khoảng cách giữa các mặt phẳng nguyên tử là $0,440\text{ nm}$. Cực đại bậc một trong phản xạ Bragg xuất hiện khi tia X tới và phản xạ tạo góc $39,4^\circ$ so với các mặt phẳng tinh thể. Bước sóng của tia X này là bao nhiêu?</p>
+                    <p class="text-xs text-amber-700 mt-1.5"><em>* Lưu ý: Trong file PDF đề bài gốc ghi dư một số 0 ở đầu ("00.440 nm"), giá trị đúng là $0,440\text{ nm}$.</em></p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-placeholder items-center justify-center p-6 bg-slate-50 rounded-lg border border-dashed border-slate-300 text-slate-500 text-sm">
+                        Lời giải đang được ẩn để tự luyện. Nhấn "Ẩn/Hiện lời giải" để xem chi tiết.
+                    </div>
+                    <div class="solution-body space-y-4 text-sm sm:text-base text-slate-700">
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                1. Tóm tắt dữ kiện
+                            </h4>
+                            <ul class="mt-1.5 pl-4 space-y-1 text-slate-600">
+                                <li>Khoảng cách giữa các mặt phẳng nguyên tử song song: $d = 0,440\text{ nm}$.</li>
+                                <li>Bậc nhiễu xạ Bragg: $m = 1$ (cực đại bậc một).</li>
+                                <li>Góc trượt (góc giữa tia tới và mặt phẳng tinh thể): $\theta = 39,4^\circ$.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                2. Cơ sở lý thuyết & Lời giải chi tiết
+                            </h4>
+                            <p class="mt-1.5">
+                                Theo định luật Bragg cho nhiễu xạ tia X trên các mặt phẳng tinh thể (Mục 15.6C, Slide 35), hiệu quang trình giữa hai tia phản xạ trên hai mặt phẳng nguyên tử kề nhau là $2d\sin\theta$, trong đó $\theta$ được định nghĩa là góc hợp bởi phương tia tới và mặt phẳng tinh thể. Điều kiện tăng cường (cực đại bậc $m$) là:
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$2d\sin\theta = m\lambda \quad (m = 1, 2, 3, \dots)$$
+                            </div>
+                            <p>Với $m = 1$, ta rút ra bước sóng tia X:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\lambda = \frac{2d\sin\theta}{m} = \frac{2 \times (0,440\text{ nm}) \times \sin(39,4^\circ)}{1} = 0,880 \times 0,63473\text{ nm} \approx 0,559\text{ nm}$$
+                            </div>
+                        </div>
+
+                        <div class="bg-uet-light/70 border border-blue-200 rounded-lg px-4 py-3 text-uet-navy font-medium">
+                            <strong>Đáp số:</strong> Bước sóng của tia X là $\lambda = 0,559\text{ nm}$ (hay $5,59 \times 10^{-10}\text{ m} = 5,59\text{ \AA}$).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===================================================================== -->
+        <!-- BÀI 8 (36.37) -->
+        <!-- ===================================================================== -->
+        <article id="bai-8" data-category="grating-circular" class="exercise-card bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-md bg-uet-navy text-white text-xs font-bold">BÀI 8</span>
+                    <span class="text-xs font-mono text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded">Mã bài: 36.37 **</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">Nhiễu xạ qua lỗ tròn — Kích thước đĩa Airy</h3>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print text-xs font-medium text-uet-blue hover:text-blue-800 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition cursor-pointer">
+                    Ẩn/Hiện lời giải
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <div class="bg-slate-50/80 border-l-4 border-uet-navy p-4 rounded-r-lg text-slate-800 text-sm sm:text-base">
+                    <p class="font-semibold text-uet-navy text-xs uppercase tracking-wider mb-1">Đề bài:</p>
+                    <p>Ánh sáng đơn sắc có bước sóng $620\text{ nm}$ đi qua một lỗ tròn có đường kính $7,4\text{ mm}$. Hình nhiễu xạ thu được trên màn cách lỗ $4,5\text{ m}$. Đường kính của đĩa Airy trên màn là bao nhiêu?</p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-placeholder items-center justify-center p-6 bg-slate-50 rounded-lg border border-dashed border-slate-300 text-slate-500 text-sm">
+                        Lời giải đang được ẩn để tự luyện. Nhấn "Ẩn/Hiện lời giải" để xem chi tiết.
+                    </div>
+                    <div class="solution-body space-y-4 text-sm sm:text-base text-slate-700">
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                1. Tóm tắt dữ kiện & Quy đổi đơn vị chuẩn SI
+                            </h4>
+                            <ul class="mt-1.5 pl-4 space-y-1 text-slate-600">
+                                <li>Bước sóng ánh sáng: $\lambda = 620\text{ nm} = 6,20 \times 10^{-7}\text{ m}$.</li>
+                                <li>Đường kính lỗ tròn: $D = 7,4\text{ mm} = 7,4 \times 10^{-3}\text{ m}$.</li>
+                                <li>Khoảng cách từ lỗ tròn đến màn quan sát: $x = 4,5\text{ m}$.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                2. Cơ sở lý thuyết & Lời giải chi tiết
+                            </h4>
+                            <p class="mt-1.5">
+                                Khi ánh sáng truyền qua lỗ tròn đường kính $D$, hình ảnh nhiễu xạ trên màn gồm một đốm sáng tròn trung tâm gọi là <strong>đĩa Airy</strong>, được bao quanh bởi các vòng tối và vòng sáng đồng tâm (Mục 15.7A, Slide 37). Bán kính góc $\theta_1$ từ tâm đến vòng tối đầu tiên thỏa mãn:
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\sin\theta_1 = 1,22\frac{\lambda}{D}$$
+                            </div>
+                            <p>Vì $\lambda \ll D$ nên góc $\theta_1$ rất nhỏ ($\sin\theta_1 \approx \tan\theta_1 \approx \frac{r_1}{x}$). Bán kính tuyến tính $r_1$ của đĩa Airy trên màn là:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$r_1 = x\tan\theta_1 \approx 1,22\frac{\lambda x}{D}$$
+                            </div>
+                            <p>Vậy <strong>đường kính của đĩa Airy</strong> ($d_{\text{Airy}} = 2r_1$) trên màn bằng:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$d_{\text{Airy}} = 2r_1 = 2,44\frac{\lambda x}{D} = \frac{2,44 \times (6,20 \times 10^{-7}\text{ m}) \times (4,5\text{ m})}{7,4 \times 10^{-3}\text{ m}} \approx 9,20 \times 10^{-4}\text{ m} = 0,92\text{ mm}$$
+                            </div>
+                        </div>
+
+                        <div class="bg-uet-light/70 border border-blue-200 rounded-lg px-4 py-3 text-uet-navy font-medium">
+                            <strong>Đáp số:</strong> Đường kính của đĩa Airy trên màn là $0,92\text{ mm}$ ($9,2 \times 10^{-4}\text{ m}$).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===================================================================== -->
+        <!-- BÀI 8b (36.44) - Bài đánh số thiếu trong đề PDF -->
+        <!-- ===================================================================== -->
+        <article id="bai-8b" data-category="grating-circular" class="exercise-card bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-md bg-uet-navy text-white text-xs font-bold">BÀI 8b</span>
+                    <span class="text-xs font-mono text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded">Mã bài: 36.44 **</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">Tiêu chuẩn Rayleigh & Giới hạn phân giải của ống kính máy ảnh</h3>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print text-xs font-medium text-uet-blue hover:text-blue-800 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition cursor-pointer">
+                    Ẩn/Hiện lời giải
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <div class="bg-slate-50/80 border-l-4 border-uet-navy p-4 rounded-r-lg text-slate-800 text-sm sm:text-base">
+                    <p class="font-semibold text-uet-navy text-xs uppercase tracking-wider mb-1">Đề bài (Bài 36.44 — đánh số thiếu giữa Bài 8 và Bài 9 trong phiếu bài tập):</p>
+                    <p><strong>Nhiếp ảnh.</strong> Một nhiếp ảnh gia động vật hoang dã dùng ống kính tele tầm trung có tiêu cự $135\text{ mm}$ và khẩu độ tối đa $f/4,00$ để chụp một con gấu cách $11,5\text{ m}$. Giả sử bước sóng ánh sáng là $550\text{ nm}$.<br>
+                    (a) Độ rộng của chi tiết nhỏ nhất trên con gấu mà ống kính này có thể phân giải khi mở khẩu độ tối đa là bao nhiêu?<br>
+                    (b) Nếu để tăng độ sâu trường ảnh, nhiếp ảnh gia khép khẩu độ xuống $f/22,0$, thì chi tiết nhỏ nhất có thể phân giải trên con gấu là bao nhiêu?</p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-placeholder items-center justify-center p-6 bg-slate-50 rounded-lg border border-dashed border-slate-300 text-slate-500 text-sm">
+                        Lời giải đang được ẩn để tự luyện. Nhấn "Ẩn/Hiện lời giải" để xem chi tiết.
+                    </div>
+                    <div class="solution-body space-y-4 text-sm sm:text-base text-slate-700">
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                1. Tóm tắt dữ kiện & Kiến thức nhiếp ảnh liên quan
+                            </h4>
+                            <ul class="mt-1.5 pl-4 space-y-1 text-slate-600">
+                                <li>Tiêu cự ống kính: $f = 135\text{ mm} = 0,135\text{ m}$.</li>
+                                <li>Khoảng cách từ ống kính đến vật (con gấu): $s = 11,5\text{ m}$.</li>
+                                <li>Bước sóng ánh sáng: $\lambda = 550\text{ nm} = 5,50 \times 10^{-7}\text{ m}$.</li>
+                                <li><strong>Ý nghĩa ký hiệu khẩu độ $f/N$:</strong> Trong nhiếp ảnh, trị số khẩu độ $N$ (f-number) là tỉ số giữa tiêu cự $f$ và đường kính lỗ mở khẩu độ $D$. Do đó, đường kính khẩu độ ống kính là $D = \frac{f}{N}$.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                2. Cơ sở lý thuyết & Lời giải chi tiết
+                            </h4>
+                            <p class="mt-1.5">
+                                Theo <strong>tiêu chuẩn Rayleigh</strong> (Mục 15.7B, Slide 38–39), góc phân giải tối thiểu $\theta_{\min}$ để ống kính đường kính $D$ phân biệt được hai điểm sáng gần nhau là:
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\theta_{\min} \approx \sin\theta_{\min} = 1,22\frac{\lambda}{D}$$
+                            </div>
+                            <p>Với vật ở khoảng cách $s = 11,5\text{ m}$, khoảng cách tuyến tính nhỏ nhất $y_{\min}$ giữa hai điểm trên vật (độ rộng chi tiết nhỏ nhất phân giải được) là:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$y_{\min} = s \cdot \theta_{\min} = 1,22\frac{\lambda s}{D}$$
+                            </div>
+
+                            <p class="font-semibold text-slate-900 mt-3">(a) Khi mở khẩu độ tối đa $f/4,00$ ($N_a = 4,00$):</p>
+                            <p>Đường kính khẩu độ mở của ống kính là:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$D_a = \frac{f}{4,00} = \frac{135\text{ mm}}{4,00} = 33,75\text{ mm} = 3,375 \times 10^{-2}\text{ m}$$
+                            </div>
+                            <p>Chi tiết nhỏ nhất trên con gấu phân giải được:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$y_{\min, a} = \frac{1,22 \times (5,50 \times 10^{-7}\text{ m}) \times (11,5\text{ m})}{3,375 \times 10^{-2}\text{ m}} = 2,286 \times 10^{-4}\text{ m} \approx 0,229\text{ mm}$$
+                            </div>
+
+                            <p class="font-semibold text-slate-900 mt-3">(b) Khi khép khẩu độ xuống $f/22,0$ ($N_b = 22,0$):</p>
+                            <p>Đường kính khẩu độ lúc này thu nhỏ lại còn:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$D_b = \frac{f}{22,0} = \frac{135\text{ mm}}{22,0} \approx 6,136\text{ mm} = 6,136 \times 10^{-3}\text{ m}$$
+                            </div>
+                            <p>Chi tiết nhỏ nhất phân giải được khi khép khẩu:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$y_{\min, b} = \frac{1,22 \times (5,50 \times 10^{-7}\text{ m}) \times (11,5\text{ m})}{6,136 \times 10^{-3}\text{ m}} = 1,258 \times 10^{-3}\text{ m} \approx 1,26\text{ mm}$$
+                            </div>
+                            <p class="text-xs text-slate-500 italic">
+                                * Ý nghĩa vật lý thực tiễn: Khi khép khẩu sâu xuống $f/22$, đường kính khẩu độ $D$ giảm đi $22/4 = 5,5$ lần làm tăng mạnh hiệu ứng nhiễu xạ, khiến kích thước chi tiết nhỏ nhất tăng lên $5,5$ lần (độ sắc nét giới hạn bởi nhiễu xạ giảm đi $5,5$ lần).
+                            </p>
+                        </div>
+
+                        <div class="bg-uet-light/70 border border-blue-200 rounded-lg px-4 py-3 text-uet-navy font-medium">
+                            <strong>Đáp số:</strong> (a) Ở khẩu độ $f/4,00$, chi tiết nhỏ nhất phân giải được là $0,229\text{ mm}$; (b) Ở khẩu độ $f/22,0$, chi tiết nhỏ nhất phân giải được là $1,26\text{ mm}$.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===================================================================== -->
+        <!-- BÀI 9 (36.49) -->
+        <!-- ===================================================================== -->
+        <article id="bai-9" data-category="slits" class="exercise-card bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-md bg-uet-navy text-white text-xs font-bold">BÀI 9</span>
+                    <span class="text-xs font-mono text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded">Mã bài: 36.49 ***</span>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">Bài toán nâng cao: Tổng số vân tối & Cường độ cực đại bậc cao nhất</h3>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print text-xs font-medium text-uet-blue hover:text-blue-800 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition cursor-pointer">
+                    Ẩn/Hiện lời giải
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <div class="bg-slate-50/80 border-l-4 border-uet-navy p-4 rounded-r-lg text-slate-800 text-sm sm:text-base">
+                    <p class="font-semibold text-uet-navy text-xs uppercase tracking-wider mb-1">Đề bài:</p>
+                    <p>Ánh sáng laser có bước sóng $632,8\text{ nm}$ chiếu vuông góc vào một khe có bề rộng $0,0250\text{ mm}$. Ánh sáng truyền qua được quan sát trên một màn xa, nơi cường độ tại tâm của vân sáng trung tâm là $8,50\text{ W/m}^2$.<br>
+                    (a) Tìm số vân tối hoàn toàn tối đa trên màn, giả sử màn đủ lớn để hiển thị tất cả.<br>
+                    (b) Ở góc nào xuất hiện vân tối xa tâm nhất?<br>
+                    (c) Cường độ cực đại của vân sáng nằm ngay trước vân tối trong (b) bằng bao nhiêu? (Giả sử góc tại đó bằng trung điểm giữa hai vân tối kế tiếp).</p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-placeholder items-center justify-center p-6 bg-slate-50 rounded-lg border border-dashed border-slate-300 text-slate-500 text-sm">
+                        Lời giải đang được ẩn để tự luyện. Nhấn "Ẩn/Hiện lời giải" để xem chi tiết.
+                    </div>
+                    <div class="solution-body space-y-4 text-sm sm:text-base text-slate-700">
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                1. Tóm tắt dữ kiện & Quy đổi đơn vị chuẩn SI
+                            </h4>
+                            <ul class="mt-1.5 pl-4 space-y-1 text-slate-600">
+                                <li>Bước sóng laser: $\lambda = 632,8\text{ nm} = 6,328 \times 10^{-7}\text{ m}$.</li>
+                                <li>Bề rộng khe đơn: $a = 0,0250\text{ mm} = 2,50 \times 10^{-5}\text{ m}$.</li>
+                                <li>Cường độ cực đại trung tâm: $I_0 = 8,50\text{ W/m}^2$.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-uet-navy flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-uet-blue"></span>
+                                2. Lời giải chi tiết
+                            </h4>
+                            <p class="font-semibold text-slate-900 mt-2">(a) Tìm số vân tối hoàn toàn tối đa trên màn:</p>
+                            <p>
+                                Điều kiện để có vân tối (cực tiểu hoàn toàn, $I = 0$) trong nhiễu xạ một khe là $a\sin\theta_m = m\lambda$ với $m = \pm 1, \pm 2, \pm 3, \dots$ Vì màn phẳng ở xa chỉ hứng được các tia nhiễu xạ trong khoảng góc $-90^\circ < \theta < +90^\circ$, ta phải có điều kiện $|\sin\theta_m| < 1$:
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\frac{|m|\lambda}{a} < 1 \implies |m| < \frac{a}{\lambda} = \frac{2,50 \times 10^{-5}\text{ m}}{6,328 \times 10^{-7}\text{ m}} \approx 39,507$$
+                            </div>
+                            <p>Vì $m$ là số nguyên khác 0 nên $m$ nhận các giá trị từ $-39$ đến $+39$ (bỏ qua $m = 0$). Vậy tổng số vân tối quan sát được ở cả hai bên vân trung tâm là:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$N_{\text{tối}} = 2 \times 39 = 78\text{ vân tối}$$
+                            </div>
+
+                            <p class="font-semibold text-slate-900 mt-3">(b) Góc xuất hiện của vân tối xa tâm nhất:</p>
+                            <p>Vân tối xa tâm nhất ứng với bậc cao nhất $m = \pm 39$:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\sin\theta_{39} = \pm \frac{39\lambda}{a} = \pm \frac{39 \times 6,328 \times 10^{-7}\text{ m}}{2,50 \times 10^{-5}\text{ m}} = \pm 0,987168 \implies \theta_{39} = \pm 80,8^\circ \quad (\pm 80,814^\circ)$$
+                            </div>
+
+                            <p class="font-semibold text-slate-900 mt-3">(c) Cường độ cực đại của vân sáng nằm ngay trước vân tối ở (b):</p>
+                            <p>
+                                Vân sáng nằm ngay phía trong vân tối bậc $39$ được giới hạn bởi vân tối bậc $m = 38$ và vân tối bậc $m = 39$. Trước hết ta tìm góc của vân tối bậc $m = 38$:
+                            </p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\sin\theta_{38} = \frac{38\lambda}{a} = \frac{38 \times 6,328 \times 10^{-7}\text{ m}}{2,50 \times 10^{-5}\text{ m}} = 0,961856 \implies \theta_{38} = 74,124^\circ$$
+                            </div>
+                            <p>Theo giả thiết đề bài, góc tại cực đại của vân sáng này bằng trung điểm góc của hai vân tối kế tiếp:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\theta = \frac{\theta_{38} + \theta_{39}}{2} = \frac{74,124^\circ + 80,814^\circ}{2} = 77,469^\circ$$
+                            </div>
+                            <p>Tính góc pha $\beta/2$ tại $\theta = 77,469^\circ$ (theo đơn vị radian):</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$\frac{\beta}{2} = \frac{\pi a \sin\theta}{\lambda} = \frac{\pi \times (2,50 \times 10^{-5}\text{ m}) \times \sin(77,469^\circ)}{6,328 \times 10^{-7}\text{ m}} = 38,565\pi\text{ rad} \approx 121,156\text{ rad}$$
+                            </div>
+                            <p>Cuối cùng, thay $\beta/2 = 121,156\text{ rad}$ vào công thức cường độ nhiễu xạ một khe:</p>
+                            <div class="my-2 px-4 py-2.5 bg-slate-50 rounded-lg border border-slate-200/80 overflow-x-auto">
+                                $$I = I_0 \left[\frac{\sin(\beta/2)}{\beta/2}\right]^2 = (8,50\text{ W/m}^2) \times \left[\frac{\sin(121,156\text{ rad})}{121,156\text{ rad}}\right]^2 = 8,50 \times \left(\frac{0,97917}{121,156}\right)^2 \approx 5,55 \times 10^{-4}\text{ W/m}^2$$
+                            </div>
+                        </div>
+
+                        <div class="bg-uet-light/70 border border-blue-200 rounded-lg px-4 py-3 text-uet-navy font-medium">
+                            <strong>Đáp số:</strong> (a) Có tối đa $78$ vân tối trên màn; (b) Vân tối xa tâm nhất ở góc $\theta = \pm 80,8^\circ$; (c) Cường độ cực đại của vân sáng ngay trước đó là $I = 5,55 \times 10^{-4}\text{ W/m}^2$.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div>
+                <strong class="text-slate-700">Bộ môn Vật lý Đại cương</strong> • Trường Đại học Công nghệ — ĐHQGHN (VNU-UET)
+            </div>
+            <div>
+                Tài liệu hướng dẫn giải bài tập Tuần 12 — Chương 15: Nhiễu xạ
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC (LỌC, TÌM KIẾM, CHẾ ĐỘ TỰ LUYỆN) -->
+    <script>
+        let allHidden = false;
+
+        // 1. Ẩn/hiện lời giải từng bài riêng lẻ
+        function toggleSingleSolution(btn) {
+            const card = btn.closest('.exercise-card');
+            const solContent = card.querySelector('.solution-content');
+            solContent.classList.toggle('solution-hidden');
+        }
+
+        // 2. Bật/tắt chế độ tự luyện cho toàn bộ các bài
+        function toggleAllSolutions() {
+            allHidden = !allHidden;
+            const contents = document.querySelectorAll('.solution-content');
+            const btnText = document.getElementById('toggleAllText');
+            const btn = document.getElementById('toggleAllBtn');
+
+            contents.forEach(el => {
+                if (allHidden) {
+                    el.classList.add('solution-hidden');
+                } else {
+                    el.classList.remove('solution-hidden');
+                }
+            });
+
+            if (allHidden) {
+                btnText.textContent = 'Hiện toàn bộ lời giải';
+                btn.classList.remove('bg-white/10');
+                btn.classList.add('bg-amber-600', 'border-amber-400');
+            } else {
+                btnText.textContent = 'Chế độ tự luyện (Ẩn lời giải)';
+                btn.classList.add('bg-white/10');
+                btn.classList.remove('bg-amber-600', 'border-amber-400');
+            }
+        }
+
+        // 3. Lọc theo nhóm chủ đề bài tập
+        function filterCategory(category) {
+            // Cập nhật trạng thái nút active
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    btn.classList.add('bg-uet-navy', 'text-white');
+                } else {
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
+                    btn.classList.remove('bg-uet-navy', 'text-white');
+                }
+            });
+
+            // Reset ô tìm kiếm khi chuyển tab
+            document.getElementById('searchInput').value = '';
+            document.getElementById('noResultMsg').classList.add('hidden');
+
+            const cards = document.querySelectorAll('.exercise-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 4. Tìm kiếm nhanh theo từ khóa hoặc số bài
+        function searchExercises() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.exercise-card');
+            let visibleCount = 0;
+
+            // Đưa tab về trạng thái "Tất cả" khi tìm kiếm
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === 'all') {
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    btn.classList.add('bg-uet-navy', 'text-white');
+                } else {
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
+                    btn.classList.remove('bg-uet-navy', 'text-white');
+                }
+            });
+
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            const noResultMsg = document.getElementById('noResultMsg');
+            if (visibleCount === 0) {
+                noResultMsg.classList.remove('hidden');
+            } else {
+                noResultMsg.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

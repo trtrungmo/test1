@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng Dẫn Giải Bài Tập Chương 12: Sóng Điện Từ - VLĐC 2 (VNU-UET)</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono hỗ trợ tiếng Việt đầy đủ, không lỗi font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#fafaf9',
+                        ink: '#1e293b',
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#172554',
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Cấu hình MathJax v3 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                tags: 'ams'
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            background-color: #fafaf9;
+            color: #1e293b;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            line-height: 1.7;
+        }
+
+        /* Tối ưu hiển thị công thức MathJax trên thiết bị di động */
+        mjx-container[display="true"] {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0.35rem 0;
+            margin: 0.5rem 0 !important;
+        }
+
+        /* Kiểu dáng khung kết quả & ghi chú sư phạm */
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #1e3a8a;
+            background-color: #eff6ff;
+            border: 1px solid #dbeafe;
+            padding: 0.15rem 0.6rem;
+            border-radius: 0.375rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-box {
+            background-color: #f8fafc;
+            border-left: 3px solid #1e3a8a;
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin-top: 0.75rem;
+        }
+
+        .lecturer-note {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #78350f;
+            border-radius: 0.5rem;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.875rem;
+        }
+
+        /* Tối ưu chế độ In / Xuất PDF */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .problem-card {
+                display: block !important;
+                break-inside: avoid;
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                margin-bottom: 1.5rem !important;
+            }
+            .solution-content {
+                display: block !important;
+            }
+            #theory-drawer {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Header Học Thuật -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-navy-800">
+                        <span>ĐHQGHN — Trường Đại học Công nghệ</span>
+                        <span class="text-stone-300">•</span>
+                        <span>Bộ môn Vật lý Đại cương 2</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mt-0.5">
+                        Chương 12: Sóng Điện Từ (Tuần 9)
+                    </h1>
+                </div>
+                <div class="no-print flex flex-wrap items-center gap-2">
+                    <button id="btn-toggle-theory" onclick="toggleTheory()" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-stone-300 bg-white text-slate-700 hover:bg-stone-50 transition cursor-pointer">
+                        Tóm tắt lý thuyết
+                    </button>
+                    <button id="btn-practice-mode" onclick="togglePracticeMode()" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-blue-200 bg-navy-50 text-navy-800 hover:bg-blue-100 transition cursor-pointer">
+                        Chế độ tự luyện: Tắt
+                    </button>
+                    <button onclick="window.print()" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-navy-800 text-white hover:bg-navy-900 transition cursor-pointer">
+                        In / Lưu PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh lọc nhanh từng bài -->
+            <nav class="no-print mt-3 pt-3 border-t border-stone-100 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+                <span class="text-slate-500 font-medium mr-1 shrink-0">Chọn bài:</span>
+                <button onclick="filterProblem('all')" data-filter="all" class="filter-btn active px-2.5 py-1 rounded-md font-medium bg-navy-800 text-white shrink-0 cursor-pointer">Tất cả (10)</button>
+                <button onclick="filterProblem('1')" data-filter="1" class="filter-btn px-2.5 py-1 rounded-md font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 shrink-0 cursor-pointer">Bài 1</button>
+                <button onclick="filterProblem('2')" data-filter="2" class="filter-btn px-2.5 py-1 rounded-md font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 shrink-0 cursor-pointer">Bài 2</button>
+                <button onclick="filterProblem('3')" data-filter="3" class="filter-btn px-2.5 py-1 rounded-md font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 shrink-0 cursor-pointer">Bài 3</button>
+                <button onclick="filterProblem('4')" data-filter="4" class="filter-btn px-2.5 py-1 rounded-md font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 shrink-0 cursor-pointer">Bài 4</button>
+                <button onclick="filterProblem('5')" data-filter="5" class="filter-btn px-2.5 py-1 rounded-md font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 shrink-0 cursor-pointer">Bài 5</button>
+                <button onclick="filterProblem('6')" data-filter="6" class="filter-btn px-2.5 py-1 rounded-md font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 shrink-0 cursor-pointer">Bài 6</button>
+                <button onclick="filterProblem('7')" data-filter="7" class="filter-btn px-2.5 py-1 rounded-md font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 shrink-0 cursor-pointer">Bài 7</button>
+                <button onclick="filterProblem('8')" data-filter="8" class="filter-btn px-2.5 py-1 rounded-md font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 shrink-0 cursor-pointer">Bài 8</button>
+                <button onclick="filterProblem('9')" data-filter="9" class="filter-btn px-2.5 py-1 rounded-md font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 shrink-0 cursor-pointer">Bài 9</button>
+                <button onclick="filterProblem('10')" data-filter="10" class="filter-btn px-2.5 py-1 rounded-md font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 shrink-0 cursor-pointer">Bài 10</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+
+        <!-- Khung Tóm Tắt Lý Thuyết & Hằng Số Vật Lý (Có thể thu gọn/mở rộng) -->
+        <section id="theory-drawer" class="bg-white border border-stone-200 rounded-xl p-5 sm:p-6 shadow-xs">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-4">
+                <h2 class="text-base sm:text-lg font-bold text-navy-900">
+                    Hệ Thống Công Thức &amp; Hằng Số Cơ Bản (Chương 12)
+                </h2>
+                <span class="text-xs font-mono text-slate-500 bg-stone-100 px-2 py-0.5 rounded">Chuẩn SI</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 mb-1.5">1. Hằng số vật lý trong chân không</h3>
+                    <ul class="space-y-1 text-slate-700">
+                        <li>• Hằng số điện: $\varepsilon_0 = 8{,}854 \times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$ (hoặc $\text{F/m}$)</li>
+                        <li>• Hằng số từ: $\mu_0 = 4\pi \times 10^{-7}\text{ T}\cdot\text{m/A}$ (hoặc $\text{H/m}$)</li>
+                        <li>• Tốc độ ánh sáng: $c = \dfrac{1}{\sqrt{\varepsilon_0\mu_0}} \approx 3{,}00 \times 10^8\text{ m/s}$</li>
+                    </ul>
+                </div>
+
+                <div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 mb-1.5">2. Tốc độ &amp; Bước sóng trong môi trường</h3>
+                    <ul class="space-y-1 text-slate-700">
+                        <li>• Trong môi trường $(\varepsilon = K\varepsilon_0,\, \mu = K_m\mu_0)$: $v = \dfrac{1}{\sqrt{\varepsilon\mu}} = \dfrac{c}{\sqrt{KK_m}}$</li>
+                        <li>• Chiết suất tuyệt đối: $n = \dfrac{c}{v} = \sqrt{KK_m}$</li>
+                        <li>• Hệ thức truyền sóng: $v = \lambda f = \dfrac{\omega}{k}$, với $k = \dfrac{2\pi}{\lambda}$, $\omega = 2\pi f$</li>
+                    </ul>
+                </div>
+
+                <div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 mb-1.5">3. Cấu trúc sóng điện từ phẳng hình sin</h3>
+                    <ul class="space-y-1 text-slate-700">
+                        <li>• Tam diện thuận: $\vec{E} \perp \vec{B} \perp \vec{k}$, chiều truyền cùng hướng $\vec{E} \times \vec{B}$.</li>
+                        <li>• Liên hệ biên độ: $E_{\max} = c B_{\max}$ (chân không); $E_{\max} = v B_{\max}$ (môi trường).</li>
+                        <li>• Giá trị hiệu dụng: $E_{\text{rms}} = \dfrac{E_{\max}}{\sqrt{2}}$, $\quad B_{\text{rms}} = \dfrac{B_{\max}}{\sqrt{2}}$.</li>
+                    </ul>
+                </div>
+
+                <div class="p-3.5 rounded-lg bg-stone-50 border border-stone-200/80">
+                    <h3 class="font-semibold text-slate-900 mb-1.5">4. Năng lượng, Cường độ &amp; Sóng dừng</h3>
+                    <ul class="space-y-1 text-slate-700">
+                        <li>• Mật độ năng lượng trung bình: $u_{\text{av}} = u_{E,\text{av}} + u_{B,\text{av}} = \dfrac{1}{2}\varepsilon_0 E_{\max}^2 = \dfrac{B_{\max}^2}{2\mu_0}$</li>
+                        <li>• Cường độ sóng (Vectơ Poynting TB): $I = S_{\text{av}} = u_{\text{av}}c = \dfrac{1}{2}\varepsilon_0 c E_{\max}^2 = \dfrac{E_{\max}B_{\max}}{2\mu_0}$</li>
+                        <li>• Sóng dừng giữa 2 vách dẫn điện ($L$): $L = n\dfrac{\lambda_n}{2} \Rightarrow f_n = \dfrac{nc}{2L}$</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BÀI 1 ==================== -->
+        <article class="problem-card bg-white border border-stone-200 rounded-xl p-5 sm:p-7 shadow-xs" data-problem="1">
+            <div class="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold text-navy-800 uppercase tracking-wider">Bài tập 01 • Giáo trình 32.14*</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1">Sóng điện từ truyền trong vật liệu từ cách điện</h2>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print toggle-sol-btn hidden text-xs font-medium px-2.5 py-1 rounded border border-stone-300 text-slate-600 hover:bg-stone-50 shrink-0 cursor-pointer">
+                    Hiện lời giải
+                </button>
+            </div>
+
+            <!-- Đề bài -->
+            <div class="mt-4 text-slate-700 bg-stone-50/70 p-4 rounded-lg border border-stone-200/60 text-sm sm:text-base">
+                <p>Một sóng điện từ có tần số $65{,}0\text{ Hz}$ lan truyền trong một vật liệu từ cách điện có hằng số điện môi $3{,}64$ và độ từ thẩm tương đối $5{,}18$ ở tần số này. Biên độ điện trường là $7{,}20 \times 10^{-3}\text{ V/m}$.</p>
+                <p class="mt-2 font-medium text-slate-800">(a) Tốc độ của sóng trong vật liệu là bao nhiêu?<br>
+                (b) Bước sóng của sóng là bao nhiêu?<br>
+                (c) Biên độ của từ trường là bao nhiêu?</p>
+            </div>
+
+            <!-- Lời giải -->
+            <div class="solution-content mt-5 space-y-4 text-sm sm:text-base">
+                <div>
+                    <span class="step-badge">1. Tóm tắt &amp; Quy đổi đơn vị SI</span>
+                    <ul class="list-disc list-inside text-slate-700 space-y-1 ml-1">
+                        <li>Tần số sóng: $f = 65{,}0\text{ Hz}$</li>
+                        <li>Hằng số điện môi: $K = 3{,}64$; Độ từ thẩm tương đối: $K_m = 5{,}18$</li>
+                        <li>Biên độ điện trường: $E_{\max} = 7{,}20 \times 10^{-3}\text{ V/m}$</li>
+                        <li>Lấy tốc độ ánh sáng trong chân không: $c = 3{,}00 \times 10^8\text{ m/s}$ (giá trị chính xác hơn $2{,}998 \times 10^8\text{ m/s}$ đều cho cùng kết quả 3 chữ số có nghĩa).</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <span class="step-badge">2. Lời giải chi tiết</span>
+                    <div class="space-y-3 text-slate-800">
+                        <p><strong>(a) Tốc độ lan truyền của sóng điện từ trong vật liệu:</strong><br>
+                        Trong môi trường đồng chất, đẳng hướng có độ điện thẩm $\varepsilon = K\varepsilon_0$ và độ từ thẩm $\mu = K_m\mu_0$, tốc độ truyền sóng điện từ được xác định từ phương trình sóng Maxwell:
+                        $$v = \frac{1}{\sqrt{\varepsilon\mu}} = \frac{1}{\sqrt{K\varepsilon_0 \cdot K_m\mu_0}} = \frac{c}{\sqrt{K K_m}}$$
+                        Thay số:
+                        $$v = \frac{3{,}00 \times 10^8}{\sqrt{3{,}64 \times 5{,}18}} = \frac{3{,}00 \times 10^8}{\sqrt{18{,}8552}} \approx \frac{3{,}00 \times 10^8}{4{,}3423} \approx 6{,}91 \times 10^7\text{ m/s}$$
+                        </p>
+
+                        <p><strong>(b) Bước sóng của sóng trong vật liệu:</strong><br>
+                        Khi sóng truyền từ môi trường này sang môi trường khác, tần số $f$ không đổi, còn bước sóng tỉ lệ thuận với tốc độ truyền sóng:
+                        $$\lambda = \frac{v}{f} = \frac{6{,}9088 \times 10^7}{65{,}0} \approx 1{,}06 \times 10^6\text{ m}$$
+                        </p>
+
+                        <p><strong>(c) Biên độ của cảm ứng từ (từ trường):</strong><br>
+                        Trong sóng điện từ phẳng hình sin truyền trong môi trường có tốc độ pha $v$, tỉ số giữa biên độ điện trường và biên độ từ trường luôn bằng tốc độ truyền sóng trong môi trường đó:
+                        $$\frac{E_{\max}}{B_{\max}} = v \implies B_{\max} = \frac{E_{\max}}{v}$$
+                        Thay số:
+                        $$B_{\max} = \frac{7{,}20 \times 10^{-3}}{6{,}9088 \times 10^7} \approx 1{,}04 \times 10^{-10}\text{ T}$$
+                        </p>
+                    </div>
+                </div>
+
+                <div class="result-box text-sm">
+                    <strong>Kết luận:</strong> (a) $v \approx 6{,}91 \times 10^7\text{ m/s}$; &nbsp; (b) $\lambda \approx 1{,}06 \times 10^6\text{ m}$; &nbsp; (c) $B_{\max} \approx 1{,}04 \times 10^{-10}\text{ T}$.
+                </div>
+            </div>
+        </article>
+
+        <!-- ==================== BÀI 2 ==================== -->
+        <article class="problem-card bg-white border border-stone-200 rounded-xl p-5 sm:p-7 shadow-xs" data-problem="2">
+            <div class="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold text-navy-800 uppercase tracking-wider">Bài tập 02 • Giáo trình 32.7*</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1">Phương trình sóng điện từ hình sin trong chân không</h2>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print toggle-sol-btn hidden text-xs font-medium px-2.5 py-1 rounded border border-stone-300 text-slate-600 hover:bg-stone-50 shrink-0 cursor-pointer">
+                    Hiện lời giải
+                </button>
+            </div>
+
+            <div class="mt-4 text-slate-700 bg-stone-50/70 p-4 rounded-lg border border-stone-200/60 text-sm sm:text-base">
+                <p>Một sóng điện từ hình sin có từ trường với biên độ $1{,}25\text{ }\mu\text{T}$ và bước sóng $432\text{ nm}$ truyền theo hướng $+x$ trong chân không.</p>
+                <p class="mt-2 font-medium text-slate-800">(a) Tần số của sóng này là bao nhiêu?<br>
+                (b) Biên độ của điện trường đi kèm là bao nhiêu?<br>
+                (c) Viết phương trình cho các trường điện và từ dưới dạng hàm của $x$ và $t$.</p>
+            </div>
+
+            <div class="solution-content mt-5 space-y-4 text-sm sm:text-base">
+                <div>
+                    <span class="step-badge">1. Tóm tắt &amp; Quy đổi đơn vị SI</span>
+                    <ul class="list-disc list-inside text-slate-700 space-y-1 ml-1">
+                        <li>Biên độ từ trường: $B_{\max} = 1{,}25\text{ }\mu\text{T} = 1{,}25 \times 10^{-6}\text{ T}$</li>
+                        <li>Bước sóng trong chân không: $\lambda = 432\text{ nm} = 432 \times 10^{-9}\text{ m} = 4{,}32 \times 10^{-7}\text{ m}$</li>
+                        <li>Chiều truyền sóng: theo chiều dương trục $x$ (vectơ đơn vị $\hat{i}$).</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <span class="step-badge">2. Lời giải chi tiết</span>
+                    <div class="space-y-3 text-slate-800">
+                        <p><strong>(a) Tần số của sóng:</strong><br>
+                        Áp dụng công thức liên hệ giữa tốc độ ánh sáng, bước sóng và tần số trong chân không:
+                        $$f = \frac{c}{\lambda} = \frac{3{,}00 \times 10^8}{4{,}32 \times 10^{-7}} \approx 6{,}94 \times 10^{14}\text{ Hz}$$
+                        </p>
+
+                        <p><strong>(b) Biên độ của điện trường đi kèm:</strong><br>
+                        Trong chân không, biên độ điện trường và từ trường liên hệ qua hệ thức:
+                        $$E_{\max} = c B_{\max} = (3{,}00 \times 10^8) \times (1{,}25 \times 10^{-6}) = 375\text{ V/m}$$
+                        </p>
+
+                        <p><strong>(c) Phương trình sóng cho điện trường $\vec{E}(x,t)$ và từ trường $\vec{B}(x,t)$:</strong><br>
+                        Trước hết, ta tính số sóng $k$ và tần số góc $\omega$:
+                        $$k = \frac{2\pi}{\lambda} = \frac{2\pi}{4{,}32 \times 10^{-7}} \approx 1{,}45 \times 10^7\text{ rad/m}$$
+                        $$\omega = 2\pi f = \frac{2\pi c}{\lambda} = \frac{2\pi \times 3{,}00 \times 10^8}{4{,}32 \times 10^{-7}} \approx 4{,}36 \times 10^{15}\text{ rad/s}$$
+                        Vì sóng truyền theo hướng $+x$, pha dao động có dạng $(kx - \omega t)$ (chọn pha ban đầu $\phi_0 = 0$).<br>
+                        Theo quy tắc bàn tay phải, chiều truyền sóng cùng hướng với tích có hướng $\vec{E} \times \vec{B}$ và hai trường luôn vuông góc với nhau, vuông góc với phương truyền sóng và dao động cùng pha. Nếu chọn phương phân cực của điện trường dọc theo trục $+y$ ($\hat{j}$), thì từ trường phải hướng dọc theo trục $+z$ ($\hat{k}$) để thỏa mãn $\hat{j} \times \hat{k} = +\hat{i}$:
+                        $$\vec{E}(x,t) = (375\text{ V/m})\cos\left[(1{,}45 \times 10^7\text{ rad/m})x - (4{,}36 \times 10^{15}\text{ rad/s})t\right]\hat{j}$$
+                        $$\vec{B}(x,t) = (1{,}25 \times 10^{-6}\text{ T})\cos\left[(1{,}45 \times 10^7\text{ rad/m})x - (4{,}36 \times 10^{15}\text{ rad/s})t\right]\hat{k}$$
+                        <em>(Lưu ý sư phạm: Sinh viên cũng có thể chọn $\vec{E}$ theo hướng $+\hat{k}$ thì $\vec{B}$ phải theo hướng $-\hat{j}$ vì $\hat{k} \times (-\hat{j}) = +\hat{i}$).</em>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="result-box text-sm">
+                    <strong>Kết luận:</strong> (a) $f \approx 6{,}94 \times 10^{14}\text{ Hz}$; &nbsp; (b) $E_{\max} = 375\text{ V/m}$; &nbsp; (c) Biểu thức $\vec{E}(x,t)$ và $\vec{B}(x,t)$ như trên.
+                </div>
+            </div>
+        </article>
+
+        <!-- ==================== BÀI 3 ==================== -->
+        <article class="problem-card bg-white border border-stone-200 rounded-xl p-5 sm:p-7 shadow-xs" data-problem="3">
+            <div class="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold text-navy-800 uppercase tracking-wider">Bài tập 03 • Giáo trình 32.17**</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1">Cường độ ánh sáng khả kiến tại bề mặt bóng đèn sợi đốt</h2>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print toggle-sol-btn hidden text-xs font-medium px-2.5 py-1 rounded border border-stone-300 text-slate-600 hover:bg-stone-50 shrink-0 cursor-pointer">
+                    Hiện lời giải
+                </button>
+            </div>
+
+            <div class="mt-4 text-slate-700 bg-stone-50/70 p-4 rounded-lg border border-stone-200/60 text-sm sm:text-base">
+                <p>Chúng ta có thể mô hình hóa một bóng đèn sợi đốt $75\text{ W}$ như một quả cầu có đường kính $6{,}0\text{ cm}$. Thông thường, chỉ khoảng $5\%$ năng lượng phát ra là ánh sáng khả kiến; phần còn lại chủ yếu là bức xạ hồng ngoại mà mắt không thấy.</p>
+                <p class="mt-2 font-medium text-slate-800">(a) Cường độ ánh sáng khả kiến (tính bằng $\text{W/m}^2$) tại bề mặt bóng đèn là bao nhiêu?<br>
+                (b) Biên độ của điện trường và từ trường tại bề mặt (cho ánh sáng hình sin có cường độ như trên) là bao nhiêu?</p>
+            </div>
+
+            <div class="solution-content mt-5 space-y-4 text-sm sm:text-base">
+                <div>
+                    <span class="step-badge">1. Tóm tắt &amp; Quy đổi đơn vị SI</span>
+                    <ul class="list-disc list-inside text-slate-700 space-y-1 ml-1">
+                        <li>Công suất toàn phần của bóng đèn: $P_{\text{toàn phần}} = 75\text{ W}$</li>
+                        <li>Hiệu suất phát sáng khả kiến: $\eta = 5\% = 0{,}05 \implies$ Công suất ánh sáng khả kiến: $P_{\text{vis}} = 0{,}05 \times 75 = 3{,}75\text{ W}$</li>
+                        <li>Đường kính bóng đèn cầu: $d = 6{,}0\text{ cm} \implies$ Bán kính: $R = \dfrac{d}{2} = 3{,}0\text{ cm} = 0{,}030\text{ m}$</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <span class="step-badge">2. Lời giải chi tiết</span>
+                    <div class="space-y-3 text-slate-800">
+                        <p><strong>(a) Cường độ ánh sáng khả kiến tại bề mặt bóng đèn:</strong><br>
+                        Bóng đèn phát xạ đẳng hướng qua diện tích mặt cầu $A = 4\pi R^2$. Cường độ sóng (công suất trên một đơn vị diện tích vuông góc phương truyền) tại bề mặt cầu là:
+                        $$I = \frac{P_{\text{vis}}}{A} = \frac{P_{\text{vis}}}{4\pi R^2}$$
+                        Thay số:
+                        $$I = \frac{3{,}75}{4\pi (0{,}030)^2} = \frac{3{,}75}{4\pi \times 9{,}0 \times 10^{-4}} \approx 331{,}6\text{ W/m}^2 \approx 3{,}3 \times 10^2\text{ W/m}^2$$
+                        </p>
+
+                        <p><strong>(b) Biên độ điện trường $E_{\max}$ và từ trường $B_{\max}$ tại bề mặt:</strong><br>
+                        Từ công thức cường độ trung bình của sóng điện từ hình sin trong không khí (xấp xỉ chân không):
+                        $$I = S_{\text{av}} = \frac{1}{2}\varepsilon_0 c E_{\max}^2 \implies E_{\max} = \sqrt{\frac{2I}{\varepsilon_0 c}}$$
+                        Thay số với $I = 331{,}57\text{ W/m}^2$, $\varepsilon_0 = 8{,}854 \times 10^{-12}\text{ F/m}$, $c = 3{,}00 \times 10^8\text{ m/s}$:
+                        $$E_{\max} = \sqrt{\frac{2 \times 331{,}57}{(8{,}854 \times 10^{-12}) \times (3{,}00 \times 10^8)}} = \sqrt{\frac{663{,}14}{2{,}6562 \times 10^{-3}}} \approx \sqrt{2{,}4966 \times 10^5} \approx 500\text{ V/m}$$
+                        Biên độ từ trường tương ứng:
+                        $$B_{\max} = \frac{E_{\max}}{c} = \frac{499{,}7}{3{,}00 \times 10^8} \approx 1{,}67 \times 10^{-6}\text{ T}$$
+                        </p>
+                    </div>
+                </div>
+
+                <div class="result-box text-sm">
+                    <strong>Kết luận:</strong> (a) $I \approx 332\text{ W/m}^2$ (hoặc $3{,}3 \times 10^2\text{ W/m}^2$); &nbsp; (b) $E_{\max} \approx 500\text{ V/m}$ và $B_{\max} \approx 1{,}67 \times 10^{-6}\text{ T}$.
+                </div>
+            </div>
+        </article>
+
+        <!-- ==================== BÀI 4 ==================== -->
+        <article class="problem-card bg-white border border-stone-200 rounded-xl p-5 sm:p-7 shadow-xs" data-problem="4">
+            <div class="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold text-navy-800 uppercase tracking-wider">Bài tập 04 • Giáo trình 32.18**</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1">Năng lượng sóng radio truyền qua cửa sổ mở</h2>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print toggle-sol-btn hidden text-xs font-medium px-2.5 py-1 rounded border border-stone-300 text-slate-600 hover:bg-stone-50 shrink-0 cursor-pointer">
+                    Hiện lời giải
+                </button>
+            </div>
+
+            <div class="mt-4 text-slate-700 bg-stone-50/70 p-4 rounded-lg border border-stone-200/60 text-sm sm:text-base">
+                <p>Một sóng điện từ hình sin từ một trạm phát radio chiếu vuông góc qua cửa sổ mở có diện tích $0{,}500\text{ m}^2$. Tại cửa sổ, điện trường của sóng có biên độ $0{,}0200\text{ V/m}$. Sóng mang theo năng lượng trung bình bao nhiêu đi qua cửa sổ trong khoảng thời gian $30{,}0\text{ giây}$?</p>
+            </div>
+
+            <div class="solution-content mt-5 space-y-4 text-sm sm:text-base">
+                <div>
+                    <span class="step-badge">1. Tóm tắt &amp; Quy đổi đơn vị SI</span>
+                    <ul class="list-disc list-inside text-slate-700 space-y-1 ml-1">
+                        <li>Diện tích cửa sổ vuông góc với phương truyền sóng: $A = 0{,}500\text{ m}^2$</li>
+                        <li>Biên độ điện trường tại cửa sổ: $E_{\max} = 0{,}0200\text{ V/m} = 2{,}00 \times 10^{-2}\text{ V/m}$</li>
+                        <li>Khoảng thời gian truyền năng lượng: $\Delta t = 30{,}0\text{ s}$</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <span class="step-badge">2. Lời giải chi tiết</span>
+                    <div class="space-y-3 text-slate-800">
+                        <p><strong>Bước 1: Tính cường độ trung bình $I$ (độ lớn vectơ Poynting trung bình) của sóng radio:</strong><br>
+                        $$I = S_{\text{av}} = \frac{1}{2}\varepsilon_0 c E_{\max}^2$$
+                        Thay số:
+                        $$I = \frac{1}{2} \times (8{,}854 \times 10^{-12}) \times (3{,}00 \times 10^8) \times (0{,}0200)^2$$
+                        $$I = 0{,}5 \times (2{,}6562 \times 10^{-3}) \times (4{,}00 \times 10^{-4}) \approx 5{,}312 \times 10^{-7}\text{ W/m}^2$$
+                        </p>
+
+                        <p><strong>Bước 2: Tính năng lượng trung bình $U$ truyền qua diện tích $A$ trong thời gian $\Delta t$:</strong><br>
+                        Vì phương truyền sóng vuông góc với mặt phẳng cửa sổ, năng lượng trung bình đi qua cửa sổ bằng tích của cường độ sóng, diện tích cửa sổ và thời gian:
+                        $$U = P_{\text{av}} \Delta t = I \cdot A \cdot \Delta t$$
+                        Thay số:
+                        $$U = (5{,}312 \times 10^{-7}\text{ W/m}^2) \times (0{,}500\text{ m}^2) \times (30{,}0\text{ s}) \approx 7{,}97 \times 10^{-6}\text{ J}$$
+                        <em>(Ghi chú: Nếu dùng $\varepsilon_0 = 8{,}85 \times 10^{-12}\text{ F/m}$ như trong slide bài giảng thì $I = 5{,}31 \times 10^{-7}\text{ W/m}^2$ và $U = 7{,}965 \times 10^{-6}\text{ J} \approx 7{,}97\text{ }\mu\text{J}$).</em>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="result-box text-sm">
+                    <strong>Kết luận:</strong> Năng lượng trung bình sóng mang qua cửa sổ trong $30{,}0\text{ s}$ là $U \approx 7{,}97 \times 10^{-6}\text{ J}$ ($7{,}97\text{ }\mu\text{J}$).
+                </div>
+            </div>
+        </article>
+
+        <!-- ==================== BÀI 5 ==================== -->
+        <article class="problem-card bg-white border border-stone-200 rounded-xl p-5 sm:p-7 shadow-xs" data-problem="5">
+            <div class="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold text-navy-800 uppercase tracking-wider">Bài tập 05 • Giáo trình 32.20**</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1">Hằng số Mặt Trời và tổng công suất bức xạ của Mặt Trời</h2>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print toggle-sol-btn hidden text-xs font-medium px-2.5 py-1 rounded border border-stone-300 text-slate-600 hover:bg-stone-50 shrink-0 cursor-pointer">
+                    Hiện lời giải
+                </button>
+            </div>
+
+            <div class="mt-4 text-slate-700 bg-stone-50/70 p-4 rounded-lg border border-stone-200/60 text-sm sm:text-base">
+                <p>Dòng năng lượng từ Mặt Trời đến Trái Đất là khoảng $1{,}4\text{ kW/m}^2$.</p>
+                <p class="mt-2 font-medium text-slate-800">(a) Tìm biên độ của các điện trường và từ trường dao động ứng với cường độ này.<br>
+                (b) Khoảng cách từ Trái Đất đến Mặt Trời là khoảng $1{,}5 \times 10^{11}\text{ m}$. Tính tổng công suất Mặt Trời phát ra.</p>
+            </div>
+
+            <div class="solution-content mt-5 space-y-4 text-sm sm:text-base">
+                <div>
+                    <span class="step-badge">1. Tóm tắt &amp; Quy đổi đơn vị SI</span>
+                    <ul class="list-disc list-inside text-slate-700 space-y-1 ml-1">
+                        <li>Cường độ bức xạ Mặt Trời tại Trái Đất (hằng số Mặt Trời): $I = S_{\text{av}} = 1{,}4\text{ kW/m}^2 = 1{,}4 \times 10^3\text{ W/m}^2$</li>
+                        <li>Khoảng cách trung bình từ Mặt Trời đến Trái Đất: $r = 1{,}5 \times 10^{11}\text{ m}$</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <span class="step-badge">2. Lời giải chi tiết</span>
+                    <div class="space-y-3 text-slate-800">
+                        <p><strong>(a) Biên độ điện trường và từ trường tương đương:</strong><br>
+                        Mô hình hóa bức xạ Mặt Trời như một sóng điện từ hình sin có cường độ trung bình $I$:
+                        $$I = \frac{1}{2}\varepsilon_0 c E_{\max}^2 \implies E_{\max} = \sqrt{\frac{2I}{\varepsilon_0 c}}$$
+                        Thay số:
+                        $$E_{\max} = \sqrt{\frac{2 \times (1{,}4 \times 10^3)}{(8{,}854 \times 10^{-12}) \times (3{,}00 \times 10^8)}} = \sqrt{\frac{2{,}8 \times 10^3}{2{,}6562 \times 10^{-3}}} \approx \sqrt{1{,}054 \times 10^6} \approx 1{,}03 \times 10^3\text{ V/m}$$
+                        Biên độ của từ trường dao động ứng với điện trường này là:
+                        $$B_{\max} = \frac{E_{\max}}{c} = \frac{1{,}027 \times 10^3}{3{,}00 \times 10^8} \approx 3{,}42 \times 10^{-6}\text{ T}$$
+                        <em>(Nếu làm tròn theo 2 chữ số có nghĩa của dữ kiện đề bài: $E_{\max} \approx 1{,}0 \times 10^3\text{ V/m}$ và $B_{\max} \approx 3{,}4 \times 10^{-6}\text{ T}$).</em>
+                        </p>
+
+                        <p><strong>(b) Tổng công suất bức xạ của Mặt Trời:</strong><br>
+                        Coi Mặt Trời phát bức xạ đẳng hướng ra mọi phía trong không gian. Toàn bộ công suất $P$ của Mặt Trời phân bố đều qua mặt cầu tâm tại Mặt Trời có bán kính $r = 1{,}5 \times 10^{11}\text{ m}$:
+                        $$P = I \cdot A_{\text{cầu}} = I \cdot (4\pi r^2)$$
+                        Thay số:
+                        $$P = (1{,}4 \times 10^3\text{ W/m}^2) \times 4\pi \times (1{,}5 \times 10^{11}\text{ m})^2$$
+                        $$P = 1{,}4 \times 10^3 \times 4\pi \times 2{,}25 \times 10^{22} \approx 3{,}96 \times 10^{26}\text{ W} \approx 4{,}0 \times 10^{26}\text{ W}$$
+                        </p>
+                    </div>
+                </div>
+
+                <div class="result-box text-sm">
+                    <strong>Kết luận:</strong> (a) $E_{\max} \approx 1{,}03 \times 10^3\text{ V/m}$ ($1{,}0\text{ kV/m}$), $B_{\max} \approx 3{,}42 \times 10^{-6}\text{ T}$; &nbsp; (b) $P \approx 3{,}96 \times 10^{26}\text{ W}$ ($4{,}0 \times 10^{26}\text{ W}$).
+                </div>
+            </div>
+        </article>
+
+        <!-- ==================== BÀI 6 ==================== -->
+        <article class="problem-card bg-white border border-stone-200 rounded-xl p-5 sm:p-7 shadow-xs" data-problem="6">
+            <div class="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold text-navy-800 uppercase tracking-wider">Bài tập 06 • Giáo trình 32.21*</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1">Công suất trung bình và điện trường hiệu dụng của chùm laser</h2>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print toggle-sol-btn hidden text-xs font-medium px-2.5 py-1 rounded border border-stone-300 text-slate-600 hover:bg-stone-50 shrink-0 cursor-pointer">
+                    Hiện lời giải
+                </button>
+            </div>
+
+            <div class="mt-4 text-slate-700 bg-stone-50/70 p-4 rounded-lg border border-stone-200/60 text-sm sm:text-base">
+                <p>Cường độ của một chùm laser hình trụ là $0{,}800\text{ W/m}^2$. Diện tích tiết diện ngang của chùm tia là $3{,}0 \times 10^{-6}\text{ m}^2$ và cường độ phân bố đều trên tiết diện này.</p>
+                <p class="mt-2 font-medium text-slate-800">(a) Công suất trung bình của laser là bao nhiêu?<br>
+                (b) Giá trị hiệu dụng của cường độ điện trường trong chùm tia là bao nhiêu?</p>
+            </div>
+
+            <div class="solution-content mt-5 space-y-4 text-sm sm:text-base">
+                <div>
+                    <span class="step-badge">1. Tóm tắt &amp; Quy đổi đơn vị SI</span>
+                    <ul class="list-disc list-inside text-slate-700 space-y-1 ml-1">
+                        <li>Cường độ chùm laser: $I = 0{,}800\text{ W/m}^2$</li>
+                        <li>Diện tích tiết diện ngang của chùm tia: $A = 3{,}0 \times 10^{-6}\text{ m}^2$</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <span class="step-badge">2. Lời giải chi tiết</span>
+                    <div class="space-y-3 text-slate-800">
+                        <p><strong>(a) Công suất trung bình của chùm laser:</strong><br>
+                        Vì cường độ phân bố đều trên toàn bộ tiết diện ngang $A$ vuông góc với phương truyền tia laser, công suất trung bình là:
+                        $$P_{\text{av}} = I \cdot A = (0{,}800\text{ W/m}^2) \times (3{,}0 \times 10^{-6}\text{ m}^2) = 2{,}4 \times 10^{-6}\text{ W}$$
+                        </p>
+
+                        <p><strong>(b) Giá trị hiệu dụng (RMS) của cường độ điện trường $E_{\text{rms}}$:</strong><br>
+                        Ta biết giá trị hiệu dụng của một đại lượng điều hòa hình sin liên hệ với biên độ cực đại bởi hệ thức:
+                        $$E_{\text{rms}} = \frac{E_{\max}}{\sqrt{2}} \implies E_{\max}^2 = 2 E_{\text{rms}}^2$$
+                        Thay vào công thức cường độ trung bình của sóng điện từ trong không khí:
+                        $$I = \frac{1}{2}\varepsilon_0 c E_{\max}^2 = \frac{1}{2}\varepsilon_0 c (2 E_{\text{rms}}^2) = \varepsilon_0 c E_{\text{rms}}^2$$
+                        Suy ra biểu thức tính trực tiếp $E_{\text{rms}}$:
+                        $$E_{\text{rms}} = \sqrt{\frac{I}{\varepsilon_0 c}}$$
+                        Thay số:
+                        $$E_{\text{rms}} = \sqrt{\frac{0{,}800}{(8{,}854 \times 10^{-12}) \times (3{,}00 \times 10^8)}} = \sqrt{\frac{0{,}800}{2{,}6562 \times 10^{-3}}} \approx \sqrt{301{,}18} \approx 17{,}4\text{ V/m}$$
+                        </p>
+                    </div>
+                </div>
+
+                <div class="result-box text-sm">
+                    <strong>Kết luận:</strong> (a) $P_{\text{av}} = 2{,}4 \times 10^{-6}\text{ W}$ ($2{,}4\text{ }\mu\text{W}$); &nbsp; (b) $E_{\text{rms}} \approx 17{,}4\text{ V/m}$.
+                </div>
+            </div>
+        </article>
+
+        <!-- ==================== BÀI 7 ==================== -->
+        <article class="problem-card bg-white border border-stone-200 rounded-xl p-5 sm:p-7 shadow-xs" data-problem="7">
+            <div class="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold text-navy-800 uppercase tracking-wider">Bài tập 07 • Giáo trình 32.28**</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1">Từ trường, cường độ và mật độ năng lượng gần anten radio</h2>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print toggle-sol-btn hidden text-xs font-medium px-2.5 py-1 rounded border border-stone-300 text-slate-600 hover:bg-stone-50 shrink-0 cursor-pointer">
+                    Hiện lời giải
+                </button>
+            </div>
+
+            <div class="mt-4 text-slate-700 bg-stone-50/70 p-4 rounded-lg border border-stone-200/60 text-sm sm:text-base">
+                <p>Ở khoảng cách $1{,}20\text{ m}$ từ một anten radio, biên độ điện trường của sóng điện từ phát ra là $2{,}00 \times 10^{-3}\text{ V/m}$.</p>
+                <p class="mt-2 font-medium text-slate-800">(a) Biên độ của từ trường là bao nhiêu?<br>
+                (b) Cường độ trung bình của sóng tại vị trí đó là bao nhiêu?<br>
+                (c) Mật độ năng lượng trung bình trong trường điện và trường từ là bao nhiêu?</p>
+            </div>
+
+            <div class="lecturer-note mt-3">
+                <strong>Lưu ý hiệu đính đề bài:</strong> Trong bản in gốc của phiếu bài tập, giá trị biên độ điện trường $2{,}00 \times 10^{-3}$ bị đánh thiếu đơn vị chuẩn SI là $\text{V/m}$. Dữ kiện khoảng cách $r = 1{,}20\text{ m}$ chỉ mang tính mô tả vị trí khảo sát, không tham gia trực tiếp vào các phép tính bên dưới.
+            </div>
+
+            <div class="solution-content mt-5 space-y-4 text-sm sm:text-base">
+                <div>
+                    <span class="step-badge">1. Tóm tắt &amp; Quy đổi đơn vị SI</span>
+                    <ul class="list-disc list-inside text-slate-700 space-y-1 ml-1">
+                        <li>Biên độ điện trường tại vị trí xét: $E_{\max} = 2{,}00 \times 10^{-3}\text{ V/m}$</li>
+                        <li>Môi trường truyền sóng: không khí (xấp xỉ chân không, $c = 3{,}00 \times 10^8\text{ m/s}$).</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <span class="step-badge">2. Lời giải chi tiết</span>
+                    <div class="space-y-3 text-slate-800">
+                        <p><strong>(a) Biên độ của từ trường $B_{\max}$:</strong><br>
+                        $$B_{\max} = \frac{E_{\max}}{c} = \frac{2{,}00 \times 10^{-3}}{3{,}00 \times 10^8} \approx 6{,}67 \times 10^{-12}\text{ T}$$
+                        </p>
+
+                        <p><strong>(b) Cường độ trung bình của sóng $I$:</strong><br>
+                        $$I = S_{\text{av}} = \frac{1}{2}\varepsilon_0 c E_{\max}^2$$
+                        Thay số:
+                        $$I = \frac{1}{2} \times (8{,}854 \times 10^{-12}) \times (3{,}00 \times 10^8) \times (2{,}00 \times 10^{-3})^2$$
+                        $$I = 0{,}5 \times (2{,}6562 \times 10^{-3}) \times (4{,}00 \times 10^{-6}) \approx 5{,}31 \times 10^{-9}\text{ W/m}^2$$
+                        </p>
+
+                        <p><strong>(c) Mật độ năng lượng trung bình trong trường điện và trường từ:</strong><br>
+                        Mật độ năng lượng tức thời của điện trường là $u_E = \dfrac{1}{2}\varepsilon_0 E^2$ và của từ trường là $u_B = \dfrac{B^2}{2\mu_0}$.<br>
+                        Vì trong sóng điện từ $E = cB$ và $c^2 = \dfrac{1}{\varepsilon_0\mu_0}$, tại mọi thời điểm ta luôn có $u_E = u_B$. Khi lấy trung bình theo thời gian với $\langle \cos^2(kx - \omega t) \rangle = \dfrac{1}{2}$, mật độ năng lượng trung bình của mỗi thành phần trường bằng nhau:
+                        $$u_{E,\text{av}} = u_{B,\text{av}} = \frac{1}{2}\varepsilon_0 E_{\text{rms}}^2 = \frac{1}{4}\varepsilon_0 E_{\max}^2$$
+                        Thay số:
+                        $$u_{E,\text{av}} = u_{B,\text{av}} = \frac{1}{4} \times (8{,}854 \times 10^{-12}) \times (2{,}00 \times 10^{-3})^2 \approx 8{,}85 \times 10^{-18}\text{ J/m}^3$$
+                        <em>(Bổ sung: Mật độ năng lượng điện từ toàn phần trung bình là $u_{\text{av}} = u_{E,\text{av}} + u_{B,\text{av}} = \dfrac{1}{2}\varepsilon_0 E_{\max}^2 = \dfrac{I}{c} \approx 1{,}77 \times 10^{-17}\text{ J/m}^3$).</em>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="result-box text-sm">
+                    <strong>Kết luận:</strong> (a) $B_{\max} \approx 6{,}67 \times 10^{-12}\text{ T}$; &nbsp; (b) $I \approx 5{,}31 \times 10^{-9}\text{ W/m}^2$; &nbsp; (c) $u_{E,\text{av}} = u_{B,\text{av}} \approx 8{,}85 \times 10^{-18}\text{ J/m}^3$ (tổng $u_{\text{av}} \approx 1{,}77 \times 10^{-17}\text{ J/m}^3$).
+                </div>
+            </div>
+        </article>
+
+        <!-- ==================== BÀI 8 ==================== -->
+        <article class="problem-card bg-white border border-stone-200 rounded-xl p-5 sm:p-7 shadow-xs" data-problem="8">
+            <div class="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold text-navy-800 uppercase tracking-wider">Bài tập 08 • Giáo trình 32.31*</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1">Sóng điện từ dừng trong khoang cộng hưởng lò vi sóng</h2>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print toggle-sol-btn hidden text-xs font-medium px-2.5 py-1 rounded border border-stone-300 text-slate-600 hover:bg-stone-50 shrink-0 cursor-pointer">
+                    Hiện lời giải
+                </button>
+            </div>
+
+            <div class="mt-4 text-slate-700 bg-stone-50/70 p-4 rounded-lg border border-stone-200/60 text-sm sm:text-base">
+                <p>Các vi sóng trong một lò vi sóng gia dụng có bước sóng $12{,}2\text{ cm}$.</p>
+                <p class="mt-2 font-medium text-slate-800">(a) Chiều dài bên trong của lò phải bằng bao nhiêu để có $5$ mặt phẳng đối xứng (antinodal planes — mặt phẳng bụng sóng) của điện trường dọc theo chiều dài trong mẫu sóng dừng?<br>
+                (b) Tần số của các vi sóng này là bao nhiêu?<br>
+                (c) Giả sử có sai số sản xuất khiến chiều dài của lò tăng thêm $5{,}0\text{ cm}$ so với giá trị ở phần (a). Trong trường hợp này, tần số của vi sóng phải là bao nhiêu để vẫn còn $5$ mặt phẳng đối xứng của điện trường dọc theo chiều dài lò?</p>
+            </div>
+
+            <div class="solution-content mt-5 space-y-4 text-sm sm:text-base">
+                <div>
+                    <span class="step-badge">1. Tóm tắt &amp; Quy đổi đơn vị SI</span>
+                    <ul class="list-disc list-inside text-slate-700 space-y-1 ml-1">
+                        <li>Bước sóng vi sóng ban đầu: $\lambda = 12{,}2\text{ cm} = 0{,}122\text{ m}$</li>
+                        <li>Số mặt phẳng bụng (antinodal planes) của điện trường dọc chiều dài $L$: $n = 5$</li>
+                        <li>Độ tăng chiều dài khoang lò do sai số: $\Delta L = 5{,}0\text{ cm} = 0{,}050\text{ m}$</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <span class="step-badge">2. Lời giải chi tiết</span>
+                    <div class="space-y-3 text-slate-800">
+                        <p><strong>(a) Chiều dài bên trong của khoang lò vi sóng:</strong><br>
+                        Hai vách đối diện của lò vi sóng bằng kim loại (vật dẫn điện tốt), do đó thành phần tiếp tuyến của điện trường tại hai vách ($x = 0$ và $x = L$) phải triệt tiêu — tức là <strong>hai đầu khoang lò là hai mặt phẳng nút (nodal planes)</strong> của điện trường.<br>
+                        Khoảng cách giữa hai mặt phẳng nút liên tiếp của sóng dừng là $\dfrac{\lambda}{2}$, và chính giữa mỗi khoảng nút này có đúng $1$ mặt phẳng bụng sóng (nơi biên độ điện trường đạt cực đại). Vì vậy, để có $n = 5$ mặt phẳng bụng điện trường dọc theo chiều dài lò thì trên chiều dài $L$ phải có đúng $5$ bó sóng dừng:
+                        $$L = n \frac{\lambda}{2} = 5 \times \frac{12{,}2\text{ cm}}{2} = 30{,}5\text{ cm} = 0{,}305\text{ m}$$
+                        </p>
+
+                        <p><strong>(b) Tần số của các vi sóng này:</strong><br>
+                        $$f = \frac{c}{\lambda} = \frac{3{,}00 \times 10^8\text{ m/s}}{0{,}122\text{ m}} \approx 2{,}46 \times 10^9\text{ Hz} = 2{,}46\text{ GHz}$$
+                        <em>(Đây chính là tần số chuẩn $2{,}45\text{ GHz}$ của các lò vi sóng dân dụng hiện nay).</em>
+                        </p>
+
+                        <p><strong>(c) Tần số vi sóng cần thiết khi chiều dài lò tăng thêm $5{,}0\text{ cm}$:</strong><br>
+                        Chiều dài mới của khoang lò là:
+                        $$L' = L + \Delta L = 30{,}5\text{ cm} + 5{,}0\text{ cm} = 35{,}5\text{ cm} = 0{,}355\text{ m}$$
+                        Để vẫn duy trì $n = 5$ mặt phẳng bụng của điện trường dọc theo chiều dài $L'$, bước sóng mới $\lambda'$ phải thỏa mãn điều kiện cộng hưởng:
+                        $$L' = 5 \frac{\lambda'}{2} \implies \lambda' = \frac{2L'}{5} = \frac{2 \times 0{,}355}{5} = 0{,}142\text{ m}\text{ (hay } 14{,}2\text{ cm)}$$
+                        Tần số vi sóng tương ứng lúc này là:
+                        $$f' = \frac{c}{\lambda'} = \frac{3{,}00 \times 10^8\text{ m/s}}{0{,}142\text{ m}} \approx 2{,}11 \times 10^9\text{ Hz} = 2{,}11\text{ GHz}$$
+                        </p>
+                    </div>
+                </div>
+
+                <div class="result-box text-sm">
+                    <strong>Kết luận:</strong> (a) $L = 30{,}5\text{ cm}$ ($0{,}305\text{ m}$); &nbsp; (b) $f \approx 2{,}46\text{ GHz}$; &nbsp; (c) $f' \approx 2{,}11\text{ GHz}$.
+                </div>
+            </div>
+        </article>
+
+        <!-- ==================== BÀI 9 ==================== -->
+        <article class="problem-card bg-white border border-stone-200 rounded-xl p-5 sm:p-7 shadow-xs" data-problem="9">
+            <div class="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold text-navy-800 uppercase tracking-wider">Bài tập 09 • Giáo trình 32.35*</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1">Tín hiệu sóng điện từ truyền từ vệ tinh xuống mặt đất</h2>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print toggle-sol-btn hidden text-xs font-medium px-2.5 py-1 rounded border border-stone-300 text-slate-600 hover:bg-stone-50 shrink-0 cursor-pointer">
+                    Hiện lời giải
+                </button>
+            </div>
+
+            <div class="mt-4 text-slate-700 bg-stone-50/70 p-4 rounded-lg border border-stone-200/60 text-sm sm:text-base">
+                <p>Một vệ tinh ở quỹ đạo cách Trái Đất $575\text{ km}$ truyền sóng điện từ hình sin có tần số $92{,}4\text{ MHz}$ đồng đều theo mọi hướng, với công suất $250\text{ kW}$.</p>
+                <p class="mt-2 font-medium text-slate-800">(a) Cường độ sóng khi đến người nhận trên bề mặt Trái Đất ngay phía dưới vệ tinh là bao nhiêu?<br>
+                (b) Các biên độ của điện trường và từ trường tại nơi thu được sóng là bao nhiêu?<br>
+                (c) Nếu bộ thu có một tấm hấp thụ hoàn toàn có diện tích $15{,}0\text{ m} \times 40{,}0\text{ cm}$ với mặt phẳng vuông góc với phương truyền sóng, công suất trung bình mà tấm này thu được là bao nhiêu? Điều này có đủ cho các sóng truyền mở rộng không?</p>
+            </div>
+
+            <div class="solution-content mt-5 space-y-4 text-sm sm:text-base">
+                <div>
+                    <span class="step-badge">1. Tóm tắt &amp; Quy đổi đơn vị SI</span>
+                    <ul class="list-disc list-inside text-slate-700 space-y-1 ml-1">
+                        <li>Khoảng cách từ vệ tinh tới trạm thu mặt đất: $r = 575\text{ km} = 5{,}75 \times 10^5\text{ m}$</li>
+                        <li>Tần số phát sóng: $f = 92{,}4\text{ MHz} = 9{,}24 \times 10^7\text{ Hz}$</li>
+                        <li>Công suất phát đẳng hướng của vệ tinh: $P = 250\text{ kW} = 2{,}50 \times 10^5\text{ W}$</li>
+                        <li>Diện tích tấm thu hấp thụ vuông góc phương truyền: $A_{\text{thu}} = 15{,}0\text{ m} \times 0{,}400\text{ m} = 6{,}00\text{ m}^2$</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <span class="step-badge">2. Lời giải chi tiết</span>
+                    <div class="space-y-3 text-slate-800">
+                        <p><strong>(a) Cường độ sóng tại bề mặt Trái Đất ngay phía dưới vệ tinh:</strong><br>
+                        Do vệ tinh bức xạ đồng đều theo mọi hướng (nguồn điểm đẳng hướng), năng lượng phân bố đều trên mặt cầu bán kính $r$:
+                        $$I = \frac{P}{4\pi r^2} = \frac{2{,}50 \times 10^5}{4\pi (5{,}75 \times 10^5)^2} = \frac{2{,}50 \times 10^5}{4\pi \times 3{,}30625 \times 10^{11}} \approx 6{,}02 \times 10^{-8}\text{ W/m}^2$$
+                        </p>
+
+                        <p><strong>(b) Biên độ điện trường $E_{\max}$ và từ trường $B_{\max}$ tại nơi thu:</strong><br>
+                        $$E_{\max} = \sqrt{\frac{2I}{\varepsilon_0 c}} = \sqrt{\frac{2 \times (6{,}017 \times 10^{-8})}{(8{,}854 \times 10^{-12}) \times (3{,}00 \times 10^8)}} = \sqrt{\frac{1{,}2034 \times 10^{-7}}{2{,}6562 \times 10^{-3}}} \approx \sqrt{4{,}531 \times 10^{-5}} \approx 6{,}73 \times 10^{-3}\text{ V/m}$$
+                        Biên độ từ trường tương ứng:
+                        $$B_{\max} = \frac{E_{\max}}{c} = \frac{6{,}731 \times 10^{-3}}{3{,}00 \times 10^8} \approx 2{,}24 \times 10^{-11}\text{ T}$$
+                        </p>
+
+                        <p><strong>(c) Công suất trung bình tấm thu nhận được và đánh giá kỹ thuật:</strong><br>
+                        Công suất sóng điện từ trung bình đập vuông góc và được tấm thu hấp thụ hoàn toàn là:
+                        $$P_{\text{thu}} = I \cdot A_{\text{thu}} = (6{,}017 \times 10^{-8}\text{ W/m}^2) \times (6{,}00\text{ m}^2) \approx 3{,}61 \times 10^{-7}\text{ W}\text{ (hay } 0{,}361\text{ }\mu\text{W)}$$
+                        <strong>Nhận xét thực tế:</strong> Mặc dù công suất $0{,}361\text{ }\mu\text{W}$ là rất nhỏ về mặt cơ nhiệt, nhưng đối với kỹ thuật vô tuyến và thông tin vệ tinh hiện đại, mức công suất tín hiệu cỡ phần mười microwatt (tương ứng biên độ điện trường cỡ vài $\text{mV/m}$) là <strong>hoàn toàn đủ</strong> để các mạch khuếch đại tạp âm thấp (LNA) và bộ thu nhạy thu nhận, giải điều chế rõ ràng (các bộ thu FM/vệ tinh thương mại có thể làm việc tốt ở mức công suất ngưỡng chỉ cỡ $\text{pW}$ đến $\text{nW}$).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="result-box text-sm">
+                    <strong>Kết luận:</strong> (a) $I \approx 6{,}02 \times 10^{-8}\text{ W/m}^2$; &nbsp; (b) $E_{\max} \approx 6{,}73 \times 10^{-3}\text{ V/m}$, $B_{\max} \approx 2{,}24 \times 10^{-11}\text{ T}$; &nbsp; (c) $P_{\text{thu}} \approx 3{,}61 \times 10^{-7}\text{ W}$ (đủ cho thu phát vô tuyến).
+                </div>
+            </div>
+        </article>
+
+        <!-- ==================== BÀI 10 ==================== -->
+        <article class="problem-card bg-white border border-stone-200 rounded-xl p-5 sm:p-7 shadow-xs" data-problem="10">
+            <div class="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+                <div>
+                    <span class="text-xs font-mono font-semibold text-navy-800 uppercase tracking-wider">Bài tập 10 • Giáo trình Q32.53*** (Nâng cao)</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1">Sự suy giảm sóng điện từ trong vật dẫn và Độ sâu xuyên thấu (Skin Depth)</h2>
+                </div>
+                <button onclick="toggleSingleSolution(this)" class="no-print toggle-sol-btn hidden text-xs font-medium px-2.5 py-1 rounded border border-stone-300 text-slate-600 hover:bg-stone-50 shrink-0 cursor-pointer">
+                    Hiện lời giải
+                </button>
+            </div>
+
+            <div class="mt-4 text-slate-700 bg-stone-50/70 p-4 rounded-lg border border-stone-200/60 text-sm sm:text-base space-y-2">
+                <p>Sóng điện từ lan truyền trong dây dẫn suy giảm nhanh hơn nhiều so với trong điện môi hoặc chân không. Nếu độ dẫn điện của dây đủ lớn, trường điện trong dây sinh ra dòng điện dẫn có cường độ lớn hơn nhiều so với dòng điện dịch. Trong trường hợp đó, phương trình sóng cho điện trường $\vec{E}(x,t) = E_y(x,t)\hat{j}$ lan truyền dọc theo hướng $+x$ trong dây dẫn là:
+                $$\frac{\partial^2 E_y(x,t)}{\partial x^2} = \frac{\mu}{\rho}\frac{\partial E_y(x,t)}{\partial t}$$
+                trong đó $\mu$ là độ từ thẩm và $\rho$ là điện trở suất của dây dẫn.</p>
+                <p class="font-medium text-slate-800">(a) Một nghiệm của phương trình sóng này là:
+                $$E_y(x,t) = E_{\max} e^{-k_C x} \cos(k_C x - \omega t)$$
+                trong đó $k_C = \sqrt{\omega\mu / (2\rho)}$. Hãy kiểm tra nghiệm này bằng cách thay vào phương trình sóng.<br>
+                (b) Mệnh đề hàm mũ cho thấy rằng cường độ điện trường giảm theo biên độ khi nó truyền đi. Giải thích tại sao điều này xảy ra.<br>
+                (c) Chứng minh rằng biên độ trường điện giảm đi hệ số $1/e$ trong khoảng cách $1/k_C = \sqrt{2\rho / (\omega\mu)}$, và tính toán khoảng cách này đối với sóng vô tuyến tần số $1{,}0\text{ MHz}$ trong đồng ($\rho = 1{,}72 \times 10^{-8}\text{ }\Omega\cdot\text{m}$; $\mu = \mu_0$).</p>
+            </div>
+
+            <div class="lecturer-note mt-3">
+                <strong>Lưu ý hiệu đính đề bài:</strong> Trong bản in gốc của phiếu bài tập có một số lỗi ký tự do quét OCR: biến tọa độ trong hàm sóng ý (a) bị in nhầm thành $E_y(y,t)$ thay vì $E_y(x,t)$; ký hiệu điện trở suất $\rho$ bị in thành chữ $p$; đơn vị $\Omega\cdot\text{m}$ bị in nhầm thành $2\text{m}$; và số Euler $e$ trong tỉ số $1/e$ ở ý (c) bị in nhầm thành chữ $c$. Các ký hiệu dưới đây đã được chuẩn hóa đúng theo vật lý toán.
+            </div>
+
+            <div class="solution-content mt-5 space-y-4 text-sm sm:text-base">
+                <div>
+                    <span class="step-badge">1. Phân tích &amp; Phương pháp giải</span>
+                    <p class="text-slate-700">Đây là bài toán kinh điển về <strong>hiệu ứng bề mặt (skin effect)</strong> trong điện động lực học. Ta cần tính chính xác các đạo hàm riêng cấp 1 theo thời gian $t$ và cấp 2 theo tọa độ $x$ của hàm $E_y(x,t)$, sau đó đối chiếu hai vế phương trình khuếch tán – sóng.</p>
+                </div>
+
+                <div>
+                    <span class="step-badge">2. Lời giải chi tiết</span>
+                    <div class="space-y-4 text-slate-800">
+                        <div>
+                            <p><strong>(a) Kiểm tra nghiệm bằng phương pháp lấy đạo hàm riêng:</strong><br>
+                            Xét hàm sóng đã cho:
+                            $$E_y(x,t) = E_{\max} e^{-k_C x} \cos(k_C x - \omega t)$$</p>
+
+                            <p class="mt-2"><em>• Tính vế phải (đạo hàm riêng cấp 1 theo thời gian $t$):</em>
+                            $$\frac{\partial E_y}{\partial t} = E_{\max} e^{-k_C x} \left[-\sin(k_C x - \omega t)\right](-\omega) = \omega E_{\max} e^{-k_C x} \sin(k_C x - \omega t)$$
+                            Nhân hai vế với $\dfrac{\mu}{\rho}$ và sử dụng điều kiện $k_C = \sqrt{\dfrac{\omega\mu}{2\rho}} \implies \dfrac{\omega\mu}{\rho} = 2k_C^2$:
+                            $$\text{VP} = \frac{\mu}{\rho}\frac{\partial E_y}{\partial t} = \frac{\omega\mu}{\rho} E_{\max} e^{-k_C x} \sin(k_C x - \omega t) = 2k_C^2 E_{\max} e^{-k_C x} \sin(k_C x - \omega t) \quad (1)$$
+                            </p>
+
+                            <p class="mt-2"><em>• Tính vế trái (đạo hàm riêng cấp 2 theo không gian $x$):</em><br>
+                            Áp dụng quy tắc đạo hàm của tích $[u(x)\cdot v(x)]' = u'v + uv'$ lần thứ nhất:
+                            $$\frac{\partial E_y}{\partial x} = E_{\max} \left[ -k_C e^{-k_C x}\cos(k_C x - \omega t) + e^{-k_C x}\left(-k_C\sin(k_C x - \omega t)\right) \right]$$
+                            $$\frac{\partial E_y}{\partial x} = -k_C E_{\max} e^{-k_C x} \left[ \cos(k_C x - \omega t) + \sin(k_C x - \omega t) \right]$$
+                            Tiếp tục lấy đạo hàm riêng theo $x$ lần thứ hai:
+                            $$\frac{\partial^2 E_y}{\partial x^2} = -k_C E_{\max} \left\{ -k_C e^{-k_C x}\left[\cos(k_C x - \omega t) + \sin(k_C x - \omega t)\right] + e^{-k_C x}\left[-k_C\sin(k_C x - \omega t) + k_C\cos(k_C x - \omega t)\right] \right\}$$
+                            Đặt nhân tử chung $(-k_C)$ ra ngoài ngoặc nhọn và rút gọn các số hạng đối nhau:
+                            $$\frac{\partial^2 E_y}{\partial x^2} = k_C^2 E_{\max} e^{-k_C x} \left[ \cos(k_C x - \omega t) + \sin(k_C x - \omega t) + \sin(k_C x - \omega t) - \cos(k_C x - \omega t) \right]$$
+                            $$\text{VT} = \frac{\partial^2 E_y}{\partial x^2} = 2k_C^2 E_{\max} e^{-k_C x} \sin(k_C x - \omega t) \quad (2)$$
+                            So sánh $(1)$ và $(2)$, ta thấy $\text{VT} \equiv \text{VP}$ với mọi $x$ và $t$. Vậy hàm $E_y(x,t)$ đã cho là một nghiệm đúng của phương trình sóng trong vật dẫn.
+                            </p>
+                        </div>
+
+                        <div>
+                            <p><strong>(b) Giải thích vật lý sự suy giảm biên độ sóng:</strong><br>
+                            Trong vật dẫn kim loại có rất nhiều electron dẫn tự do. Khi sóng điện từ truyền vào vật dẫn, vectơ điện trường $\vec{E}$ tác dụng lực điện $\vec{F} = -e\vec{E}$ và sinh công làm dịch chuyển các electron này, tạo thành dòng điện dẫn biến thiên trong vật dẫn. Trong quá trình chuyển động, các electron va chạm với mạng tinh thể kim loại, làm tiêu hao năng lượng dưới dạng <strong>nhiệt Joule (công suất tỏa nhiệt $i^2 R$)</strong> khiến dây dẫn nóng lên. Theo định luật bảo toàn năng lượng, phần nhiệt năng này được chuyển hóa trực tiếp từ năng lượng của sóng điện từ; do đó năng lượng sóng mất dần khi truyền sâu vào vật dẫn, dẫn đến biên độ điện trường suy giảm nhanh theo hàm số mũ $e^{-k_C x}$.
+                            </p>
+                        </div>
+
+                        <div>
+                            <p><strong>(c) Chứng minh độ sâu xuyên thấu (skin depth) và tính toán trong đồng:</strong><br>
+                            Biên độ cục bộ của điện trường tại tọa độ $x$ trong vật dẫn là $E(x) = E_{\max} e^{-k_C x}$.<br>
+                            Đặt khoảng cách đặc trưng (độ sâu xuyên thấu — skin depth) là:
+                            $$\delta = \frac{1}{k_C} = \sqrt{\frac{2\rho}{\omega\mu}}$$
+                            Tại vị trí $x = \delta = \dfrac{1}{k_C}$, biên độ điện trường giảm còn:
+                            $$E(\delta) = E_{\max} e^{-k_C (1/k_C)} = E_{\max} e^{-1} = \frac{E_{\max}}{e} \approx 0{,}368\,E_{\max}$$
+                            Tức là biên độ điện trường đã giảm đi đúng một hệ số $1/e$ (mất khoảng $63{,}2\%$ biên độ ban đầu).<br><br>
+                            <strong>Thay số cho sóng vô tuyến $f = 1{,}0\text{ MHz}$ trong đồng:</strong><br>
+                            • Tần số góc: $\omega = 2\pi f = 2\pi \times (1{,}0 \times 10^6\text{ Hz}) = 2\pi \times 10^6\text{ rad/s}$<br>
+                            • Điện trở suất của đồng: $\rho = 1{,}72 \times 10^{-8}\text{ }\Omega\cdot\text{m}$<br>
+                            • Độ từ thẩm của đồng: $\mu = \mu_0 = 4\pi \times 10^{-7}\text{ H/m}$<br>
+                            Thay vào biểu thức $\delta$:
+                            $$\delta = \sqrt{\frac{2\rho}{\omega\mu}} = \sqrt{\frac{2 \times (1{,}72 \times 10^{-8})}{(2\pi \times 10^6) \times (4\pi \times 10^{-7})}} = \sqrt{\frac{3{,}44 \times 10^{-8}}{8\pi^2 \times 10^{-1}}}$$
+                            $$\delta = \sqrt{\frac{3{,}44 \times 10^{-8}}{7{,}8957}} \approx \sqrt{4{,}3568 \times 10^{-9}} \approx 6{,}60 \times 10^{-5}\text{ m} = 0{,}066\text{ mm}\text{ (hay } 66\text{ }\mu\text{m)}$$
+                            Chỉ cần đi sâu $66\text{ }\mu\text{m}$ (mỏng hơn một sợi tóc người), sóng vô tuyến $1{,}0\text{ MHz}$ đã suy giảm đi $e$ lần (và sau khoảng $5\delta \approx 0{,}33\text{ mm}$ sóng gần như tắt hẳn). Điều này giải thích tại sao vỏ kim loại (lồng Faraday) có khả năng chắn sóng vô tuyến hiệu quả và gây phản xạ sóng tại bề mặt.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-box text-sm">
+                    <strong>Kết luận:</strong> (a) Đã chứng minh $\dfrac{\partial^2 E_y}{\partial x^2} = \dfrac{\mu}{\rho}\dfrac{\partial E_y}{\partial t} = 2k_C^2 E_{\max} e^{-k_C x}\sin(k_C x - \omega t)$; &nbsp; (b) Năng lượng sóng chuyển thành nhiệt Joule $i^2 R$; &nbsp; (c) Độ sâu xuyên thấu trong đồng ở $1{,}0\text{ MHz}$ là $\delta \approx 6{,}60 \times 10^{-5}\text{ m}$ ($66\text{ }\mu\text{m}$).
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Footer Học Thuật -->
+    <footer class="max-w-4xl mx-auto px-4 sm:px-6 py-8 mt-4 border-t border-stone-200 text-center text-xs text-slate-500">
+        <p>Tài liệu hướng dẫn học tập học phần <strong>Vật lý Đại cương 2</strong> — Chương 12: Sóng Điện Từ (Tuần 9).</p>
+        <p class="mt-1">Biên soạn chuẩn hóa ký hiệu SI &amp; phương pháp giải sư phạm dành cho sinh viên Trường Đại học Công nghệ — ĐHQGHN.</p>
+    </footer>
+
+    <!-- Script điều khiển giao diện tối giản -->
+    <script>
+        let practiceMode = false;
+
+        // Ẩn / hiện bảng tóm tắt lý thuyết
+        function toggleTheory() {
+            const drawer = document.getElementById('theory-drawer');
+            const btn = document.getElementById('btn-toggle-theory');
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+                btn.textContent = 'Ẩn lý thuyết';
+            } else {
+                drawer.classList.add('hidden');
+                btn.textContent = 'Tóm tắt lý thuyết';
+            }
+        }
+
+        // Lọc hiển thị tất cả hoặc từng bài tập cụ thể
+        function filterProblem(problemId) {
+            const cards = document.querySelectorAll('.problem-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === problemId) {
+                    btn.classList.remove('bg-stone-100', 'text-slate-700');
+                    btn.classList.add('bg-navy-800', 'text-white');
+                } else {
+                    btn.classList.remove('bg-navy-800', 'text-white');
+                    btn.classList.add('bg-stone-100', 'text-slate-700');
+                }
+            });
+
+            cards.forEach(card => {
+                if (problemId === 'all' || card.dataset.problem === problemId) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Bật / tắt chế độ tự luyện (ẩn toàn bộ lời giải để sinh viên tự làm trước)
+        function togglePracticeMode() {
+            practiceMode = !practiceMode;
+            const modeBtn = document.getElementById('btn-practice-mode');
+            const solutions = document.querySelectorAll('.solution-content');
+            const singleBtns = document.querySelectorAll('.toggle-sol-btn');
+
+            if (practiceMode) {
+                modeBtn.textContent = 'Chế độ tự luyện: Bật';
+                modeBtn.classList.remove('bg-navy-50', 'text-navy-800', 'border-blue-200');
+                modeBtn.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+
+                solutions.forEach(sol => sol.classList.add('hidden'));
+                singleBtns.forEach(btn => {
+                    btn.classList.remove('hidden');
+                    btn.textContent = 'Hiện lời giải';
+                });
+            } else {
+                modeBtn.textContent = 'Chế độ tự luyện: Tắt';
+                modeBtn.classList.remove('bg-amber-50', 'text-amber-900', 'border-amber-300');
+                modeBtn.classList.add('bg-navy-50', 'text-navy-800', 'border-blue-200');
+
+                solutions.forEach(sol => sol.classList.remove('hidden'));
+                singleBtns.forEach(btn => btn.classList.add('hidden'));
+            }
+        }
+
+        // Hiện / ẩn lời giải của từng bài riêng lẻ khi ở chế độ tự luyện
+        function toggleSingleSolution(buttonElement) {
+            const card = buttonElement.closest('.problem-card');
+            const sol = card.querySelector('.solution-content');
+            if (sol.classList.contains('hidden')) {
+                sol.classList.remove('hidden');
+                buttonElement.textContent = 'Ẩn lời giải';
+            } else {
+                sol.classList.add('hidden');
+                buttonElement.textContent = 'Hiện lời giải';
+            }
+        }
+    </script>
+</body>
+</html>
