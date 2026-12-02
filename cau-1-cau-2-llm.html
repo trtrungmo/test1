@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Câu 1 và Câu 2 – phần LLM</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1218;--pn:#181d27;--ln:#2b3345;--tx:#e8ebf2;--mu:#9aa4bb;--ac:#7cc4a8;--wn:#e3b05f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,"Segoe UI",Roboto,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;gap:4px;overflow-x:auto;padding:8px 14px;background:#0f1218ee;border-bottom:1px solid var(--ln)}
+nav a{color:var(--mu);text-decoration:none;padding:6px 11px;border-radius:6px;white-space:nowrap;font-size:14px}
+nav a:hover,nav a:focus-visible{background:var(--pn);color:var(--tx);outline:none}
+main{max-width:880px;margin:0 auto;padding:0 18px 80px}
+h1{font-size:clamp(26px,5vw,34px);margin:34px 0 8px;line-height:1.2}h2{font-size:22px;color:var(--ac);margin:44px 0 8px}h3{font-size:16px;color:var(--wn);margin:16px 0 4px}
+p,li{max-width:72ch}code{background:#222a38;padding:1px 6px;border-radius:4px;font:14px ui-monospace,Consolas,monospace}
+.box{background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--wn);border-radius:8px;padding:8px 16px;margin:12px 0}
+.say{background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:8px;padding:4px 16px;margin:10px 0}
+details{background:var(--pn);border:1px solid var(--ln);border-radius:8px;margin:7px 0}summary{cursor:pointer;padding:10px 14px;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}summary::before{content:"+";color:var(--ac);display:inline-block;width:1.2em}details[open]>summary::before{content:"–"}
+summary:focus-visible{outline:2px solid var(--ac)}details>div{padding:0 14px 8px;color:#cfd5e4}
+.x{display:block;color:var(--wn);font-size:13px;font-weight:700}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--ln);vertical-align:top}th{color:var(--mu);font-weight:500}.tw{overflow-x:auto}
+</style></head>
+<body>
+<nav aria-label="Mục lục"><a href="#chon">Chọn việc</a><a href="#c1">Câu 1</a><a href="#c2">Câu 2</a><a href="#luu">Lưu ý</a></nav>
+<main>
+<h1>Câu 1 và Câu 2: phần LLM của mày</h1>
+<p>Số liệu in theo <code>Báo_cáo_1.pdf</code> (11 trang). Nếu bản nộp là bản 6 trang, Accuracy là 0,880 và 0,980, Macro-F1 là 0,583 và 0,830, lỗi là 12 và 2; script chạy ở bản <code>final</code> in đúng các số mới này.</p>
+
+<h2 id="chon">Chọn việc nào để kể</h2>
+<p>Chỉ kể là “em làm” những việc mày bảo vệ được bằng bằng chứng. Thầy ra đề từ commit, nên đối chiếu được.</p>
+<div class="tw"><table>
+<tr><th>Việc</th><th>Bằng chứng</th><th>Mức an toàn</th></tr>
+<tr><td>Bộ kiểm thử module LLM</td><td><code>tests/test_llm.py</code>, PR #9 (acce887)</td><td>Cao: tên mày trong git</td></tr>
+<tr><td>Script đánh giá offline</td><td><code>dev/eval_llm_from_cache.py</code>, PR #9, sửa ở PR #11</td><td>Cao</td></tr>
+<tr><td>Bốn bản sửa sau rà soát</td><td>PR #11 (0c07e4a): 81 dòng thêm, 8 dòng xóa, 4 file</td><td>Cao</td></tr>
+<tr><td>Tài liệu giải thích <code>docs/LLM_PART.md</code></td><td>PR #9</td><td>Cao</td></tr>
+<tr><td>Phân tích đánh giá và lỗi mô hình (mục 6.3)</td><td>Báo cáo tr. 9 đến 10</td><td>Trung bình: chỉ nhận nếu mày thật sự tham gia phân tích; còn lại nói “em hiểu và giải thích được”</td></tr>
+<tr><td>Thiết kế prompt, schema, cache, baseline (mục 6.2)</td><td>Module gốc của bạn Hướng, khai trong <code>AI_USAGE.md</code></td><td>Thấp: đừng nhận là em viết; nói “nhóm làm, em phụ trách mảng và giải thích được”</td></tr></table></div>
+
+<h2 id="c1">Câu 1 · Nêu một việc em trực tiếp làm</h2>
+<h3>Bản A (khuyến nghị): bộ kiểm thử, script đánh giá, bốn bản sửa · khoảng 90 giây</h3>
+<div class="say"><p>Em phụ trách mảng LLM và đánh giá mô hình, tức mục 6 của báo cáo. Việc em trực tiếp làm gồm ba thứ: bộ kiểm thử cho module LLM, script đánh giá chạy offline, và bốn bản sửa sau khi rà soát code.</p>
+<p>Vấn đề cần giải quyết: lúc chấm bài, khâu LLM phải chạy được khi không có API key, nên mọi thứ phải đọc từ cache và đầu ra của mô hình phải được kiểm tra chặt. Bốn lỗi là: khía cạnh ngoài danh mục vẫn lọt qua kiểm tra, một dòng cache hỏng làm dừng cả lần chạy, ước tính chi phí lẫn usage của model khác, và script đánh giá bỏ qua cache định dạng mới.</p>
+<p>Cách kiểm tra: mỗi lỗi có một test riêng, toàn bộ pytest báo 28 passed ở bản final. Script <code>dev/eval_llm_from_cache.py</code> so kết quả với 100 nhãn tay (96 positive, 2 mixed, 2 negative) và tái lập Bảng 5: mốc đoán lớp đa số Accuracy 0,960 và Macro-F1 0,327; Gemini gốc 0,870 và 0,578; sau chuẩn hóa 0,970 và 0,795.</p>
+<p>Giới hạn: nhãn tay lệch nên Accuracy dễ gây hiểu lầm, và quy tắc chuẩn hóa được chỉnh sau khi nhìn chính tập nhãn nên mức tăng chưa kiểm chứng độc lập. Module gốc do bạn Hướng làm cùng công cụ AI, em dùng AI hỗ trợ viết test, đã khai trong AI_USAGE.</p></div>
+<details><summary><span class="x">Nếu thầy muốn chi tiết hơn: bốn lỗi, test tương ứng</span>Hỏi tiếp: từng lỗi là gì và test nào bắt?</summary><div>
+<p><b>1. Khía cạnh ngoài danh mục lọt qua.</b> Schema ép từ API nhưng đọc lại từ cache thì chưa kiểm. Sửa: <code>validate_prediction</code> kiểm khía cạnh phải nằm trong 9 khía cạnh. Test: <code>test_validate_rejects_aspect_outside_schema</code>.</p>
+<p><b>2. Dòng cache hỏng làm dừng cả lần chạy.</b> Một dòng JSON ghi dở làm lỗi, kể cả các dòng trước hợp lệ. Sửa: <code>_read_cache</code> bỏ qua dòng hỏng kèm cảnh báo; review đó được gọi lại khi cần. Test: <code>test_read_cache_skips_corrupt_line</code>.</p>
+<p><b>3. Chi phí lẫn usage model khác.</b> <code>cost.py</code> đọc toàn bộ usage mà không lọc. Sửa: chỉ dùng dòng đúng model và prompt_version. Test: <code>test_cost_ignores_usage_of_other_model</code>.</p>
+<p><b>4. Script đánh giá bỏ qua cache định dạng mới.</b> Lỗi do chính em viết bản đầu (đọc cache cũ). Sửa: đọc cả hai định dạng. Test: <code>test_eval_script_reads_new_cache_format</code>.</p></div></details>
+<details><summary><span class="x">Số báo cáo lệch với script</span>Hỏi tiếp: em chạy script ra 0,980, báo cáo ghi 0,970, vì sao?</summary><div>Báo cáo được viết trước khi nhóm chuyển sang đọc <code>comments_clean</code> và gọi lại 305 review có nội dung đổi. Cache mới làm số đổi nhẹ: Gemini gốc 0,880 và 0,583, sau chuẩn hóa 0,980 và 0,830. Khác nhau do dữ liệu cache, không phải do lỗi code; kiểm chứng bằng cách chạy lại script trên cache cũ và mới.</div></details>
+
+<h3>Bản B: tập trung đánh giá mô hình (mục 6.3) · khoảng 90 giây</h3>
+<div class="say"><p>Em phụ trách phần đánh giá mô hình. Em dùng 100 review có nhãn tay làm đáp án chuẩn và so ba phương pháp: mốc đoán lớp đa số, Gemini gốc và Gemini sau chuẩn hóa, bằng Accuracy, Macro-F1 và Weighted-F1 (Bảng 5).</p>
+<p>Kết quả: Gemini gốc đạt 0,870 và Macro-F1 0,578, sai 13 trên 100. Trong đó 11 lỗi là review rất hài lòng bị gán mixed vì một nhận xét nhỏ như cầu thang dốc; 1 review chê nặng vệ sinh và tiếng ồn bị gán mixed vì có câu khen vị trí; 1 review mixed bị gán positive. Sau quy tắc chuẩn hóa ∆ = |khen| − |chê| còn 3 lỗi, Accuracy 0,970, Macro-F1 0,795, F1 của positive 0,984, negative 1,000, mixed 0,400.</p>
+<p>Em nhìn Accuracy một cách thận trọng: nhãn tay chỉ có 96 positive, 2 mixed, 2 negative, nên luôn đoán positive đã đạt 0,960. Vì vậy báo cáo xem Macro-F1 là thước đo tin cậy hơn, dù hai lớp thiểu số chỉ có 2 mẫu. Quy tắc chuẩn hóa cũng được chỉnh sau khi nhìn lỗi trên chính tập này nên cần kiểm tra lại trên tập độc lập.</p></div>
+
+<h3>Bản C: toàn mảng LLM (mục 6.1 đến 6.2) · khoảng 90 giây</h3>
+<div class="say"><p>Phần LLM của nhóm biến văn bản review thành dữ liệu có cấu trúc: cảm xúc ba nhãn, chín khía cạnh khen hoặc chê, và ngôn ngữ. Nhóm dùng Gemini 3.5 Flash Lite với prompt <code>florence-9-aspects-v1</code>, nhiệt độ 0, ép đầu ra bằng <code>responseSchema</code> và kiểm lại bằng <code>validate_prediction</code>. Review được gom 10 cái mỗi lần gọi, kết quả lưu trong cache khóa SHA-256 nên chấm bài chạy offline không cần API key.</p>
+<p>Phần em phụ trách là kiểm thử và đánh giá chất lượng của mảng này, và em giải thích được từng quyết định: vì sao ép schema, vì sao cache, vì sao cần baseline đối chứng và quy tắc chuẩn hóa, cùng giới hạn của số liệu. Module gốc do bạn Hướng làm cùng công cụ AI.</p></div>
+
+<h2 id="c2">Câu 2 · Xoáy sâu vào phần LLM</h2>
+<p>Câu có dấu ★ là câu nên chuẩn bị trước nhất. Mỗi câu ghi mục báo cáo cần nhìn.</p>
+<details><summary><span class="x">★ Mục 6.2, tr. 8</span>Vì sao ép schema từ API mà vẫn cần <code>validate_prediction</code>?</summary><div>Hai tầng bảo vệ khác nhau: schema ngăn mô hình sinh nhãn ngoài danh mục ngay từ lúc gọi, còn <code>validate_prediction</code> kiểm lại phía code (review_id đúng, nhãn hợp lệ, khía cạnh trong danh mục) kể cả khi dữ liệu đọc từ cache. Em đã thêm kiểm tra khía cạnh ngoài danh mục và test cho nó. Giới hạn: kiểm tra đúng khuôn, không kiểm tra mô hình hiểu đúng nội dung.</div></details>
+<details><summary><span class="x">★ Mục 6.2, tr. 9; 6.3, tr. 9 đến 10</span>Vì sao quy tắc chuẩn hóa ∆ = |khen| − |chê|, và nó có đáng tin không?</summary><div>Gemini hay gán nhãn tổng thể không khớp nội dung khía cạnh (11 trên 13 lỗi là positive bị gán mixed). Quy tắc lấy cảm xúc từ hiệu số khía cạnh: ∆ lớn hơn 0 là positive, nhỏ hơn 0 là negative, bằng 0 là mixed. Đưa Accuracy từ 0,870 lên 0,970. Không đáng tin tuyệt đối: quy tắc được xây sau khi nhìn lỗi trên chính 100 nhãn (báo cáo gọi là nguy cơ quá khớp), và ba lỗi còn lại cho thấy ∆ = 0 không phải lúc nào cũng là mixed. Kiểm chứng đúng: gán thêm nhãn độc lập rồi đo lại.</div></details>
+<details><summary><span class="x">★ Mục 6.3, tr. 9 đến 10</span>Accuracy 0,970 mà Macro-F1 0,795: vì sao lệch, và F1 của lớp mixed chỉ 0,400?</summary><div>Nhãn lệch 96/2/2, Accuracy bị lớp positive áp đảo. Macro-F1 = trung bình F1 ba lớp (positive 0,984, negative 1,000, mixed 0,400). Lớp mixed chỉ có 2 mẫu nên chỉ một lần sai đã kéo F1 xuống rất thấp; con số này nhiễu. Mốc đoán lớp đa số đạt 0,960 nhưng Macro-F1 chỉ 0,327.</div></details>
+<details><summary><span class="x">★ Mục 6.3, tr. 9 đến 10</span>Phân tích lỗi của Gemini gốc: sai ở đâu và vì sao?</summary><div>13 lỗi: 11 lỗi là review rất hài lòng (gold positive) bị gán mixed vì một nhận xét nhỏ (cầu thang dốc, phòng tắm nhỏ); 1 review chê nặng vệ sinh và tiếng ồn bị gán mixed vì có câu khen vị trí; 1 review mixed bị gán positive. Nguyên nhân: mô hình nhạy với một câu góp ý nhỏ mà bỏ qua tổng thể. Cách sửa: quy tắc ∆, hoặc đổi prompt và đo lại trên 100 nhãn.</div></details>
+<details><summary><span class="x">★ Mục 6.2, tr. 9</span>Cache SHA-256 hoạt động ra sao, và đổi prompt thì sao?</summary><div>Khóa là băm của (review_id, text, model, prompt_version). Trúng thì khỏi gọi mạng; trượt thì gọi rồi ghi thêm vào cache. Đổi một trong bốn thành phần thì khóa đổi và review bị gọi lại. Nhờ vậy chấm bài chạy offline (--offline) không cần API key và không phát sinh chi phí. Đổi sang <code>comments_clean</code> cũng đổi khóa, nên nhóm đã gọi lại 305 review.</div></details>
+<details><summary><span class="x">★ Mục 6.5, tr. 10 đến 11</span>Chi phí mẫu 0,240 USD, chi phí 108.534 review là 26,02 USD: tính thế nào, giả định gì?</summary><div>Đo 126.184 token vào và 80.745 token ra cho 1.000 review; giá 0,30 và 2,50 USD mỗi triệu token: 0,0379 + 0,2019 ≈ 0,240 USD. Nhân token trung bình mỗi review (126,18 và 80,75) với 108.534: 4,11 + 21,91 ≈ 26,02 USD. Giả định độ dài review, prompt, batch, temperature và đơn giá không đổi. Bẫy: báo cáo gọi 108.534 là “toàn thành phố”, nhưng tệp review đầy đủ có 1.108.421 dòng; dùng số đó thì chi phí lớn gấp khoảng 10 lần. Nói rõ phạm vi khi trả lời.</div></details>
+<details><summary><span class="x">Mục 6.2, tr. 8</span>Vì sao gom 10 review mỗi lần gọi?</summary><div>Báo cáo ghi mục đích là kiểm soát chi phí và tốc độ. Logic: gọi từng review thì nhiều request; gom quá nhiều thì prompt dài và một lỗi làm hỏng cả lô. Đây là suy luận của tao, báo cáo không nêu lý do chọn đúng số 10. Nó là tham số trong cấu hình nên đổi được.</div></details>
+<details><summary><span class="x">Mục 6.2, tr. 8</span>Prompt xử lý review như “văn bản không tin cậy” nghĩa là gì?</summary><div>Review do khách viết, có thể chứa câu giống lệnh. Prompt nạp vào <code>systemInstruction</code> và coi review là dữ liệu, không phải chỉ thị; thêm schema khóa khuôn đầu ra nên lệnh nhúng trong review khó đổi được kết quả. Prompt còn phân định amenity với ambience, location với noise, và không suy diễn giá đắt nếu khách không nhắc chi phí.</div></details>
+<details><summary><span class="x">Mục 6.1, tr. 8</span>Nhãn mixed gộp cả “không rõ cảm xúc”, vì sao và hệ quả?</summary><div>Báo cáo ghi mixed bao gồm cả phản hồi vừa khen vừa chê lẫn bình luận liệt kê sự kiện không rõ cảm xúc (operational fallback), để mọi review đều có nhãn. Hệ quả: mixed không thuần là “pha trộn”, nên diễn giải cần thận trọng; và lớp này vừa hiếm vừa không đồng nhất nên khó đánh giá.</div></details>
+<details><summary><span class="x">Mục 6.2, tr. 9</span>Baseline từ điển là gì, và kết quả của nó?</summary><div>Mô hình lexicon-baseline-v1 chạy trên CPU với 15 từ tích cực, 14 từ tiêu cực và từ khóa cho từng khía cạnh; một khía cạnh chỉ được ghi khi có cả từ khóa khía cạnh và từ cảm xúc trong cùng câu. Dùng làm đối chứng để biết LLM có đáng tiền không. Bảng 5 trong báo cáo không ghi số của baseline này (chỉ có mốc đoán lớp đa số), nên nói thẳng: em không có số baseline từ điển trong báo cáo và máy em không chạy được vì thiếu dữ liệu thô.</div></details>
+<details><summary><span class="x">Mục 6.3, tr. 9 đến 10</span>100 nhãn tay do ai gán và độ tin cậy ra sao?</summary><div>Báo cáo ghi do các thành viên trong nhóm gán độc lập. Nhãn lệch 96/2/2 nên chỉ phù hợp kiểm tra tổng quát, không đủ đo lớp hiếm. Cách cải thiện: gán thêm nhãn, lấy mẫu phân tầng để đủ negative và mixed, đo độ đồng thuận giữa người gán. Báo cáo cũng ghi chưa có nhãn tay cho 9 khía cạnh.</div></details>
+<details><summary><span class="x">Mục 6.4, tr. 10</span>Kết quả LLM đi vào KPI và hình nào? Đọc Hình 4 thế nào?</summary><div>Đi vào KPI 08 và Hình 4. Hình 4 đếm số review nhắc từng khía cạnh ở phía khen và phía chê (mỗi khía cạnh một lần cho mỗi phía). So tỉ lệ chứ không so số tuyệt đối: tiếng ồn 41 trên 171 khoảng 24,0%, tiện nghi 90 trên 610 khoảng 14,8%. Giới hạn: mẫu 1.000 review không đại diện toàn thị trường.</div></details>
+<details><summary><span class="x">Tình huống</span>Em thay model hoặc prompt thì kiểm chứng thế nào?</summary><div>Khóa cache đổi nên toàn bộ review bị gọi lại; chạy lại trên 100 nhãn tay rồi so Accuracy, Macro-F1 và lỗi với bản cũ; ước tính lại chi phí. <code>cost.py</code> chỉ lấy usage đúng model và prompt_version (em đã sửa lỗi lẫn usage cũ). Chỉ nhận bản mới khi nó tốt hơn trên cả Macro-F1 chứ không chỉ Accuracy.</div></details>
+<details><summary><span class="x">★ Câu bẫy trung thực</span>Em có tự viết cache, baseline và <code>runner.py</code> không?</summary><div>Trả lời đúng: module gốc do bạn Hướng làm cùng công cụ AI, khai trong <code>AI_USAGE.md</code>; phần em trực tiếp làm là bộ test, script đánh giá, tài liệu và bốn bản sửa (PR #9, #11), và em giải thích được luồng. Lưu ý: bản <code>AI_USAGE.md</code> trên <code>main</code> ghi em xây cache và baseline, không khớp với lịch sử git; nếu thầy hỏi, nói theo git.</div></details>
+
+<h2 id="luu">Ba lưu ý trước khi vào thi</h2>
+<ul><li>Dùng khuôn: một kết luận, một lý do, một số của nhóm, một giới hạn. Mỗi câu 90 giây.</li>
+<li>Câu lạ thì nói “em chưa chắc, em sẽ kiểm tra bằng cách …” rồi nói phần mình chắc.</li>
+<li>Số báo cáo có thể lệch số chạy lại; đừng phủ nhận, giải thích bằng việc nhóm gọi lại 305 review sau khi chuyển sang <code>comments_clean</code>.</li></ul>
+</main>
+</body></html>
