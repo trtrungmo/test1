@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đếm Ngược Hồng Tím</title>
+    <!-- Tải Tailwind CSS để tạo kiểu nhanh chóng và responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải font Inter từ Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Nền gradient hồng tím nhạt (soft pastel pink-purple) */
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #f5e6f8 100%);
+            min-height: 100vh;
+        }
+
+        /* Hiệu ứng nảy nhẹ khi hiện chữ Congratulation! */
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            60% {
+                opacity: 1;
+                transform: scale(1.08);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-pop {
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Ẩn mũi tên tăng giảm mặc định của input number để giao diện gọn gàng hơn */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6">
+
+    <!-- MÀN HÌNH 1: THIẾT LẬP (SETUP SCREEN) -->
+    <main id="setupScreen" class="w-full max-w-md bg-white/85 backdrop-blur-md rounded-3xl shadow-xl border border-pink-200/70 p-8 sm:p-10 text-center transition-all duration-300">
+        <h1 class="text-2xl sm:text-3xl font-bold text-purple-800 mb-2 tracking-tight">
+            Đếm ngược số lần bấm
+        </h1>
+        <p class="text-sm text-purple-600/80 mb-8">
+            Nhập số lần bạn muốn bấm rồi nhấn Xác nhận
+        </p>
+
+        <div class="flex flex-col gap-4">
+            <input 
+                type="number" 
+                id="clicksInput" 
+                min="1" 
+                placeholder="Ví dụ: 5" 
+                aria-label="Nhập số lần bấm cần thực hiện"
+                class="w-full px-5 py-4 rounded-2xl border-2 border-pink-200 bg-pink-50/40 text-purple-900 placeholder-purple-300 text-center text-2xl font-semibold focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100 transition-all"
+            />
+            
+            <!-- Thông báo lỗi nhẹ -->
+            <p id="errorMsg" class="hidden text-sm text-rose-500 font-medium -mt-1">
+                Vui lòng nhập số lần bấm lớn hơn 0!
+            </p>
+
+            <button 
+                id="confirmBtn" 
+                class="w-full py-4 rounded-2xl bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 active:scale-95 text-white font-bold text-lg shadow-lg shadow-purple-200/80 transition-all cursor-pointer"
+            >
+                Xác nhận
+            </button>
+        </div>
+    </main>
+
+    <!-- MÀN HÌNH 2: TẬP TRUNG BẤM (FOCUS CLICK SCREEN) -->
+    <main id="focusScreen" class="hidden relative w-full max-w-md bg-white/85 backdrop-blur-md rounded-3xl shadow-xl border border-pink-200/70 p-8 sm:p-10 text-center transition-all duration-300">
+        
+        <!-- Nút nhỏ tinh tế ở góc trên để quay về đổi số lượt -->
+        <button 
+            id="changeBtn" 
+            class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-pink-50 hover:bg-pink-100 text-purple-600 text-xs font-semibold border border-pink-200/70 transition-all cursor-pointer"
+        >
+            Đổi số lượt
+        </button>
+
+        <!-- Hiển thị số lần bấm còn lại cỡ lớn -->
+        <div class="mt-4 mb-6">
+            <span class="block text-xs font-semibold uppercase tracking-widest text-purple-400 mb-2">
+                Số lần bấm còn lại
+            </span>
+            <div id="mainDisplay" class="text-7xl sm:text-8xl font-extrabold text-purple-700 tabular-nums transition-colors duration-300 leading-none">
+                0
+            </div>
+        </div>
+
+        <!-- Thông báo Congratulation! khi về 0 -->
+        <div id="congratsBox" class="hidden mb-6">
+            <div id="congratsMessage" class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-pink-500 via-purple-500 to-fuchsia-500 bg-clip-text text-transparent mb-5">
+                Congratulation!
+            </div>
+            <button 
+                id="restartBtn" 
+                class="px-8 py-3 rounded-2xl bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 active:scale-95 text-white font-semibold text-base shadow-md shadow-purple-200 transition-all cursor-pointer"
+            >
+                Làm lại / Quay lại
+            </button>
+        </div>
+
+        <!-- Nút bấm chính cỡ lớn, bo góc to bản -->
+        <button 
+            id="actionBtn" 
+            class="w-48 h-48 sm:w-52 sm:h-52 mx-auto mb-6 rounded-full bg-gradient-to-br from-fuchsia-400 via-pink-400 to-purple-400 hover:from-fuchsia-500 hover:via-pink-500 hover:to-purple-500 active:scale-90 text-white font-extrabold text-2xl sm:text-3xl shadow-xl shadow-pink-300/70 border-4 border-white/60 transition-all cursor-pointer flex flex-col items-center justify-center select-none"
+        >
+            <span>BẤM</span>
+            <span class="text-base font-semibold opacity-90 mt-1">(-1)</span>
+        </button>
+
+        <!-- Gợi ý phím Space -->
+        <p id="spaceHint" class="text-xs text-purple-400 mb-6">
+            Mẹo: Nhấn phím <kbd class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 font-semibold">Space</kbd> để bấm nhanh
+        </p>
+
+        <!-- Bộ đếm ngược phụ 15 giây kèm thanh tiến trình nhỏ -->
+        <div class="bg-pink-50/70 rounded-2xl px-5 py-3.5 border border-pink-100">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-medium text-purple-600">
+                    Chờ:
+                </span>
+                <span id="secondaryDisplay" class="text-lg font-bold text-pink-500 tabular-nums">
+                    15s
+                </span>
+            </div>
+            <div class="w-full h-2 bg-pink-100 rounded-full overflow-hidden">
+                <div id="secondaryProgress" class="h-full w-full bg-gradient-to-r from-pink-400 to-purple-400 rounded-full transition-all duration-1000 ease-linear"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Lấy các phần tử DOM cần thiết
+        const setupScreen = document.getElementById('setupScreen');
+        const focusScreen = document.getElementById('focusScreen');
+        const clicksInput = document.getElementById('clicksInput');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const changeBtn = document.getElementById('changeBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const actionBtn = document.getElementById('actionBtn');
+        const spaceHint = document.getElementById('spaceHint');
+        const errorMsg = document.getElementById('errorMsg');
+        const mainDisplay = document.getElementById('mainDisplay');
+        const congratsBox = document.getElementById('congratsBox');
+        const congratsMessage = document.getElementById('congratsMessage');
+        const secondaryDisplay = document.getElementById('secondaryDisplay');
+        const secondaryProgress = document.getElementById('secondaryProgress');
+
+        // Trạng thái hiện tại
+        let remainingClicks = 0;
+        let secondaryInterval = null;
+        const SECONDARY_DURATION = 15;
+
+        /**
+         * Hàm dọn dẹp bộ đếm phụ 15 giây
+         */
+        function clearSecondaryTimer() {
+            if (secondaryInterval !== null) {
+                clearInterval(secondaryInterval);
+                secondaryInterval = null;
+            }
+        }
+
+        /**
+         * Hàm đưa bộ đếm phụ về trạng thái 15s ban đầu
+         */
+        function resetSecondaryDisplay() {
+            clearSecondaryTimer();
+            secondaryDisplay.textContent = `${SECONDARY_DURATION}s`;
+            secondaryProgress.style.transition = 'none';
+            secondaryProgress.style.width = '100%';
+            // Force reflow để lần chạy sau animation mượt mà
+            void secondaryProgress.offsetWidth;
+            secondaryProgress.style.transition = 'width 1s linear';
+        }
+
+        /**
+         * Hàm bắt đầu hoặc reset bộ đếm phụ 15 giây
+         */
+        function startSecondaryCountdown() {
+            resetSecondaryDisplay();
+
+            let secondaryTimeLeft = SECONDARY_DURATION;
+            secondaryInterval = setInterval(() => {
+                secondaryTimeLeft -= 1;
+
+                if (secondaryTimeLeft <= 0) {
+                    secondaryDisplay.textContent = '0s';
+                    secondaryProgress.style.width = '0%';
+                    // Dừng bộ đếm phụ ở 0s và không thực hiện hành động nào khác
+                    clearSecondaryTimer();
+                } else {
+                    secondaryDisplay.textContent = `${secondaryTimeLeft}s`;
+                    secondaryProgress.style.width = `${(secondaryTimeLeft / SECONDARY_DURATION) * 100}%`;
+                }
+            }, 1000);
+        }
+
+        /**
+         * Chuyển từ Màn hình 1 sang Màn hình 2 sau khi xác nhận số hợp lệ
+         */
+        function goToFocusScreen() {
+            const inputValue = parseInt(clicksInput.value, 10);
+
+            if (isNaN(inputValue) || inputValue <= 0) {
+                errorMsg.classList.remove('hidden');
+                clicksInput.focus();
+                return;
+            }
+
+            // Reset giao diện Màn hình 2
+            errorMsg.classList.add('hidden');
+            congratsBox.classList.add('hidden');
+            congratsMessage.classList.remove('animate-pop');
+            actionBtn.classList.remove('hidden');
+            spaceHint.classList.remove('hidden');
+            changeBtn.classList.remove('hidden');
+            mainDisplay.classList.remove('text-pink-500');
+            mainDisplay.classList.add('text-purple-700');
+
+            // Reset bộ đếm phụ về 15s (chờ người dùng bấm)
+            resetSecondaryDisplay();
+
+            // Cập nhật số lượt
+            remainingClicks = inputValue;
+            mainDisplay.textContent = remainingClicks;
+
+            // Chuyển đổi màn hình
+            setupScreen.classList.add('hidden');
+            focusScreen.classList.remove('hidden');
+            focusScreen.classList.add('animate-pop');
+            clicksInput.blur();
+        }
+
+        /**
+         * Quay lại Màn hình 1 và reset bộ đếm 15s
+         */
+        function goToSetupScreen() {
+            resetSecondaryDisplay();
+            focusScreen.classList.add('hidden');
+            focusScreen.classList.remove('animate-pop');
+            setupScreen.classList.remove('hidden');
+            clicksInput.focus();
+            clicksInput.select();
+        }
+
+        /**
+         * Xử lý mỗi khi bấm nút (-1) hoặc nhấn phím Space
+         */
+        function handleActionClick() {
+            if (remainingClicks <= 0) {
+                return;
+            }
+
+            // Giảm số lần còn lại đi 1
+            remainingClicks -= 1;
+            mainDisplay.textContent = remainingClicks;
+
+            // Bắt đầu hoặc reset bộ đếm phụ 15 giây
+            startSecondaryCountdown();
+
+            // Khi số lần bấm về 0
+            if (remainingClicks === 0) {
+                mainDisplay.classList.remove('text-purple-700');
+                mainDisplay.classList.add('text-pink-500');
+
+                actionBtn.classList.add('hidden');
+                spaceHint.classList.add('hidden');
+                changeBtn.classList.add('hidden');
+                congratsBox.classList.remove('hidden');
+                congratsMessage.classList.add('animate-pop');
+            }
+        }
+
+        // Gắn các sự kiện
+        confirmBtn.addEventListener('click', goToFocusScreen);
+        changeBtn.addEventListener('click', goToSetupScreen);
+        restartBtn.addEventListener('click', goToSetupScreen);
+        actionBtn.addEventListener('click', handleActionClick);
+
+        // Nhấn Enter ở ô nhập liệu để xác nhận
+        clicksInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                goToFocusScreen();
+            }
+        });
+
+        // Ẩn thông báo lỗi khi người dùng gõ lại
+        clicksInput.addEventListener('input', () => {
+            if (!errorMsg.classList.contains('hidden')) {
+                errorMsg.classList.add('hidden');
+            }
+        });
+
+        // Hỗ trợ nhấn phím Space ở Màn hình 2 để bấm nhanh
+        document.addEventListener('keydown', (event) => {
+            if (event.code === 'Space' && !focusScreen.classList.contains('hidden') && remainingClicks > 0) {
+                // Tránh cuộn trang hoặc kích hoạt lại nút đang focus
+                event.preventDefault();
+                handleActionClick();
+            }
+        });
+    </script>
+</body>
+</html>
