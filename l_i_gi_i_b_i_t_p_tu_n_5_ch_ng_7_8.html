@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lời giải Bài tập Tuần 5 — Chương 7 &amp; 8</title>
+  <!-- Tải Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Cấu hình MathJax 3 -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    /* Tối ưu hóa in ấn & xuất PDF */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11pt;
+      }
+      .exercise-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+        margin-bottom: 12px !important;
+        background: #ffffff !important;
+      }
+      .exercise-body {
+        display: block !important;
+      }
+      .chapter-header {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .ans-box {
+        background: #f0fdf4 !important;
+        border-color: #86efac !important;
+        color: #14532d !important;
+      }
+      .note-box {
+        background: #fffbeb !important;
+        border-color: #fcd34d !important;
+        color: #78350f !important;
+      }
+    }
+
+    /* Tinh chỉnh cuộn ngang cho công thức dài trên mobile */
+    mjx-container {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+    }
+    .exercise-body ul {
+      list-style: none;
+      padding-left: 0;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 font-sans antialiased">
+
+  <!-- Header -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Lời giải Bài tập Tuần 5 — Chương 7 &amp; 8
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Vật lý đại cương 2 • Bản rút gọn đủ ý (Chương 7: 11 bài • Chương 8: 10 bài)
+          </p>
+        </div>
+        <div class="flex items-center gap-2 no-print">
+          <button
+            id="themeToggle"
+            type="button"
+            onclick="toggleTheme()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer"
+            title="Chuyển chế độ Sáng / Tối"
+          >
+            <span id="themeIcon">🌙</span>
+            <span id="themeText">Tối</span>
+          </button>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer"
+            title="In hoặc Xuất PDF"
+          >
+            <span>🖨️</span>
+            <span>In / Xuất PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh hằng số dùng chung -->
+      <div class="mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-[11.5px] leading-relaxed text-slate-600 dark:text-slate-300 flex flex-wrap gap-x-4 gap-y-1">
+        <span class="font-semibold text-slate-800 dark:text-slate-200">Hằng số:</span>
+        <span>$e=1{,}602\times10^{-19}\text{ C}$</span>
+        <span>$m_e=9{,}109\times10^{-31}\text{ kg}$</span>
+        <span>$m_p=1{,}673\times10^{-27}\text{ kg}$</span>
+        <span>$\mu_0=4\pi\times10^{-7}\text{ T}\cdot\text{m/A}$</span>
+        <span>$k_e=8{,}988\times10^9\text{ N}\cdot\text{m}^2/\text{C}^2$</span>
+        <span>$c=3{,}00\times10^8\text{ m/s}$</span>
+        <span>$g=9{,}80\text{ m/s}^2$</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Thanh công cụ lọc & tìm kiếm -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 mt-4 no-print">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <!-- Bộ lọc nhanh -->
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc theo chương">
+        <button data-filter="all" onclick="setFilter('all')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer">
+          Tất cả (21)
+        </button>
+        <button data-filter="ch7" onclick="setFilter('ch7')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
+          Chương 7 (11)
+        </button>
+        <button data-filter="ch8" onclick="setFilter('ch8')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
+          Chương 8 (10)
+        </button>
+      </div>
+
+      <!-- Tìm kiếm & Thu gọn / Mở rộng -->
+      <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
+        <div class="relative flex-1 sm:w-56">
+          <input
+            id="searchInput"
+            type="text"
+            oninput="applyFilters()"
+            placeholder="Tìm số bài, từ khóa..."
+            class="w-full pl-8 pr-3 py-1.5 rounded-lg text-xs border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+        </div>
+        <button
+          id="toggleAllBtn"
+          type="button"
+          onclick="toggleAllCards()"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition whitespace-nowrap cursor-pointer"
+        >
+          Thu gọn tất cả
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nội dung chính -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+    <!-- ==================== CHƯƠNG 7 ==================== -->
+    <section id="section-ch7" class="chapter-section" data-chapter="ch7">
+      <div class="chapter-header flex items-center gap-2.5 mb-3 pb-1.5 border-b-2 border-indigo-500/80 dark:border-indigo-400/70">
+        <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-indigo-600 text-white">C7</span>
+        <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+          CHƯƠNG 7: TỪ TRƯỜNG VÀ LỰC TỪ
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Bài 1 (27.1*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch7">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-indigo-700 dark:text-indigo-300">Bài 1 (27.1*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> $q=-1{,}24\times10^{-8}\text{ C}$; $\vec{v}=(4{,}19\hat{i}-3{,}85\hat{j})\times10^4\text{ m/s}$; $\vec{B}=(1{,}40\hat{i}+1{,}40\hat{k})\text{ T}$.</p>
+            <div>
+              <span class="font-semibold text-slate-700 dark:text-slate-300">Lời giải:</span><br />
+              $\vec{v}\times\vec{B}=(-3{,}85\cdot1{,}40\hat{i}-4{,}19\cdot1{,}40\hat{j}+3{,}85\cdot1{,}40\hat{k})\times10^4=(-5{,}39\hat{i}-5{,}866\hat{j}+5{,}39\hat{k})\times10^4\text{ m}\cdot\text{T/s}$.<br />
+              $\vec{F}=q(\vec{v}\times\vec{B})=(6{,}68\hat{i}+7{,}27\hat{j}-6{,}68\hat{k})\times10^{-4}\text{ N}$.
+            </div>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              $\vec{F}=(6{,}68\hat{i}+7{,}27\hat{j}-6{,}68\hat{k})\times10^{-4}\text{ N}$; độ lớn $F=1{,}19\times10^{-3}\text{ N}$.
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 2 (27.7*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch7">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-indigo-700 dark:text-indigo-300">Bài 2 (27.7*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> $q=7{,}80\times10^{-6}\text{ C}$; $\vec{v}=-3{,}80\times10^3\hat{j}\text{ m/s}$; $\vec{F}=(7{,}60\hat{i}-5{,}20\hat{k})\times10^{-3}\text{ N}$.</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> $\vec{F}=qv_y(\hat{j}\times\vec{B})=(qv_yB_z)\hat{i}-(qv_yB_x)\hat{k}$, với $qv_y=-2{,}964\times10^{-2}\text{ C}\cdot\text{m/s}$.<br />
+                $B_z=\frac{F_x}{qv_y}=\frac{7{,}60\times10^{-3}}{-2{,}964\times10^{-2}}=-0{,}256\text{ T}$;
+                $B_x=\frac{-F_z}{qv_y}=\frac{5{,}20\times10^{-3}}{-2{,}964\times10^{-2}}=-0{,}175\text{ T}$.</li>
+              <li><span class="font-semibold">(b)</span> Không xác định được $B_y$, vì thành phần song song $\vec{v}$ thỏa $\vec{v}\times(B_y\hat{j})=\vec{0}$ nên không tạo lực từ.</li>
+              <li><span class="font-semibold">(c)</span> $\vec{B}\cdot\vec{F}=(-0{,}1754)(7{,}60\times10^{-3})+0+(-0{,}2564)(-5{,}20\times10^{-3})=0$.</li>
+              <li><span class="font-semibold">(d)</span> Vì $\vec{B}\cdot\vec{F}=0\Rightarrow$ góc giữa $\vec{B}$ và $\vec{F}$ là $90^\circ$.</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $B_x=-0{,}175\text{ T},\;B_z=-0{,}256\text{ T}$; (b) Không xác định $B_y$; (c) $0$; (d) $90^\circ$.
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 3 (27.9**) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch7">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-indigo-700 dark:text-indigo-300">Bài 3 (27.9**)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> Proton ($v_1=1{,}50\text{ km/s}$ theo $+x$, $F_1=2{,}25\times10^{-16}\text{ N}$ theo $+y$); Electron ($v_2=4{,}75\text{ km/s}$ theo $-z$ [xem ghi chú], $F_2=8{,}50\times10^{-16}\text{ N}$ theo $+y$).</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> Từ proton: $\vec{F}_1=q_pv_1(B_y\hat{k}-B_z\hat{j})\Rightarrow B_y=0$, $B_z=-\frac{2{,}25\times10^{-16}}{1{,}602\times10^{-19}\cdot1{,}50\times10^3}=-0{,}936\text{ T}$ (hoặc $-0{,}938\text{ T}$ nếu lấy $e=1{,}60\times10^{-19}$).<br />
+                Từ electron ($\vec{v}_2=-v_2\hat{k}$): $F_{2y}=q_ev_{2z}B_x=(-e)(-v_2)B_x\Rightarrow B_x=\frac{8{,}50\times10^{-16}}{1{,}602\times10^{-19}\cdot4{,}75\times10^3}=+1{,}12\text{ T}$.<br />
+                $B=\sqrt{B_x^2+B_z^2}=\sqrt{1{,}117^2+0{,}936^2}=1{,}46\text{ T}$; $\theta=\arctan\frac{B_z}{B_x}=-40{,}0^\circ$ (trong mặt phẳng $xz$, lệch $40{,}0^\circ$ từ $+x$ về $-z$).</li>
+              <li><span class="font-semibold">(b)</span> Electron $\vec{v}_3=-3{,}20\times10^3\hat{j}\text{ m/s}\perp\vec{B}$:<br />
+                $F_3=ev_3B=(1{,}602\times10^{-19})(3{,}20\times10^3)(1{,}458)=7{,}47\times10^{-16}\text{ N}$.<br />
+                $\vec{F}_3=(-e)(-v_3\hat{j})\times(B_x\hat{i}+B_z\hat{k})=ev_3(B_z\hat{i}-B_x\hat{k})=(-4{,}80\hat{i}-5{,}73\hat{k})\times10^{-16}\text{ N}$ (lệch $50{,}0^\circ$ từ $-x$ về $-z$).</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $B=1{,}46\text{ T}$ ($\vec{B}=1{,}12\hat{i}-0{,}936\hat{k}\text{ T}$, góc $-40{,}0^\circ$ trong $xz$); (b) $F_3=7{,}47\times10^{-16}\text{ N}$, lệch $50{,}0^\circ$ từ $-x$ về $-z$.
+            </div>
+            <div class="note-box rounded-lg px-3 py-1.5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-200 text-xs">
+              <span class="font-semibold">Ghi chú:</span> Bản PDF mất dấu "−" trước chữ $z$ ở đề gốc Y&amp;F 27.9; nếu tính theo $+z$ thì $B_x=-1{,}12\text{ T}$ và $F_{3z}=+5{,}73\times10^{-16}\text{ N}$ (độ lớn $B, F_3$ không đổi).
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 4 (27.14**) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch7">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-indigo-700 dark:text-indigo-300">Bài 4 (27.14**)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> $\vec{B}=0{,}128\hat{k}\text{ T}$; lăng trụ tam giác Hình E7.14 ($ab=cd=0{,}400\text{ m}$, $bc=ef=be=0{,}300\text{ m}$, $df=ae=0{,}500\text{ m}$).</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> Mặt $abcd$ nằm trong mặt phẳng $yz$, pháp tuyến $-\hat{i}\perp\vec{B}\Rightarrow \Phi_{abcd}=0$.</li>
+              <li><span class="font-semibold">(b)</span> Mặt $befc$ (đề in nhầm $befe$) nằm trong $xy$, pháp tuyến ngoài $-\hat{k}$, $A=0{,}300\times0{,}300=0{,}0900\text{ m}^2$: $\Phi_{befc}=-0{,}128\times0{,}0900=-1{,}15\times10^{-2}\text{ Wb}$.</li>
+              <li><span class="font-semibold">(c)</span> Mặt nghiêng $aefd$: $A=0{,}300\times0{,}500=0{,}150\text{ m}^2$, $\cos\theta=\frac{30{,}0}{50{,}0}=0{,}600$ (hình chiếu lên $xy$ là $befc$): $\Phi_{aefd}=0{,}128\times0{,}150\times0{,}600=+1{,}15\times10^{-2}\text{ Wb}$.</li>
+              <li><span class="font-semibold">(d)</span> Hai mặt đáy $abe, dcf$ có pháp tuyến $\pm\hat{j}\perp\vec{B}$ ($\Phi=0$), nên $\Phi_{\text{kín}}=0-1{,}15\times10^{-2}+1{,}15\times10^{-2}=0$ (định luật Gauss cho từ trường).</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $0$; (b) $-1{,}15\times10^{-2}\text{ Wb}$; (c) $+1{,}15\times10^{-2}\text{ Wb}$; (d) $0$.
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 5 (27.15**) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch7">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-indigo-700 dark:text-indigo-300">Bài 5 (27.15**)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> Electron, $v_0=1{,}41\times10^6\text{ m/s}$, $R=0{,}100\text{ m}$.</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> $B=\frac{m_ev_0}{eR}=\frac{9{,}109\times10^{-31}\cdot1{,}41\times10^6}{1{,}602\times10^{-19}\cdot0{,}100}=8{,}02\times10^{-5}\text{ T}$. Với hình gốc E7.15 ($\vec{v}_0$ tại A hướng lên, cung tròn đi sang phải đến B), lực hướng tâm hướng sang phải; do $q&lt;0$ nên $\vec{B}$ hướng vào trong trang ($\otimes$).</li>
+              <li><span class="font-semibold">(b)</span> $a=\frac{v_0^2}{R}=\frac{(1{,}41\times10^6)^2}{0{,}100}=1{,}99\times10^{13}\text{ m/s}^2$, luôn hướng vào tâm quỹ đạo tròn.</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $B=8{,}02\times10^{-5}\text{ T}$ ($\otimes$); (b) $a=1{,}99\times10^{13}\text{ m/s}^2$ (hướng vào tâm).
+            </div>
+            <div class="note-box rounded-lg px-3 py-1.5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-200 text-xs">
+              <span class="font-semibold">Ghi chú:</span> PDF không kèm Hình E7.15; nếu $10{,}0\text{ cm}$ trên hình gốc là đường kính $AB$ ($R=5{,}00\text{ cm}$) thì $B=1{,}60\times10^{-4}\text{ T}$ và $a=3{,}98\times10^{13}\text{ m/s}^2$.
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 6 (27.16**) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch7">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-indigo-700 dark:text-indigo-300">Bài 6 (27.16**)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> Lặp lại Bài 5 cho proton ($m_p=1{,}673\times10^{-27}\text{ kg}$, $q=+e$).</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> $B=\frac{m_pv_0}{eR}=\frac{1{,}673\times10^{-27}\cdot1{,}41\times10^6}{1{,}602\times10^{-19}\cdot0{,}100}=0{,}147\text{ T}$. Ngược dấu electron nên $\vec{B}$ hướng ra ngoài trang ($\odot$).</li>
+              <li><span class="font-semibold">(b)</span> $a=\frac{v_0^2}{R}=1{,}99\times10^{13}\text{ m/s}^2$, luôn hướng vào tâm quỹ đạo tròn.</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $B=0{,}147\text{ T}$ ($\odot$); (b) $a=1{,}99\times10^{13}\text{ m/s}^2$ (hướng vào tâm).
+            </div>
+            <div class="note-box rounded-lg px-3 py-1.5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-200 text-xs">
+              <span class="font-semibold">Ghi chú:</span> Nếu $R=5{,}00\text{ cm}$ thì $B=0{,}294\text{ T}$ và $a=3{,}98\times10^{13}\text{ m/s}^2$.
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 7 (27.19*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch7">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-indigo-700 dark:text-indigo-300">Bài 7 (27.19*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> $q=+3e$ (PDF in nhầm $+3c$), $m=12m_p$, $B=0{,}250\text{ T}$, kích thước $95{,}0\text{ cm}$.</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> $v=\frac{qBR}{m}=\frac{3e\cdot0{,}250}{12m_p}R=5{,}985\times10^6\cdot R$.<br />
+                Theo Hình E7.19 ($95{,}0\text{ cm}$ là đường kính $\Rightarrow R=0{,}475\text{ m}$): $v=2{,}84\times10^6\text{ m/s}$.<br />
+                (Theo chữ đề bài "bán kính $95{,}0\text{ cm}$" $\Rightarrow R=0{,}950\text{ m}$: $v=5{,}69\times10^6\text{ m/s}$.)</li>
+              <li><span class="font-semibold">(b)</span> Gia tốc từ $a_B=\frac{v^2}{R}\approx 1{,}7\text{--}3{,}4\times10^{13}\text{ m/s}^2 \gg g=9{,}80\text{ m/s}^2$ (tức $F_B/P\sim10^{12}$), nên hoàn toàn hợp lý khi bỏ qua trọng lực.</li>
+              <li><span class="font-semibold">(c)</span> Tốc độ khi vào và ra khỏi từ trường bằng nhau, vì $\vec{F}_B\perp\vec{v}$ nên không sinh công.</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $2{,}84\times10^6\text{ m/s}$ (theo Hình, $R=0{,}475\text{ m}$) hoặc $5{,}69\times10^6\text{ m/s}$ (nếu $R=0{,}950\text{ m}$); (b) Hợp lý; (c) Bằng nhau.
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 8 (27.28*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch7">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-indigo-700 dark:text-indigo-300">Bài 8 (27.28*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> Electron, $E=1{,}56\times10^4\text{ V/m}$, $B=4{,}62\times10^{-3}\text{ T}$.</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> Không lệch $\Rightarrow eE=evB \Rightarrow v=\frac{E}{B}=\frac{1{,}56\times10^4}{4{,}62\times10^{-3}}=3{,}38\times10^6\text{ m/s}$.</li>
+              <li><span class="font-semibold">(b)</span> Để $-e(\vec{E}+\vec{v}\times\vec{B})=\vec{0}\Rightarrow \vec{E}=-\vec{v}\times\vec{B}=\vec{B}\times\vec{v}$ ($\vec{E}$ vuông góc cả $\vec{v}$ và $\vec{B}$, ngược chiều $\vec{v}\times\vec{B}$).</li>
+              <li><span class="font-semibold">(c)</span> Khi bỏ $\vec{E}$: $R=\frac{m_ev}{eB}=\frac{9{,}109\times10^{-31}\cdot3{,}377\times10^6}{1{,}602\times10^{-19}\cdot4{,}62\times10^{-3}}=4{,}16\times10^{-3}\text{ m}=4{,}16\text{ mm}$.</li>
+              <li><span class="font-semibold">(d)</span> $T=\frac{2\pi m_e}{eB}=\frac{2\pi\cdot9{,}109\times10^{-31}}{1{,}602\times10^{-19}\cdot4{,}62\times10^{-3}}=7{,}73\times10^{-9}\text{ s}=7{,}73\text{ ns}$.</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $3{,}38\times10^6\text{ m/s}$; (b) $\vec{E}=\vec{B}\times\vec{v}$; (c) $4{,}16\text{ mm}$; (d) $7{,}73\text{ ns}$.
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 9 (27.31*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch7">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-indigo-700 dark:text-indigo-300">Bài 9 (27.31*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> Ion $q=+e$; bộ chọn $E=155\text{ V/m}$, $B_1=0{,}0315\text{ T}$; vùng 2: $B_2=0{,}0175\text{ T}$, $R=0{,}175\text{ m}$.</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> $v=\frac{E}{B_1}=\frac{155}{0{,}0315}=4{,}92\times10^3\text{ m/s}$.</li>
+              <li><span class="font-semibold">(b)</span> $m=\frac{eB_2R}{v}=\frac{1{,}602\times10^{-19}\cdot0{,}0175\cdot0{,}175}{4920{,}6}=9{,}97\times10^{-26}\text{ kg}$ ($\approx 60{,}0\text{ u}$).</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $4{,}92\times10^3\text{ m/s}$; (b) $9{,}97\times10^{-26}\text{ kg}$.
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 10 (27.37*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch7">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-indigo-700 dark:text-indigo-300">Bài 10 (27.37*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> $L=0{,}500\text{ m}$, $m=0{,}750\text{ kg}$, $B=0{,}450\text{ T}$ ($\otimes$), $R_1=25{,}0\text{ }\Omega$, $R_2=20{,}0\text{ }\Omega$. (PDF in nhầm $\Omega$ thành "2".)</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> Dòng qua thanh từ phải sang trái $\Rightarrow \vec{F}_B$ hướng lên. Điều kiện không nhấc lên: $F_B\le mg \Rightarrow I_{\max}=\frac{mg}{BL}=\frac{0{,}750\cdot9{,}80}{0{,}450\cdot0{,}500}=32{,}67\text{ A}$.<br />
+                $V_{\max}=I_{\max}R_1=32{,}67\cdot25{,}0=817\text{ V}$.</li>
+              <li><span class="font-semibold">(b)</span> Giảm còn $R_2=20{,}0\text{ }\Omega \Rightarrow I_2=I_{\max}\frac{R_1}{R_2}=1{,}25I_{\max} \Rightarrow F_{B2}=1{,}25mg$.<br />
+                Gia tốc ban đầu (hướng lên): $a=\frac{1{,}25mg-mg}{m}=0{,}25g=2{,}45\text{ m/s}^2$.</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $V_{\max}=817\text{ V}$; (b) $a=2{,}45\text{ m/s}^2$ (hướng lên).
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 11 (27.42*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch7">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-indigo-700 dark:text-indigo-300">Bài 11 (27.42*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> $22{,}0\text{ cm}\times35{,}0\text{ cm}$ ($A=0{,}0770\text{ m}^2$), $I=1{,}95\text{ A}$ (ngược kim đồng hồ), $B=1{,}50\text{ T}$ ($\otimes$). Mômen từ $\mu=IA=0{,}150\text{ A}\cdot\text{m}^2$, ban đầu hướng ra ngoài ($\odot$).</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> Khung phẳng trong từ trường đều nên $\vec{F}_{\text{tổng}}=\vec{0}$. Góc giữa $\vec{\mu}$ và $\vec{B}$ là $180^\circ\Rightarrow \tau=\mu B\sin180^\circ=0$.</li>
+              <li><span class="font-semibold">(b)</span> Quay $30{,}0^\circ$ (cạnh trái ra ngoài): vẫn $\vec{F}_{\text{tổng}}=\vec{0}$.<br />
+                $\tau=IAB\sin30{,}0^\circ=0{,}15015\cdot1{,}50\cdot0{,}500=0{,}113\text{ N}\cdot\text{m}$.<br />
+                $\vec{\tau}=\vec{\mu}\times\vec{B}$ hướng dọc theo trục quay lên trên ($+y$), có xu hướng xoay khung tiếp về vị trí $\vec{\mu}\parallel\vec{B}$.</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $F=0,\;\tau=0$; (b) $F=0,\;\tau=0{,}113\text{ N}\cdot\text{m}$ (dọc trục quay, hướng lên).
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== CHƯƠNG 8 ==================== -->
+    <section id="section-ch8" class="chapter-section" data-chapter="ch8">
+      <div class="chapter-header flex items-center gap-2.5 mb-3 pb-1.5 border-b-2 border-teal-500/80 dark:border-teal-400/70">
+        <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-teal-600 text-white">C8</span>
+        <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+          CHƯƠNG 8: TỪ TRƯỜNG CỦA PHẦN TỬ DÒNG ĐIỆN
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Bài 1 (28.3*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch8">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-teal-700 dark:text-teal-300">Bài 1 (28.3*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> Electron, $v=0{,}100c=3{,}00\times10^7\text{ m/s}$, $r=2{,}00\times10^{-6}\text{ m}$.</p>
+            <div>
+              <span class="font-semibold text-slate-700 dark:text-slate-300">Hệ số:</span> $B_0=\frac{\mu_0}{4\pi}\frac{ev}{r^2}=10^{-7}\frac{1{,}602\times10^{-19}\cdot3{,}00\times10^7}{(2{,}00\times10^{-6})^2}=1{,}20\times10^{-7}\text{ T}$.<br />
+              Quy tắc bàn tay phải cho $q&lt;0$ (Hình E8.3, $\vec{v}$ hướng lên): với các điểm bên phải đường thẳng chuyển động, $\vec{v}\times\hat{r}$ hướng vào trong $\Rightarrow \vec{B}$ hướng ra ngoài trang ($\odot$).
+            </div>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> Điểm A ($\phi=30^\circ$), B ($\phi=150^\circ$): $B_A=B_B=B_0\sin30^\circ=6{,}01\times10^{-8}\text{ T}$ ($\odot$).</li>
+              <li><span class="font-semibold">(b)</span> Điểm C ($\phi=90^\circ$): $B_C=B_0=1{,}20\times10^{-7}\text{ T}$ ($\odot$).</li>
+              <li><span class="font-semibold">(c)</span> Điểm D ($\phi=180^\circ$): $B_D=0$.</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $6{,}01\times10^{-8}\text{ T}$ ($\odot$); (b) $1{,}20\times10^{-7}\text{ T}$ ($\odot$); (c) $0$.
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 2 (28.6*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch8">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-teal-700 dark:text-teal-300">Bài 2 (28.6*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> $q=+8{,}00\text{ }\mu\text{C}$ ($v=4{,}50\times10^6\text{ m/s}$ phải), $q'=+3{,}00\text{ }\mu\text{C}$ ($v'=9{,}00\times10^6\text{ m/s}$ trái), $d=0{,}120\text{ m}$ ($r=2d=0{,}240\text{ m}$).</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> Tại P: $B_q=10^{-7}\frac{8\cdot10^{-6}\cdot4{,}5\cdot10^6}{0{,}120^2}=2{,}50\times10^{-4}\text{ T}$ ($\otimes$); $B_{q'}=10^{-7}\frac{3\cdot10^{-6}\cdot9\cdot10^6}{0{,}120^2}=1{,}875\times10^{-4}\text{ T}$ ($\otimes$).<br />
+                Cùng chiều $\Rightarrow B_P=4{,}38\times10^{-4}\text{ T}$ ($\otimes$).</li>
+              <li><span class="font-semibold">(b)</span> Lực điện (đẩy): $F_E=k_e\frac{qq'}{(2d)^2}=8{,}988\times10^9\frac{24\times10^{-12}}{0{,}240^2}=3{,}75\text{ N}$ ($q$ lên $+y$, $q'$ xuống $-y$).<br />
+                Lực từ (đẩy): $F_B=10^{-7}\frac{qq'vv'}{(2d)^2}=1{,}69\times10^{-3}\text{ N}$ ($q$ lên $+y$, $q'$ xuống $-y$).<br />
+                Tỷ số: $\frac{F_E}{F_B}=\frac{c^2}{vv'}=2{,}22\times10^3$.</li>
+              <li><span class="font-semibold">(c)</span> Đảo $\vec{v}'$ (hai hạt chạy cùng chiều $+x$): độ lớn $F_B=1{,}69\times10^{-3}\text{ N}$ không đổi, đổi sang hút nhau ($q$ xuống $-y$, $q'$ lên $+y$).</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $4{,}38\times10^{-4}\text{ T}$ ($\otimes$); (b) $F_E=3{,}75\text{ N}$, $F_B=1{,}69\times10^{-3}\text{ N}$ (đều đẩy), tỷ số $2{,}22\times10^3$; (c) $1{,}69\times10^{-3}\text{ N}$ (hút).
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 3 (28.8*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch8">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-teal-700 dark:text-teal-300">Bài 3 (28.8*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> $v=7{,}35\times10^5\text{ m/s}$; e tại $(0,5{,}00\text{ nm})$ chạy $-x$; p tại $(4{,}00\text{ nm},0)$ chạy $-y$. Hệ số $10^{-7}ev=1{,}177\times10^{-20}\text{ T}\cdot\text{m}^2$.</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> Tại gốc O: $B_e=\frac{1{,}177\times10^{-20}}{(5{,}00\times10^{-9})^2}=4{,}71\times10^{-4}\text{ T}$ ($\otimes$); $B_p=\frac{1{,}177\times10^{-20}}{(4{,}00\times10^{-9})^2}=7{,}36\times10^{-4}\text{ T}$ ($\otimes$).<br />
+                Tổng: $B_O=1{,}21\times10^{-3}\text{ T}$ ($\otimes$).</li>
+              <li><span class="font-semibold">(b)</span> Từ e tại p: $r=\sqrt{4^2+5^2}=6{,}403\text{ nm}$, $\sin\phi=\frac{5{,}00}{6{,}403}$.<br />
+                $B_e(p)=\frac{1{,}177\times10^{-20}}{41{,}0\times10^{-18}}\cdot\frac{5{,}00}{6{,}403}=2{,}24\times10^{-4}\text{ T}$ ($\otimes$).</li>
+              <li><span class="font-semibold">(c)</span> Lực điện (hút từ p về e): $F_E=k_e\frac{e^2}{r^2}=5{,}63\times10^{-12}\text{ N}$, góc $129^\circ$ so với $+x$ (lệch $51{,}3^\circ$ trên $-x$).<br />
+                Lực từ lên p: $\vec{F}_B=e(-v\hat{j})\times(-B_e\hat{k})=+evB_e\hat{i}=2{,}64\times10^{-17}\text{ N}$ (hướng $+x$).<br />
+                Do $F_B\ll F_E$, tổng lực gần như bằng $\vec{F}_E$.</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $1{,}21\times10^{-3}\text{ T}$ ($\otimes$); (b) $2{,}24\times10^{-4}\text{ T}$ ($\otimes$); (c) $F_E=5{,}63\times10^{-12}\text{ N}$ (hút), $F_B=2{,}64\times10^{-17}\text{ N}$ ($+x$).
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 4 (28.13*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch8">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-teal-700 dark:text-teal-300">Bài 4 (28.13*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> $I=28{,}0\text{ A}$, $dl=2{,}00\times10^{-3}\text{ m}$, mỗi đoạn cách góc $a=3{,}00\times10^{-2}\text{ m}$.</p>
+            <div>
+              Hình E8.13: hai đoạn tạo cùng chiều từ trường tại P ($\otimes$), với $r=\frac{a}{\sqrt{2}}$ ($r^2=4{,}50\times10^{-4}\text{ m}^2$) và $\sin\phi=\sin45^\circ=\frac{\sqrt{2}}{2}$.<br />
+              $B=2\cdot10^{-7}\frac{I\,dl\sin45^\circ}{r^2}=10^{-7}\frac{28{,}0\cdot2{,}00\times10^{-3}\cdot\sqrt{2}}{4{,}50\times10^{-4}}=1{,}76\times10^{-5}\text{ T}$ ($\otimes$).
+            </div>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              $B=1{,}76\times10^{-5}\text{ T}$ (vào trong trang $\otimes$).
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 5 (28.21**) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch8">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-teal-700 dark:text-teal-300">Bài 5 (28.21**)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> Dây dọc trục $y$, $I=8{,}00\text{ A}$ chiều $-y$; $\vec{B}_0=1{,}50\times10^{-6}\hat{i}\text{ T}$ (xem ghi chú).</p>
+            <p>$B_{\text{dây}}=\frac{\mu_0I}{2\pi r}=\frac{1{,}60\times10^{-6}}{r}\text{ T}$ (ngón cái theo $-y$).</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> $(0,0,1{,}00)$: $\vec{B}_{\text{dây}}=-1{,}60\times10^{-6}\hat{i}\text{ T}\Rightarrow \vec{B}=-1{,}00\times10^{-7}\hat{i}\text{ T}$ (độ lớn $1{,}00\times10^{-7}\text{ T}$, chiều $-x$).</li>
+              <li><span class="font-semibold">(b)</span> $(1{,}00,0,0)$: $\vec{B}_{\text{dây}}=+1{,}60\times10^{-6}\hat{k}\text{ T}\Rightarrow B=\sqrt{1{,}50^2+1{,}60^2}\times10^{-6}=2{,}19\times10^{-6}\text{ T}$, lệch $46{,}8^\circ$ từ $+x$ về $+z$.</li>
+              <li><span class="font-semibold">(c)</span> $(0,0,-0{,}25)$: $\vec{B}_{\text{dây}}=+6{,}40\times10^{-6}\hat{i}\text{ T}\Rightarrow \vec{B}=+7{,}90\times10^{-6}\hat{i}\text{ T}$ (độ lớn $7{,}90\times10^{-6}\text{ T}$, chiều $+x$).</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $1{,}00\times10^{-7}\text{ T}$ ($-x$); (b) $2{,}19\times10^{-6}\text{ T}$ ($46{,}8^\circ$ từ $+x$ về $+z$); (c) $7{,}90\times10^{-6}\text{ T}$ ($+x$).
+            </div>
+            <div class="note-box rounded-lg px-3 py-1.5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-200 text-xs">
+              <span class="font-semibold">Ghi chú:</span> PDF OCR đọc lỗi số mũ thành "$10^{-s}$". Lời giải chuẩn Y&amp;F 28.21 dùng $B_0=1{,}50\times10^{-6}\text{ T}$. (Nếu đề gốc là $1{,}50\times10^{-5}\text{ T}$ thì kết quả lần lượt là: (a) $1{,}34\times10^{-5}\text{ T}$ chiều $+x$; (b) $1{,}51\times10^{-5}\text{ T}$ góc $6{,}09^\circ$ từ $+x$ về $+z$; (c) $2{,}14\times10^{-5}\text{ T}$ chiều $+x$.)
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 6 (28.23*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch8">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-teal-700 dark:text-teal-300">Bài 6 (28.23*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> Hai dây cách nhau $10{,}0\text{ cm}$, cùng chiều $I=4{,}00\text{ A}$. $\frac{\mu_0I}{2\pi}=8{,}00\times10^{-7}\text{ T}\cdot\text{m}$.</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> $P_1$ chính giữa ($r_1=r_2=5{,}00\text{ cm}$): hai từ trường bằng nhau, ngược chiều $\Rightarrow B_{P_1}=0$.</li>
+              <li><span class="font-semibold">(b) &amp; (c)</span> Điểm cách 1 dây $2{,}50\text{ cm}$:<br />
+                Nếu nằm ngoài khoảng giữa hai dây ($r=2{,}50\text{ cm}$ và $12{,}5\text{ cm}$, cùng chiều): $B=8{,}00\times10^{-7}\left(\frac{1}{0{,}0250}+\frac{1}{0{,}125}\right)=3{,}84\times10^{-5}\text{ T}$.<br />
+                Nếu nằm trong khoảng giữa hai dây ($r=2{,}50\text{ cm}$ và $7{,}50\text{ cm}$, ngược chiều): $B=8{,}00\times10^{-7}\left(\frac{1}{0{,}0250}-\frac{1}{0{,}0750}\right)=2{,}13\times10^{-5}\text{ T}$.</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $0$; (b, c) ngoài: $3{,}84\times10^{-5}\text{ T}$, trong: $2{,}13\times10^{-5}\text{ T}$ (chiều theo quy tắc nắm tay phải dựa trên hướng dòng điện).
+            </div>
+            <div class="note-box rounded-lg px-3 py-1.5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-200 text-xs">
+              <span class="font-semibold">Ghi chú:</span> Bản PDF thiếu Hình E8.23 nên chưa rõ vị trí trong/ngoài của $P_2, P_3$ và chiều dòng (lên/xuống hay ra/vào trang).
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 7 (28.29*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch8">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-teal-700 dark:text-teal-300">Bài 7 (28.29*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> Hai dây ngang cách $d=0{,}400\text{ m}$ ($I_1=5{,}00\text{ A}$ phải, $I_2=2{,}00\text{ A}$ trái); điểm P cách mỗi dây $r=1{,}20\text{ m}$ (nằm phía trước/sau mặt phẳng hai dây).</p>
+            <div class="space-y-1">
+              <p>$\cos\alpha=\frac{0{,}200}{1{,}20}=\frac{1}{6}$, $\sin\alpha=\frac{\sqrt{1{,}40}}{1{,}20}=0{,}9860$.</p>
+              <p>$B_1=\frac{2\times10^{-7}\cdot5{,}00}{1{,}20}=8{,}333\times10^{-7}\text{ T}$, $B_2=\frac{2\times10^{-7}\cdot2{,}00}{1{,}20}=3{,}333\times10^{-7}\text{ T}$.</p>
+              <p>Xét P phía trước ($+z$): $B_y=-(B_1-B_2)\sin\alpha=-4{,}93\times10^{-7}\text{ T}$; $B_z=-(B_1+B_2)\cos\alpha=-1{,}94\times10^{-7}\text{ T}$.<br />
+                $B=\sqrt{B_y^2+B_z^2}=5{,}30\times10^{-7}\text{ T}$, lệch $\arctan\frac{1{,}94}{4{,}93}=21{,}5^\circ$ từ $-y$ về $-z$ (đối xứng qua mặt phẳng nếu P ở phía sau $-z$: $B_y=+4{,}93\times10^{-7}\text{ T}$).</p>
+              <p>Khi tăng gấp đôi cả $I_1, I_2$: từ trường tại P tăng gấp $2$ lần ($1{,}06\times10^{-6}\text{ T}$, giữ nguyên hướng); lực mỗi đơn vị dài $F/L=\frac{\mu_0I_1I_2}{2\pi d}$ tăng gấp $4$ lần (từ $5{,}00\times10^{-6}\text{ N/m}$ lên $2{,}00\times10^{-5}\text{ N/m}$, lực đẩy nhau).</p>
+            </div>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              $B=5{,}30\times10^{-7}\text{ T}$ (góc $21{,}5^\circ$ từ $-y$ về $-z$); gấp đôi dòng $\Rightarrow B$ tăng $2\times$, lực tăng $4\times$.
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 8 (28.34*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch8">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-teal-700 dark:text-teal-300">Bài 8 (28.34*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> Dây gồm hai đoạn thẳng hướng xuyên tâm P nối với nửa vòng tròn bán kính $R$ mang dòng $I$.</p>
+            <ul class="space-y-1">
+              <li>Hai đoạn thẳng nằm trên đường đi qua P nên $d\vec{l}\parallel\vec{r}\Rightarrow d\vec{l}\times\vec{r}=\vec{0}\Rightarrow B_{\text{thẳng}}=0$.</li>
+              <li>Nửa vòng tròn tại tâm P: $B=\frac{1}{2}\cdot\frac{\mu_0I}{2R}=\frac{\mu_0I}{4R}$.</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              $B=\frac{\mu_0I}{4R}$; chiều theo quy tắc nắm tay phải ($\odot$ nếu $I$ ngược kim đồng hồ, $\otimes$ nếu cùng chiều kim đồng hồ).
+            </div>
+            <div class="note-box rounded-lg px-3 py-1.5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-200 text-xs">
+              <span class="font-semibold">Ghi chú:</span> Bản PDF thiếu Hình E8.34.
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 9 (28.40*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch8">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-teal-700 dark:text-teal-300">Bài 9 (28.40*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> $I_1=4{,}0\text{ A}$ ($\otimes$), $I_2=6{,}0\text{ A}$ ($\odot$), $I_3=2{,}0\text{ A}$ ($\odot$). Tích phân ngược chiều kim đồng hồ $\Rightarrow$ dấu $+$ cho $\odot$, dấu $-$ cho $\otimes$.</p>
+            <p>Định luật Ampère: $\oint\vec{B}\cdot d\vec{l}=\mu_0I_{\text{kín}}$ (chỉ phụ thuộc tổng đại số dòng bên trong, không phụ thuộc dòng ngoài hay hình dạng đường kín).</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> Không bao dây nào ($I_{\text{kín}}=0$): $\oint_a=0$.</li>
+              <li><span class="font-semibold">(b)</span> Bao $I_1$ ($I_{\text{kín}}=-4{,}0\text{ A}$): $\oint_b=-4{,}0\mu_0=-5{,}03\times10^{-6}\text{ T}\cdot\text{m}$.</li>
+              <li><span class="font-semibold">(c)</span> Bao $I_1, I_2$ ($I_{\text{kín}}=-4{,}0+6{,}0=+2{,}0\text{ A}$): $\oint_c=+2{,}0\mu_0=+2{,}51\times10^{-6}\text{ T}\cdot\text{m}$.</li>
+              <li><span class="font-semibold">(d)</span> Bao $I_1, I_2, I_3$ ($I_{\text{kín}}=-4{,}0+6{,}0+2{,}0=+4{,}0\text{ A}$): $\oint_d=+4{,}0\mu_0=+5{,}03\times10^{-6}\text{ T}\cdot\text{m}$.</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              a: $0$; b: $-5{,}03\times10^{-6}$; c: $+2{,}51\times10^{-6}$; d: $+5{,}03\times10^{-6}\text{ T}\cdot\text{m}$.
+            </div>
+          </div>
+        </article>
+
+        <!-- Bài 10 (28.63*) -->
+        <article class="exercise-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden" data-chapter="ch8">
+          <button type="button" onclick="toggleCard(this)" class="w-full flex items-center justify-between gap-2 px-4 py-2.5 text-left bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 transition cursor-pointer">
+            <span class="font-bold text-sm text-teal-700 dark:text-teal-300">Bài 10 (28.63*)</span>
+            <span class="chevron text-xs text-slate-400 no-print">▾</span>
+          </button>
+          <div class="exercise-body px-4 py-3 text-sm leading-relaxed space-y-2 border-t border-slate-100 dark:border-slate-800">
+            <p><span class="font-semibold text-slate-700 dark:text-slate-300">Đề tóm tắt:</span> $I_1=6{,}00\text{ A}$ ($\otimes$), cách $I_2$ $1{,}00\text{ m}$. P cách $I_2$ $0{,}50\text{ m}$ (ngoài phải); Q cách $I_1$ $0{,}50\text{ m}$ (ngoài trái); S cách $I_1$ $0{,}60\text{ m}$, cách $I_2$ $0{,}80\text{ m}$ ($\angle I_1SI_2=90^\circ$).</p>
+            <ul class="space-y-1">
+              <li><span class="font-semibold">(a)</span> Tại P, $\vec{B}_1$ hướng xuống ($-y$), nên $\vec{B}_2$ phải hướng lên ($+y$) $\Rightarrow I_2$ ra ngoài trang ($\odot$).<br />
+                $\frac{I_1}{1{,}50}=\frac{I_2}{0{,}50}\Rightarrow I_2=2{,}00\text{ A}$ ($\odot$).</li>
+              <li><span class="font-semibold">(b)</span> Tại Q: $B_1=\frac{2\times10^{-7}\cdot6{,}00}{0{,}50}=2{,}40\times10^{-6}\text{ T}$ ($+y$); $B_2=\frac{2\times10^{-7}\cdot2{,}00}{1{,}50}=0{,}267\times10^{-6}\text{ T}$ ($-y$).<br />
+                $B_Q=2{,}13\times10^{-6}\text{ T}$ (hướng lên $+y$).</li>
+              <li><span class="font-semibold">(c)</span> Tại S: tam giác vuông nên $\vec{B}_1\perp\vec{B}_2$. $B_1=\frac{2\times10^{-7}\cdot6{,}00}{0{,}60}=2{,}00\times10^{-6}\text{ T}$; $B_2=\frac{2\times10^{-7}\cdot2{,}00}{0{,}80}=0{,}500\times10^{-6}\text{ T}$.<br />
+                $B_S=\sqrt{2{,}00^2+0{,}500^2}\times10^{-6}=2{,}06\times10^{-6}\text{ T}$.</li>
+            </ul>
+            <div class="ans-box rounded-lg px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+              <span class="inline-block font-bold uppercase text-[10px] tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white mr-1.5">Đáp số</span>
+              (a) $I_2=2{,}00\text{ A}$ ($\odot$); (b) $2{,}13\times10^{-6}\text{ T}$ ($+y$); (c) $2{,}06\times10^{-6}\text{ T}$.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Thông báo khi không tìm thấy kết quả -->
+    <div id="emptyState" class="hidden text-center py-10 text-sm text-slate-500 dark:text-slate-400">
+      Không tìm thấy bài tập nào khớp với từ khóa tìm kiếm.
+    </div>
+  </main>
+
+  <script>
+    let currentFilter = 'all';
+    let allExpanded = true;
+
+    // Chuyển đổi chế độ Sáng / Tối
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeText').textContent = isDark ? 'Sáng' : 'Tối';
+    }
+
+    // Lọc nhanh theo chương
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer'
+          : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer';
+      });
+      applyFilters();
+    }
+
+    // Áp dụng bộ lọc chương + từ khóa tìm kiếm
+    function applyFilters() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      let totalVisible = 0;
+
+      document.querySelectorAll('.chapter-section').forEach(section => {
+        const ch = section.dataset.chapter;
+        const chapterAllowed = currentFilter === 'all' || currentFilter === ch;
+        let visibleInChapter = 0;
+
+        section.querySelectorAll('.exercise-card').forEach(card => {
+          const text = card.innerText.toLowerCase();
+          const match = chapterAllowed && (!query || text.includes(query));
+          card.style.display = match ? '' : 'none';
+          if (match) {
+            visibleInChapter++;
+            totalVisible++;
+          }
+        });
+
+        section.style.display = visibleInChapter > 0 ? '' : 'none';
+      });
+
+      document.getElementById('emptyState').classList.toggle('hidden', totalVisible > 0);
+    }
+
+    // Thu gọn / Mở rộng từng thẻ bài tập
+    function toggleCard(button) {
+      const card = button.closest('.exercise-card');
+      const body = card.querySelector('.exercise-body');
+      const chevron = card.querySelector('.chevron');
+      const isHidden = body.classList.toggle('hidden');
+      chevron.textContent = isHidden ? '▸' : '▾';
+    }
+
+    // Thu gọn / Mở rộng tất cả
+    function toggleAllCards() {
+      allExpanded = !allExpanded;
+      document.querySelectorAll('.exercise-card').forEach(card => {
+        const body = card.querySelector('.exercise-body');
+        const chevron = card.querySelector('.chevron');
+        body.classList.toggle('hidden', !allExpanded);
+        chevron.textContent = allExpanded ? '▾' : '▸';
+      });
+      document.getElementById('toggleAllBtn').textContent = allExpanded ? 'Thu gọn tất cả' : 'Mở rộng tất cả';
+    }
+  </script>
+</body>
+</html>
