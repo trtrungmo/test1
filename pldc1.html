@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhà nước & Pháp luật Đại cương — VNU-UL Study & Quiz Hub</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            vnu: {
+              navy: '#0f2942',
+              navyLight: '#1c4166',
+              red: '#8b1e2d',
+              redLight: '#b02a3c',
+              gold: '#c89b3c'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', 'Segoe UI', sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.35); border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.6); }
+
+    /* Print CSS for Cheat Sheet */
+    @media print {
+      body { background: white !important; color: #111827 !important; }
+      #sidebar, #topbar, .no-print, #exam-modal, #toast-container { display: none !important; }
+      #main-content { margin-left: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; }
+      .print-card { break-inside: avoid; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden backdrop-blur-sm"></div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed top-0 left-0 z-40 h-screen w-72 bg-vnu-navy text-slate-100 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shadow-2xl">
+    <!-- Brand -->
+    <div class="p-5 border-b border-white/10 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-vnu-red flex items-center justify-center shadow-lg shrink-0">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4l3-7 3 7H5zm11 0l3-7 3 7h-6zM4 7h16M8 21h8"/>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <div class="font-bold text-sm leading-tight truncate text-white">VNU-UL Law Hub</div>
+        <div class="text-[11px] text-slate-300 truncate">NN & PL Đại cương (185 câu)</div>
+      </div>
+      <button onclick="toggleSidebar(false)" class="lg:hidden ml-auto p-1.5 rounded-lg hover:bg-white/10">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-1 text-sm" id="sidebar-nav">
+      <!-- Populated by JS -->
+    </nav>
+
+    <!-- Bottom Quick Actions -->
+    <div class="p-3 border-t border-white/10 space-y-2 text-xs">
+      <button onclick="openView('exam-setup')" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-vnu-red hover:bg-vnu-redLight text-white font-semibold transition shadow">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Thi thử Ngẫu nhiên
+      </button>
+      <div class="flex gap-2">
+        <button onclick="toggleTheme()" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-white/10 hover:bg-white/20 transition font-medium">
+          <span id="theme-icon">🌙</span> <span id="theme-label">Tối</span>
+        </button>
+        <button onclick="confirmResetAll()" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-white/10 hover:bg-red-500/30 text-red-200 transition font-medium">
+          ↺ Reset hết
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Wrapper -->
+  <div id="main-wrapper" class="lg:ml-72 min-h-screen flex flex-col">
+    <!-- Topbar -->
+    <header id="topbar" class="sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="min-w-0">
+          <h1 id="page-title" class="text-base sm:text-lg font-bold text-vnu-navy dark:text-white truncate">Tổng quan & Tiến độ</h1>
+          <p id="page-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">ĐHQGHN — Trường Đại học Luật (VNU-UL)</p>
+        </div>
+      </div>
+
+      <!-- Quick Global Search -->
+      <div class="hidden sm:flex items-center gap-2">
+        <div class="relative w-64 md:w-72">
+          <input id="quick-search-input" type="text" placeholder="Tìm nhanh câu hỏi, lý thuyết..."
+            onkeydown="if(event.key==='Enter') runGlobalSearch(this.value)"
+            class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-vnu-navy dark:focus:ring-blue-500">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+        </div>
+        <button onclick="openView('search')" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-vnu-navy text-white hover:bg-vnu-navyLight transition">Tìm</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">
+      <!-- Dynamic Content Rendered Here -->
+    </main>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
+
+  <!-- Custom Confirm Modal (No alert/confirm!) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-w-md w-full p-6">
+      <h3 id="confirm-title" class="text-lg font-bold text-slate-900 dark:text-white mb-2">Xác nhận</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 dark:text-slate-300 mb-6"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Hủy</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-vnu-red text-white hover:bg-vnu-redLight transition">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* =========================================================================
+   1. DỮ LIỆU NGÂN HÀNG QUIZ ĐẦY ĐỦ 185 CÂU + LÝ THUYẾT 6 BÀI
+   ========================================================================= */
+
+const MODULES = [
+  {
+    id: 'm1',
+    short: 'Bài 1 (Tuần 1)',
+    title: 'Nhà nước & Nhà nước pháp quyền',
+    count: 12,
+    theoryHtml: `
+      <div class="space-y-5">
+        <div class="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-vnu-navy text-white">Kiến thức bổ sung chuẩn giáo trình</span>
+            <h3 class="font-bold text-vnu-navy dark:text-blue-200">5 Đặc trưng chủ yếu của Nhà nước</h3>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-3 text-xs">
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-vnu-red mb-1">1. Quyền lực công cộng đặc biệt</div>
+              <p class="text-slate-600 dark:text-slate-300">Có bộ máy chuyên cưỡng chế (công an, quân đội, tòa án, nhà tù) tách khỏi xã hội.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-vnu-red mb-1">2. Lãnh thổ & Dân cư</div>
+              <p class="text-slate-600 dark:text-slate-300">Phân chia, quản lý dân cư theo các đơn vị hành chính – lãnh thổ.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-vnu-red mb-1">3. Chủ quyền quốc gia</div>
+              <p class="text-slate-600 dark:text-slate-300">Tối cao về đối nội và độc lập về đối ngoại.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-vnu-red mb-1">4. Pháp luật</div>
+              <p class="text-slate-600 dark:text-slate-300">Ban hành pháp luật và quản lý xã hội bằng pháp luật.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-vnu-red mb-1">5. Thuế bắt buộc</div>
+              <p class="text-slate-600 dark:text-slate-300">Duy nhất Nhà nước có quyền quy định và thu các loại thuế dưới hình thức bắt buộc.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm">
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-slate-200 dark:bg-slate-700">Kiến thức bổ sung</span>
+            <h3 class="font-bold mt-2 mb-2 text-vnu-navy dark:text-white">4 Kiểu Nhà nước trong lịch sử (Mác-Lênin)</h3>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold my-3">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Chủ nô</span> →
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Phong kiến</span> →
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Tư sản</span> →
+              <span class="px-3 py-1.5 rounded-lg bg-vnu-red/10 text-vnu-red dark:bg-vnu-red/20 dark:text-red-300">Xã hội chủ nghĩa</span>
+            </div>
+            <p class="text-xs text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/40 p-2.5 rounded-xl border border-red-200 dark:border-red-800/50">
+              <strong>⚠️ Lưu ý cực quan trọng:</strong> <b>Nhà nước pháp quyền KHÔNG phải là một kiểu nhà nước lịch sử</b> mà là phương thức tổ chức quyền lực nhà nước tiến bộ!
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm">
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-slate-200 dark:bg-slate-700">Kiến thức bổ sung</span>
+            <h3 class="font-bold mt-2 mb-2 text-vnu-navy dark:text-white">Cơ quan nhà nước vs Tổ chức CT-XH</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50">
+                <div class="font-bold text-emerald-800 dark:text-emerald-300 mb-1">✔ Là Cơ quan NN</div>
+                <p>Quốc hội, Chủ tịch nước, Chính phủ, TAND, VKSND, HĐND, UBND...</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50">
+                <div class="font-bold text-rose-800 dark:text-rose-300 mb-1">✘ KHÔNG phải CQNN</div>
+                <p>ĐCSVN, Đoàn TNCS HCM, Công đoàn, Hội LHPN, doanh nghiệp...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-vnu-gold/20 text-amber-800 dark:text-amber-300">Tài liệu lớp — GS.TSKH Đào Trí Úc (2022)</span>
+            <h3 class="font-bold text-lg text-vnu-navy dark:text-white">Nhà nước pháp quyền (NNPQ)</h3>
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong>Định nghĩa LHQ (Kofi Annan, 2004):</strong> Mọi người, mọi định chế (công/tư, kể cả Nhà nước) đều phải phục tùng pháp luật; PL công khai, bình đẳng, do Tòa án độc lập áp dụng, phù hợp chuẩn mực quốc tế và quyền con người. Thống kê Oceana: <strong>95/125 Hiến pháp</strong> trên thế giới dùng khái niệm NNPQ.
+          </p>
+
+          <div class="grid md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-vnu-navy dark:text-blue-300 mb-1.5">Tư tưởng 1: Thượng tôn PL</div>
+              <p class="text-slate-600 dark:text-slate-300">Đặt Nhà nước dưới PL. VN chuyển từ pháp chế XHCN (Đ12 HP 1992) sang pháp quyền từ sửa đổi HP 2001 & HP 2013 (Đ4, Đ14, Đ31 suy đoán vô tội; BLTTHS 2015 Đ7). Lịch sử: Xuân Thu - Chiến Quốc/nhà Tần, Luật La Mã, Napoleon 1804–1811, BLDS Đức 1896, Hình thư 1042, Quốc triều thông chế, Hồng Đức 1483, Dân luật giản yếu Nam Kỳ 1883, BLDS Bắc Kỳ 1931, BLDS Trung Kỳ 1936.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-vnu-navy dark:text-blue-300 mb-1.5">Tư tưởng 2: Chủ quyền nhân dân</div>
+              <p class="text-slate-600 dark:text-slate-300">Nguồn gốc tính chính đáng của NN là sự đồng thuận của nhân dân: John Locke (<em>Khảo luận thứ 2 về Chính phủ</em>), J.J. Rousseau, Ch. Montesquieu. HP 1946 VN Điều 1: <em>"Tất cả quyền bính trong nước đều là của toàn thể nhân dân Việt Nam"</em>.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-vnu-navy dark:text-blue-300 mb-1.5">Tư tưởng 3: Công bằng, công lý, quyền con người</div>
+              <p class="text-slate-600 dark:text-slate-300"><em>Rechtsstaat</em> (Welcker & Von Mohl), <em>Rule of Law</em>, Tuyên ngôn 1948. NQ 49/2005 Bộ Chính trị (5 lần nhắc công lý/quyền con người). HP 2013 Đ102 giao TAND bảo vệ công lý. BLDS 2015 K2 Đ14 & BLTTDS 2015 K2 Đ4: không từ chối giải quyết vụ việc dân sự vì chưa có điều luật.</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
+            <div class="font-bold text-vnu-navy dark:text-blue-300 mb-1.5">5 Đặc trưng / Nguyên tắc phổ biến của NNPQ</div>
+            <ol class="list-decimal list-inside space-y-1 text-slate-700 dark:text-slate-300">
+              <li><b>Hiến pháp & thượng tôn Hiến pháp.</b></li>
+              <li><b>Tính minh bạch của PL & thực thi PL</b> (dễ hiểu, công khai, tiên liệu được, quy trình làm luật dân chủ).</li>
+              <li><b>PL dễ tiếp cận & thực hiện kịp thời.</b></li>
+              <li><b>Phân quyền, phân công, phối hợp quyền lực</b> (chống lạm quyền).</li>
+              <li><b>Sự độc lập của Tòa án.</b></li>
+            </ol>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-xs">
+            <div class="font-bold text-amber-900 dark:text-amber-300 mb-1">Tính đặc thù NNPQ XHCN Việt Nam</div>
+            <p class="text-slate-700 dark:text-slate-300">Không chỉ là pháp luật thực chứng (Hans Kelsen) hay thủ tục chặt chẽ Mỹ, mà gắn PL với văn hóa, đạo đức (<em>"khoan dung, mềm dẻo"</em>, <em>"Đảng ta là đạo đức, là văn minh"</em>, Immanuel Kant). Phương hướng Đại hội XIII: hệ thống PL đầy đủ, kịp thời, đồng bộ, thống nhất, khả thi, công khai, minh bạch, ổn định + rèn luyện đạo đức cán bộ. <strong>Lưu ý:</strong> Không bao gồm "đổi mới doanh nghiệp" hay "trao TANDTC xử án hiến pháp"; không phải <em>mọi</em> quan hệ xã hội đều do PL điều chỉnh.</p>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'm2',
+    short: 'Bài 2 (Tuần 2)',
+    title: 'Bộ máy, Chức năng & Hình thức Nhà nước',
+    count: 13,
+    theoryHtml: `
+      <div class="space-y-5">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm">
+          <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-vnu-gold/20 text-amber-800 dark:text-amber-300">Tài liệu lớp — Slide VNU-UL 2025 (Thầy Nguyễn Minh Tuấn)</span>
+          <h3 class="font-bold text-lg text-vnu-navy dark:text-white mt-2">1. Bộ máy nhà nước (BMNN) & Sơ đồ cập nhật 2025</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 mb-4">Hệ thống các cơ quan nhà nước từ trung ương đến địa phương, tổ chức và hoạt động theo nguyên tắc chung thống nhất nhằm thực hiện chức năng, nhiệm vụ của NN. <b>Khác với hệ thống chính trị</b> (không bao gồm ĐCSVN, MTTQ, Đoàn TNCS HCM...).</p>
+
+          <!-- Clean SVG-like CSS Architecture Diagram -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
+            <div class="text-center font-bold text-vnu-navy dark:text-blue-200 mb-3">SƠ ĐỒ CƠ CẤU BMNN VIỆT NAM (ĐỐI CHIẾU CẬP NHẬT 2025)</div>
+            <div class="grid md:grid-cols-3 gap-3">
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border-l-4 border-vnu-navy">
+                <div class="font-bold text-vnu-navy dark:text-blue-300">Quyền lực NN (Lập pháp)</div>
+                <p class="mt-1"><b>Quốc hội</b> (đơn viện: lập hiến, lập pháp, giám sát tối cao, quyết định vấn đề quan trọng)</p>
+                <p class="mt-1 text-amber-700 dark:text-amber-300"><b>HĐND địa phương 2025:</b> HĐND Tỉnh & HĐND Xã</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border-l-4 border-emerald-600">
+                <div class="font-bold text-emerald-700 dark:text-emerald-300">Hành chính / Hành pháp</div>
+                <p class="mt-1"><b>Chính phủ</b> (cao nhất, đứng đầu là Thủ tướng) & <b>UBND các cấp</b></p>
+                <p class="mt-1"><b>Nguyên thủ quốc gia:</b> Chủ tịch nước</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border-l-4 border-vnu-red">
+                <div class="font-bold text-vnu-red dark:text-red-300">Tư pháp & Thiết chế độc lập</div>
+                <p class="mt-1"><b>TAND (2025):</b> Tối cao → Tỉnh → Khu vực</p>
+                <p class="mt-1"><b>VKSND (2025):</b> Tối cao → Tỉnh → Khu vực</p>
+                <p class="mt-1"><b>Độc lập:</b> Hội đồng bầu cử quốc gia & Kiểm toán NN</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-3">*Đối chiếu ĐVHC HP 2013 ban đầu: Tỉnh/TP trực thuộc TW → Quận/Thị xã/Huyện/TP thuộc tỉnh → Phường/Xã/Thị trấn. Slide 2025 cập nhật tinh gọn còn cấp Tỉnh và cấp Xã; TAND/VKSND khu vực.</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs space-y-2">
+            <h4 class="font-bold text-sm text-vnu-navy dark:text-white">5 Nguyên tắc tổ chức & hoạt động BMNN VN</h4>
+            <ol class="list-decimal list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+              <li><b>Quyền lực thuộc về nhân dân</b> (dân chủ trực tiếp & đại diện; K2 Đ2, Đ6, K2 Đ8 HP 2013).</li>
+              <li><b>Quyền lực thống nhất</b>, có phân công, phối hợp, kiểm soát giữa lập pháp, hành pháp, tư pháp (K3 Đ2 — <u>không</u> phải "phân công tối đa").</li>
+              <li><b>Bảo đảm sự lãnh đạo của Đảng</b> (K1 Đ4 HP 2013).</li>
+              <li><b>Tổ chức theo HP và PL</b>, tập trung dân chủ (K1 Đ8 HP 2013).</li>
+              <li><b>Công nhận, tôn trọng, bảo vệ, bảo đảm quyền con người, công dân</b> (Đ3 HP 2013).</li>
+            </ol>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs space-y-2">
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-200 dark:bg-slate-700">Kiến thức bổ sung</span>
+            <h4 class="font-bold text-sm text-vnu-navy dark:text-white">Chức năng Nhà nước</h4>
+            <p><b>Khái niệm:</b> Hoạt động chủ yếu của NN (không loại trừ sự tham gia của tổ chức/cá nhân khác).</p>
+            <p><b>Lĩnh vực:</b> Đối nội & Đối ngoại; kinh tế, xã hội (y tế, KHCN, môi trường — <u>không</u> gồm mua bán vũ khí/du lịch), giáo dục, ANQP...</p>
+            <p><b>Hình thức thực hiện:</b> Xây dựng PL, Tổ chức thực thi PL, Bảo vệ PL (<u>không</u> gồm "tôn trọng PL").</p>
+            <p><b>Phương pháp thực hiện:</b> Giáo dục thuyết phục, khen thưởng, cưỡng chế (<u>không</u> gồm tra tấn).</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+          <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-vnu-gold/20 text-amber-800 dark:text-amber-300">Tài liệu lớp — Slide Bài 2.2</span>
+          <h3 class="font-bold text-base text-vnu-navy dark:text-white mt-2 mb-3">2. Hình thức Nhà nước (= Chính thể + Cấu trúc)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-vnu-navy text-white">
+                  <th class="p-2.5 rounded-tl-lg">Chính thể</th>
+                  <th class="p-2.5">Đặc điểm cốt lõi</th>
+                  <th class="p-2.5 rounded-tr-lg">Ví dụ tiêu biểu</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr><td class="p-2.5 font-semibold">Quân chủ hạn chế (Đại nghị/Lập hiến)</td><td class="p-2.5">Vua đứng đầu tượng trưng, quyền thực tế thuộc Chính phủ do Thủ tướng đứng đầu.</td><td class="p-2.5">Anh, Thụy Điển, Hà Lan, Thái Lan, Campuchia, Nhật</td></tr>
+                <tr><td class="p-2.5 font-semibold">CH Tổng thống</td><td class="p-2.5">Lập pháp & Hành pháp đều do dân bầu, độc lập, không giải tán nhau; TT đứng đầu NN & CP.</td><td class="p-2.5">Hoa Kỳ (Mỹ)</td></tr>
+                <tr><td class="p-2.5 font-semibold">CH Đại nghị</td><td class="p-2.5">CP do Nghị viện lập & chịu TN trước Nghị viện; Thủ tướng không do dân bầu trực tiếp.</td><td class="p-2.5">Đức, Ấn Độ, Ý</td></tr>
+                <tr><td class="p-2.5 font-semibold">CH Lưỡng tính (Hỗn hợp)</td><td class="p-2.5">TT do dân bầu (chỉ đứng đầu NN), bổ nhiệm Thủ tướng cần Nghị viện phê chuẩn; TT có quyền giải tán Nghị viện.</td><td class="p-2.5">Pháp, Nga</td></tr>
+                <tr><td class="p-2.5 font-semibold text-vnu-red">CH Dân chủ XHCN</td><td class="p-2.5">Tất cả cơ quan quyền lực do dân bầu; tập trung dân chủ; ĐCSVN lãnh đạo.</td><td class="p-2.5">Việt Nam, TQ, Lào, Triều Tiên</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 mt-4">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-vnu-navy dark:text-blue-300">Nhà nước Đơn nhất (VN, Pháp, TQ, Nhật)</div>
+              <p>1 Hiến pháp, 1 hệ thống PL, 1 hệ thống cơ quan, 1 quốc tịch; ĐVHC-LT không có chủ quyền riêng.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-vnu-navy dark:text-blue-300">Nhà nước Liên bang (Mỹ, Đức, Ấn Độ, Nga)</div>
+              <p>Các bang có chủ quyền riêng; 2 hệ thống PL, 2 hệ thống cơ quan, 2 quốc tịch.</p>
+            </div>
+          </div>
+          <p class="mt-2 text-slate-500 dark:text-slate-400"><b>Phân biệt:</b> <em>Nhà nước liên minh</em> (tạm thời, như Mỹ 1777) vs <em>Liên minh nhà nước</em> (tổ chức quốc tế: UN, EU, ASEAN).</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'm3',
+    short: 'Bài 3 (Tuần 3)',
+    title: 'Pháp luật, Thuộc tính, Chức năng & Nguồn PL',
+    count: 20,
+    theoryHtml: `
+      <div class="space-y-4 text-sm">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm">
+          <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-slate-200 dark:bg-slate-700">Kiến thức bổ sung chuẩn giáo trình VNU-UL</span>
+          <h3 class="font-bold text-lg text-vnu-navy dark:text-white mt-2">Khái niệm, Bản chất & 3 Thuộc tính</h3>
+          <p class="mt-1 text-slate-700 dark:text-slate-300">Pháp luật là hệ thống quy tắc xử sự chung do Nhà nước ban hành hoặc thừa nhận và bảo đảm thực hiện bằng quyền lực nhà nước (cưỡng chế NN). <b>Bản chất (Mác-Lênin):</b> Tính giai cấp + Tính xã hội.</p>
+          <div class="grid md:grid-cols-3 gap-3 mt-3 text-xs">
+            <div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/50">
+              <div class="font-bold text-vnu-navy dark:text-blue-200 mb-1">1. Tính quy phạm phổ biến</div>
+              <p>Khuôn mẫu chung, phạm vi áp dụng rộng, lặp đi lặp lại nhiều lần không mất hiệu lực.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/50">
+              <div class="font-bold text-vnu-navy dark:text-blue-200 mb-1">2. Tính xác định chặt chẽ về hình thức</div>
+              <p>Thể hiện dưới hình thức pháp lý rõ ràng, chính xác, cụ thể.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/50">
+              <div class="font-bold text-vnu-navy dark:text-blue-200 mb-1">3. Tính được bảo đảm bởi NN</div>
+              <p>Bằng tuyên truyền, giáo dục và đặc biệt là biện pháp cưỡng chế nhà nước.</p>
+            </div>
+          </div>
+          <p class="mt-3 text-xs text-slate-600 dark:text-slate-400"><b>Chức năng PL hiện đại:</b> Điều chỉnh QHXH, Bảo vệ, Giáo dục, Đánh giá - định chuẩn giá trị. (KHÔNG coi "công cụ trấn áp giai cấp bị trị" là chức năng của PL hiện đại).</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-sm text-vnu-navy dark:text-white mb-2">4 Loại nguồn pháp luật Việt Nam hiện nay</h4>
+            <ul class="space-y-1.5 list-disc list-inside text-slate-700 dark:text-slate-300">
+              <li><b>Văn bản quy phạm pháp luật</b> (quan trọng nhất; khác với văn bản cá biệt).</li>
+              <li><b>Tập quán pháp</b> (chỉ tập quán phù hợp, được NN thừa nhận).</li>
+              <li><b>Án lệ</b> (Hội đồng Thẩm phán TANDTC lựa chọn & công bố, áp dụng sau VBQPPL).</li>
+              <li><b>Lẽ công bằng</b> (Điều 6 BLDS 2015, Điều 45 BLTTDS 2015).</li>
+            </ul>
+            <p class="mt-2 p-2 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300"><b>Lưu ý:</b> Học thuyết pháp lý <b>KHÔNG</b> phải nguồn PL VN hiện nay!</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-sm text-vnu-navy dark:text-white mb-2">Thứ bậc hiệu lực VBQPPL & ĐƯQT</h4>
+            <div class="space-y-1 text-slate-700 dark:text-slate-300">
+              <div class="p-1.5 rounded bg-vnu-navy text-white font-semibold">1. Hiến pháp (2013 - Quốc hội thông qua)</div>
+              <div class="p-1.5 rounded bg-vnu-red/90 text-white font-semibold">2. Điều ước quốc tế (ưu tiên hơn nội luật khi xung đột)</div>
+              <div class="p-1.5 rounded bg-slate-100 dark:bg-slate-800">3. Bộ luật, Luật, Nghị quyết của QH</div>
+              <div class="p-1.5 rounded bg-slate-100 dark:bg-slate-800">4. Pháp lệnh, Nghị quyết UBTVQH → Lệnh/QĐ CTN → Nghị định CP → QĐ Thủ tướng → Thông tư → NQ HĐND/QĐ UBND</div>
+            </div>
+            <p class="mt-2 text-slate-500 dark:text-slate-400">Không còn <em>Sắc lệnh / Sắc luật</em>. Điều lệ Đảng, án lệ, văn bản cá biệt không phải VBQPPL.</p>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'm4',
+    short: 'Bài 4 (Tuần 4)',
+    title: 'Quy phạm PL, Quan hệ PL & Thực hiện PL',
+    count: 20,
+    theoryHtml: `
+      <div class="space-y-4 text-xs">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-200 dark:bg-slate-700">Kiến thức bổ sung chuẩn giáo trình</span>
+            <h4 class="font-bold text-sm text-vnu-navy dark:text-white mt-2 mb-2">Quy phạm pháp luật (QPPL)</h4>
+            <p class="mb-2"><b>Cấu trúc đầy đủ 3 bộ phận:</b></p>
+            <div class="flex gap-2 font-semibold text-center mb-3">
+              <div class="flex-1 p-2 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">Giả định<br><span class="font-normal text-[10px]">(Ai? Khi nào?)</span></div>
+              <div class="flex-1 p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">Quy định<br><span class="font-normal text-[10px]">(Được/Phải/Cấm?)</span></div>
+              <div class="flex-1 p-2 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">Chế tài<br><span class="font-normal text-[10px]">(Hậu quả?)</span></div>
+            </div>
+            <p><b>Phân loại theo nội dung:</b> Cấm đoán (cấm làm) · Bắt buộc (buộc làm) · Lựa chọn/Cho phép (được chọn làm hoặc không).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-200 dark:bg-slate-700">Kiến thức bổ sung chuẩn giáo trình</span>
+            <h4 class="font-bold text-sm text-vnu-navy dark:text-white mt-2 mb-2">Quan hệ pháp luật (QHPL)</h4>
+            <p>Mọi QHPL đều là quan hệ xã hội (ngược lại không đúng). <b>3 điều kiện phát sinh/thay đổi/chấm dứt:</b> (1) QPPL điều chỉnh, (2) Chủ thể đủ năng lực chủ thể, (3) Sự kiện pháp lý.</p>
+            <p class="mt-2"><b>Năng lực chủ thể = NL pháp luật + NL hành vi</b></p>
+            <ul class="list-disc list-inside mt-1 space-y-1">
+              <li><b>NLPL:</b> khả năng có quyền & nghĩa vụ (phụ thuộc PL từng quốc gia).</li>
+              <li><b>NLHV:</b> tự bằng hành vi của mình xác lập/thực hiện quyền & nghĩa vụ (phụ thuộc độ tuổi, sức khỏe, nhận thức).</li>
+            </ul>
+            <p class="mt-1.5 text-slate-500 dark:text-slate-400">Chủ thể: cá nhân, pháp nhân/tổ chức (không phải động vật hay AI).</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <h4 class="font-bold text-sm text-vnu-navy dark:text-white mb-3">4 Hình thức thực hiện pháp luật</h4>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border-t-4 border-rose-500">
+              <div class="font-bold text-rose-700 dark:text-rose-300">1. Tuân thủ PL</div>
+              <p class="mt-1">Kiềm chế KHÔNG làm điều PL cấm (QP cấm đoán, thụ động).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border-t-4 border-blue-500">
+              <div class="font-bold text-blue-700 dark:text-blue-300">2. Chấp hành / Thi hành</div>
+              <p class="mt-1">Chủ động LÀM điều PL buộc (QP bắt buộc, tích cực).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border-t-4 border-emerald-500">
+              <div class="font-bold text-emerald-700 dark:text-emerald-300">3. Sử dụng PL</div>
+              <p class="mt-1">Làm điều PL cho phép (QP cho phép, quyền lựa chọn).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border-t-4 border-amber-500">
+              <div class="font-bold text-amber-700 dark:text-amber-300">4. Áp dụng PL</div>
+              <p class="mt-1">Do CQNN, nhà chức trách có thẩm quyền thực hiện (có quyền lực NN).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'm5',
+    short: 'Bài 5 (Tuần 5)',
+    title: 'Ý thức PL, Vi phạm PL & Trách nhiệm pháp lý',
+    count: 14,
+    theoryHtml: `
+      <div class="space-y-4 text-xs">
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-200 dark:bg-slate-700">Kiến thức bổ sung chuẩn giáo trình</span>
+          <h4 class="font-bold text-sm text-vnu-navy dark:text-white mt-2">Ý thức pháp luật</h4>
+          <p class="mt-1 text-slate-700 dark:text-slate-300">Yếu tố cốt lõi của văn hóa pháp luật; mang tính giai cấp; chịu sự quyết định của tồn tại xã hội (không ngược lại!). PL có thể tác động tích cực lẫn tiêu cực đến ý thức PL. <b>Cấu trúc nội tại:</b> 2 bộ phận là <b>Tâm lý pháp luật</b> (bền vững, bảo thủ hơn) và <b>Tư tưởng pháp luật</b> (lý luận).</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-sm text-vnu-navy dark:text-white mb-2">4 Dấu hiệu bắt buộc của Vi phạm pháp luật</h4>
+            <ol class="list-decimal list-inside space-y-1 text-slate-700 dark:text-slate-300">
+              <li>Hành vi xác định (hành động <b>hoặc không hành động</b>).</li>
+              <li>Trái pháp luật.</li>
+              <li>Có lỗi (cố ý hoặc vô ý — kể cả vô ý do cẩu thả).</li>
+              <li>Do chủ thể có năng lực trách nhiệm pháp lý thực hiện.</li>
+            </ol>
+            <p class="mt-2 p-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300">→ Không phải <em>mọi</em> hành vi trái PL đều là VPPL. Yếu tố bắt buộc nhất trong cấu thành là <b>hành vi</b>.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-sm text-vnu-navy dark:text-white mb-2">4 Loại VPPL & Trách nhiệm pháp lý</h4>
+            <p>Hình sự (Tòa án áp dụng) · Hành chính (chủ yếu CQHC áp dụng) · Dân sự (vi phạm HĐ, ngoài HĐ) · Kỷ luật (nội bộ cơ quan).</p>
+            <div class="mt-2 p-2.5 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300">
+              <b>Nguyên tắc loại trừ (Non bis in idem):</b> 1 hành vi KHÔNG thể đồng thời chịu cả <b>Hành chính + Hình sự</b>. (Nhưng vẫn có thể kết hợp với Dân sự và/hoặc Kỷ luật).
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'm6',
+    short: 'Bài 6 (Tuần 6)',
+    title: 'Hệ thống PL & Các ngành luật cơ bản',
+    count: 38,
+    theoryHtml: `
+      <div class="grid md:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <h4 class="font-bold text-sm text-vnu-navy dark:text-white mb-1.5">1. Luật Hiến pháp</h4>
+          <p class="text-slate-700 dark:text-slate-300">Điều chỉnh tổ chức quyền lực NN, quyền con người (không phụ thuộc quốc tịch) & quyền công dân (gắn với quốc tịch). Hạn chế quyền chỉ bằng <b>luật</b> (K2 Đ14 HP 2013), không bằng Thông tư. Người nước ngoài cư trú ở VN phải tuân thủ HP/PL, nộp thuế & được bảo hộ.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <h4 class="font-bold text-sm text-vnu-navy dark:text-white mb-1.5">2. Luật Hành chính & Tố tụng HC</h4>
+          <p class="text-slate-700 dark:text-slate-300">Chính phủ là CQHC cao nhất (TAND, QH, EVN không phải CQHC). Hiến pháp là nguồn cơ bản. Nhận QĐHC/HVHC sai → có quyền khiếu nại và/hoặc khởi kiện thẳng ra Tòa hành chính (không bắt buộc khiếu nại lần đầu trước — Đ115 Luật TTHC 2015). Người khởi kiện: cá nhân hoặc tổ chức.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <h4 class="font-bold text-sm text-vnu-navy dark:text-white mb-1.5">3. Luật Dân sự & Tố tụng DS</h4>
+          <p class="text-slate-700 dark:text-slate-300">Quan hệ nhân thân & tài sản bình đẳng. Phương pháp: tự định đoạt, tự do ý chí, tự chịu trách nhiệm (làm gì luật không cấm). Quyền sở hữu không xâm hại người khác (Đ160, 172 BLDS). Trái điều cấm luật/đạo đức → vô hiệu (Đ123). TTDS: mệnh lệnh kết hợp tự định đoạt (công nhận hòa giải thành - Đ212 BLTTDS).</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <h4 class="font-bold text-sm text-vnu-navy dark:text-white mb-1.5">4. Luật Hình sự & Tố tụng HS</h4>
+          <ul class="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-300">
+            <li>Nguồn duy nhất định tội/hình phạt: <b>BLHS</b> (Đ2).</li>
+            <li>Đặc điểm quan trọng nhất: <b>tính nguy hiểm cho XH</b>; phải có lỗi; hành vi (hành động/không hành động).</li>
+            <li>Đủ 14 đến dưới 16 chịu TNHS về tội giết người & một số tội rất/đặc biệt nghiêm trọng.</li>
+            <li>Phạt tiền (và trục xuất): vừa là HP chính vừa bổ sung.</li>
+            <li>Cải tạo không giam giữ: <b>6 tháng – 3 năm</b>. Tù có thời hạn: <b>3 tháng – 20 năm</b> (tổng hợp max 30 năm).</li>
+            <li>Chung thân / tử hình không áp dụng với người <b>dưới 18 tuổi</b>.</li>
+            <li>Suy đoán vô tội (Đ31 HP 2013, Đ13 & 15 BLTTHS).</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 'm7',
+    short: 'Đề Giữa Kỳ (68 câu)',
+    title: 'Đề Kiểm tra bổ sung / Giữa kỳ — Toàn bộ 68 câu',
+    count: 68,
+    theoryHtml: `
+      <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-sm">
+        <h3 class="font-bold text-amber-900 dark:text-amber-300 mb-2">⚠️ Hướng dẫn ôn Đề Giữa Kỳ (68 câu — giữ nguyên đánh số Câu 1–68)</h3>
+        <p class="text-slate-700 dark:text-slate-300">Các câu có nhãn <b>⚠️ Lưu ý / Lỗi đề gốc</b> đã được kiểm tra kỹ: gồm các câu <b>13, 15, 23, 30, 54, 58, 65</b>. Bạn có thể bấm nút lọc <b>"Câu cảnh báo ⚠️"</b> ở Tab Ngân hàng Quiz để xem riêng toàn bộ các câu bẫy này trước khi thi.</p>
+      </div>
+    `
+  }
+];
+
+/* Helper to build question objects cleanly */
+function q(mod, num, text, opts, ans, exp, warn = false) {
+  return { id: `${mod}-${num}`, mod, num, text, opts, ans, exp, warn };
+}
+
+const DATA = [
+  /* ===================== MODULE 1: 12 CÂU ===================== */
+  q('m1', 1, 'Chọn phương án Đúng trong các khẳng định sau:', [
+    'A. Nhà nước pháp quyền là một kiểu nhà nước',
+    'B. Nhà nước pháp quyền không phải là một kiểu nhà nước'
+  ], 'B', 'Trong lý luận chung về nhà nước (Mác-Lênin), chỉ có 4 kiểu nhà nước lịch sử (chủ nô, phong kiến, tư sản, XHCN). NNPQ là phương thức tổ chức quyền lực tiến bộ, giá trị phổ quát chứ không phải một kiểu nhà nước.'),
+  q('m1', 2, 'Trong các đáp án dưới đây, đáp án nào ĐÚNG:', [
+    'A. Quy định pháp luật về thuế của nhà nước không có tính bắt buộc thực hiện',
+    'B. Các tổ chức nghề nghiệp có quyền quy định và thu các loại thuế dưới hình thức bắt buộc',
+    'C. Chỉ có nhà nước mới có quyền quy định và thu các loại thuế dưới hình thức bắt buộc',
+    'D. Các tổ chức chính trị - xã hội có quyền quy định và thu các loại thuế dưới hình thức bắt buộc'
+  ], 'C', 'Đây là 1 trong 5 đặc trưng riêng có của Nhà nước để nuôi sống bộ máy công quyền và phục vụ lợi ích công cộng. Tổ chức khác chỉ thu hội phí, đoàn phí theo điều lệ nội bộ tự nguyện.'),
+  q('m1', 3, 'Trong các đáp án dưới đây, đáp án nào ĐÚNG?', [
+    'A. Nhà nước có các đặc trưng chủ yếu là: quyền lực chính trị công cộng đặc biệt, quản lý dân cư theo lãnh thổ, chủ quyền quốc gia, pháp luật, quy định và thu thuế theo hình thức bắt buộc',
+    'B. Nhà nước chỉ có một đặc trưng riêng đó là có quyền ban hành pháp luật',
+    'C. Nhà nước không có đặc trưng riêng so với các tổ chức xã hội',
+    'D. Nhà nước chỉ có hai đặc trưng chủ yếu là: dân cư và lãnh thổ'
+  ], 'A', 'Đầy đủ cả 5 dấu hiệu đặc trưng giúp phân biệt Nhà nước với mọi tổ chức xã hội khác.'),
+  q('m1', 4, 'Trong các đáp án dưới đây, đáp án nào ĐÚNG:', [
+    'A. Pháp luật được đảm bảo thực hiện bằng các biện pháp cưỡng chế của các cộng đồng dân cư',
+    'B. Pháp luật được đảm bảo thực hiện bằng các biện pháp cưỡng chế của các tổ chức chính trị - xã hội khác',
+    'C. Pháp luật được đảm bảo thực hiện bằng các biện pháp cưỡng chế của các nhóm xã hội tự nguyện thành lập',
+    'D. Pháp luật được đảm bảo thực hiện bằng các biện pháp cưỡng chế của nhà nước'
+  ], 'D', 'Tính cưỡng chế nhà nước là bảo đảm đặc thù nhất của pháp luật, phân biệt với quy phạm đạo đức, tập quán hay điều lệ tổ chức.'),
+  q('m1', 5, 'Trong các nhận định dưới đây, nhận định nào là Sai? Những đặc trưng cơ bản của nhà nước pháp quyền là:', [
+    'A. Sự hiện diện của hệ thống pháp luật tốt và pháp luật giữ vai trò tối thượng trong xã hội',
+    'B. Tất cả mọi quan hệ xã hội được điều chỉnh bằng pháp luật',
+    'C. Sự tôn trọng và bảo vệ quyền tự do của con người',
+    'D. Sự phân quyền trong tổ chức quyền lực nhà nước và sự giới hạn, kiểm soát quyền lực nhà nước bởi pháp luật'
+  ], 'B', 'Pháp luật chỉ điều chỉnh các quan hệ xã hội quan trọng, phổ biến; rất nhiều quan hệ xã hội (tình bạn, tình yêu, lễ nghĩa) được điều chỉnh bằng đạo đức, phong tục, tôn giáo.'),
+  q('m1', 6, 'Trong các nhận định dưới đây, nhận định nào là Sai? Phương hướng xây dựng và hoàn thiện nhà nước pháp quyền XHCN Việt Nam là:', [
+    'A. Tôn trọng, bảo đảm, bảo vệ quyền con người, quyền công dân',
+    'B. Tổ chức quyền lực nhà nước thống nhất, có sự phân công rành mạch, phối hợp chặt chẽ, kiểm soát hiệu quả',
+    'C. Hoàn thiện hệ thống pháp luật; thực hiện pháp luật nghiêm minh, nhất quán; thượng tôn Hiến pháp và pháp luật',
+    'D. Đổi mới hoạt động của các doanh nghiệp, tổ chức xã hội hoạt động trên lãnh thổ Việt Nam'
+  ], 'D', 'Đổi mới doanh nghiệp, tổ chức xã hội là nhiệm vụ phát triển kinh tế - xã hội, không phải phương hướng trọng tâm xây dựng, hoàn thiện NNPQ XHCN theo Văn kiện Đảng.'),
+  q('m1', 7, 'Trong các câu sau đây, câu nào là Đúng:', [
+    'A. Chỉ có nhà nước mới có đặc trưng phân chia, quản lý dân cư theo các đơn vị hành chính lãnh thổ',
+    'B. Các tổ chức nghề nghiệp cũng phân chia, quản lý dân cư theo các đơn vị hành chính lãnh thổ',
+    'C. Tổ chức dòng họ cũng phân chia, quản lý dân cư theo các đơn vị hành chính lãnh thổ',
+    'D. Tổ chức công đoàn cũng phân chia, quản lý dân cư theo các đơn vị hành chính lãnh thổ'
+  ], 'A', 'Tổ chức xã hội tập hợp thành viên theo nghề nghiệp, huyết thống, tôn giáo, chính trị; duy nhất Nhà nước phân chia và quản lý toàn bộ dân cư theo lãnh thổ hành chính.'),
+  q('m1', 8, 'Trong các câu sau, câu nào là Đúng:', [
+    'A. Chủ quyền quốc gia cũng có ở các tổ chức xã hội khác',
+    'B. Chủ quyền quốc gia chỉ giới hạn trong phạm vi lãnh thổ từng quốc gia',
+    'C. Chủ quyền quốc gia là quyền tối cao của nhà nước về đối nội và độc lập về đối ngoại',
+    'D. Chủ quyền quốc gia chỉ đặt ra đối với việc bảo vệ biên giới quốc gia'
+  ], 'C', 'Hai phương diện của chủ quyền quốc gia là tối cao về đối nội (tự quyết chính trị, kinh tế, PL) và độc lập về đối ngoại (bình đẳng giữa các quốc gia, không chịu sự áp đặt).'),
+  q('m1', 9, 'Chọn phương án Đúng trong các khẳng định sau:', [
+    'A. Đoàn Thanh niên Cộng sản Hồ Chí Minh là cơ quan nhà nước',
+    'B. Chính phủ là cơ quan nhà nước'
+  ], 'B', 'Chính phủ là cơ quan hành chính nhà nước cao nhất (thuộc bộ máy nhà nước); Đoàn TNCS HCM là tổ chức chính trị - xã hội (thuộc hệ thống chính trị, nằm ngoài bộ máy nhà nước).'),
+  q('m1', 10, 'Chọn phương án Đúng trong các khẳng định sau:', [
+    'A. Nhà nước pháp quyền được ghi nhận trong các Văn kiện của Đảng Cộng sản Việt Nam và trong Hiến pháp, pháp luật của nước Cộng hòa xã hội chủ nghĩa Việt Nam',
+    'B. Nhà nước pháp quyền chỉ được ghi nhận trong các Văn kiện của Đảng Cộng sản Việt Nam'
+  ], 'A', 'NNPQ được ghi nhận cả trong văn kiện Đảng lẫn Hiến pháp 2013 (Khoản 1 Điều 2: "Nhà nước CHXHCN Việt Nam là nhà nước pháp quyền xã hội chủ nghĩa...").'),
+  q('m1', 11, 'Trong các nhận định dưới đây, nhận định nào là Sai? Nhà nước pháp quyền có đặc trưng là:', [
+    'A. Tôn trọng pháp luật quốc tế',
+    'B. Thừa nhận tính tối cao của pháp luật',
+    'C. Pháp luật được ban hành bởi các tổ chức xã hội',
+    'D. Tôn trọng, bảo vệ quyền và tự do của con người',
+    'E. Sự phân quyền trong tổ chức quyền lực nhà nước và sự giới hạn, kiểm soát quyền lực nhà nước bởi pháp luật'
+  ], 'C', 'Pháp luật phải do cơ quan nhà nước có thẩm quyền ban hành/thừa nhận, không phải do các tổ chức xã hội tự ban hành.'),
+  q('m1', 12, 'Chọn phương án Đúng trong các khẳng định sau:', [
+    'A. Nhà nước là tổ chức đặc biệt của quyền lực chính trị, có bộ máy chuyên cưỡng chế',
+    'B. Nhà nước là tổ chức đặc biệt của quyền lực chính trị, không có bộ máy chuyên cưỡng chế'
+  ], 'A', 'Một trong những dấu hiệu cốt lõi của định nghĩa Nhà nước là có bộ máy chuyên làm nhiệm vụ quản lý và cưỡng chế (công an, quân đội, tòa án, nhà tù...).'),
+
+  /* ===================== MODULE 2: 13 CÂU ===================== */
+  q('m2', 1, 'Chủ tịch nước thực hiện vai trò gì?', [
+    'A. Người đứng đầu quốc hội',
+    'B. Người đứng đầu chính phủ',
+    'C. Người đứng đầu nhà nước',
+    'D. Người đứng đầu tòa án'
+  ], 'C', 'Theo Điều 86 HP 2013, Chủ tịch nước là người đứng đầu Nhà nước (nguyên thủ quốc gia), thay mặt nước CHXHCN Việt Nam về đối nội và đối ngoại.'),
+  q('m2', 2, 'Chức năng của Quốc hội không bao gồm?', [
+    'A. Quyết định các vấn đề quan trọng của đất nước',
+    'B. Quyền giám sát tối cao',
+    'C. Quyền hành pháp',
+    'D. Quyền lập pháp'
+  ], 'C', 'Theo Điều 69 HP 2013, Quốc hội thực hiện quyền lập hiến, lập pháp, quyết định vấn đề quan trọng và giám sát tối cao. Quyền hành pháp thuộc về Chính phủ.'),
+  q('m2', 3, 'Chính phủ thực hiện quyền gì?', [
+    'A. Quyền lập pháp',
+    'B. Quyền kiểm sát',
+    'C. Quyền hành pháp',
+    'D. Quyền tư pháp'
+  ], 'C', 'Điều 94 HP 2013 quy định Chính phủ là cơ quan hành chính nhà nước cao nhất, thực hiện quyền hành pháp, là cơ quan chấp hành của Quốc hội.'),
+  q('m2', 4, 'Nguyên tắc quyền lực nhà nước thuộc về nhân dân thể hiện qua hình thức nào?', [
+    'A. Hệ thống tư pháp độc lập',
+    'B. Quyền kiểm soát của chính phủ',
+    'C. Dân chủ trực tiếp và dân chủ đại diện',
+    'D. Sự lãnh đạo của Đảng Cộng sản Việt Nam'
+  ], 'C', 'Điều 6 HP 2013 quy định Nhân dân thực hiện quyền lực nhà nước bằng dân chủ trực tiếp và dân chủ đại diện (thông qua Quốc hội, HĐND và các cơ quan khác).'),
+  q('m2', 5, 'Chức năng của Viện Kiểm sát nhân dân là gì?', [
+    'A. Hành pháp',
+    'B. Lập pháp',
+    'C. Thực hành quyền công tố và kiểm sát hoạt động tư pháp',
+    'D. Kiểm sát việc tuân thủ pháp luật'
+  ], 'C', 'Điều 107 HP 2013 thu hẹp và chuẩn hóa chức năng VKSND thành thực hành quyền công tố và kiểm sát hoạt động tư pháp (đáp án D là quy định cũ HP 1992 trước khi sửa đổi).'),
+  q('m2', 6, 'Khái niệm Bộ máy nhà nước:', [
+    'A. Tổ chức xã hội dân sự',
+    'B. Hệ thống doanh nghiệp nhà nước',
+    'C. Hệ thống các cơ quan nhà nước từ trung ương đến địa phương',
+    'D. Tổ chức chính trị'
+  ], 'C', 'BMNN là hệ thống các CQNN từ TW đến địa phương tổ chức, hoạt động theo nguyên tắc chung thống nhất để thực hiện chức năng, nhiệm vụ NN.'),
+  q('m2', 7, 'Điều 4 Hiến pháp 2013 quy định về vai trò của:', [
+    'A. Tòa án nhân dân',
+    'B. Quốc hội',
+    'C. Đảng Cộng sản Việt Nam',
+    'D. Chính phủ'
+  ], 'C', 'Điều 4 HP 2013 khẳng định vai trò lãnh đạo Nhà nước và xã hội của Đảng Cộng sản Việt Nam.'),
+  q('m2', 8, 'Cơ quan nào là chủ thể thực hiện quyền tư pháp?', [
+    'A. Chính phủ',
+    'B. Quốc hội',
+    'C. Tòa án',
+    'D. Viện kiểm sát'
+  ], 'C', 'Điều 102 HP 2013 khẳng định Tòa án nhân dân là cơ quan xét xử của nước CHXHCN Việt Nam, thực hiện quyền tư pháp.'),
+  q('m2', 9, 'Quyền lực nhà nước thuộc về ai theo Hiến pháp 2013?', [
+    'A. Đảng Cộng sản Việt Nam',
+    'B. Chính phủ',
+    'C. Nhân dân',
+    'D. Quốc hội'
+  ], 'C', 'Khoản 2 Điều 2 HP 2013: "tất cả quyền lực nhà nước thuộc về Nhân dân...".'),
+  q('m2', 10, 'Nguyên tắc tổ chức và hoạt động của Bộ máy nhà nước không bao gồm?', [
+    'A. Phân công quyền lực tối đa',
+    'B. Quyền lực nhà nước là thống nhất',
+    'C. Đảm bảo sự lãnh đạo của Đảng',
+    'D. Quyền lực nhà nước thuộc về nhân dân'
+  ], 'A', 'Việt Nam áp dụng nguyên tắc quyền lực nhà nước là thống nhất, có sự phân công, phối hợp, kiểm soát (không áp dụng "tam quyền phân lập / phân công tối đa" tách biệt).'),
+  q('m2', 11, 'Chức năng cơ bản của nhà nước không bao gồm?', [
+    'A. Chức năng xã hội',
+    'B. Chức năng kinh tế',
+    'C. Chức năng giáo dục',
+    'D. Chức năng du lịch'
+  ], 'D', 'Du lịch chỉ là một ngành dịch vụ cụ thể thuộc lĩnh vực kinh tế - văn hóa, không phải là một chức năng cơ bản mang tính chiến lược độc lập của nhà nước.'),
+  q('m2', 12, 'Cơ quan nào có nhiệm vụ tổ chức bầu cử đại biểu Quốc hội?', [
+    'A. Viện kiểm sát nhân dân tối cao',
+    'B. Tòa án nhân dân tối cao',
+    'C. Chính phủ',
+    'D. Hội đồng bầu cử quốc gia'
+  ], 'D', 'Điều 117 HP 2013 quy định Hội đồng bầu cử quốc gia là thiết chế do Quốc hội thành lập, có nhiệm vụ tổ chức bầu cử ĐBQH, chỉ đạo và hướng dẫn bầu cử đại biểu HĐND các cấp.'),
+  q('m2', 13, 'Quốc hội thực hiện chức năng nào dưới đây?', [
+    'A. Quyền tư pháp',
+    'B. Quyền kiểm sát',
+    'C. Quyền hành pháp',
+    'D. Quyền lập hiến và lập pháp'
+  ], 'D', 'Quốc hội là cơ quan duy nhất có quyền lập hiến và lập pháp tại Việt Nam (Điều 69 HP 2013).'),
+
+  /* ===================== MODULE 3: 20 CÂU ===================== */
+  q('m3', 1, 'Theo quan niệm chủ nghĩa Mác-Lênin bản chất của pháp luật được thể hiện chủ yếu qua:', [
+    'A. Tính giai cấp và tính xã hội của pháp luật',
+    'B. Tính văn hoá của pháp luật',
+    'C. Tính xác định chặt chẽ về hình thức',
+    'D. Sự hình thành pháp luật trong lịch sử xã hội loài người'
+  ], 'A', 'Bản chất hai mặt của PL theo Mác-Lênin là tính giai cấp (thể hiện ý chí giai cấp thống trị) và tính xã hội (phản ánh nhu cầu chung của xã hội).'),
+  q('m3', 2, 'Điều ước quốc tế được hiểu là:', [
+    'A. Là các văn bản pháp lý chứa đựng các quy phạm do các chủ thể luật quốc tế thoả thuận ban hành, làm phát sinh, thay đổi hay chấm dứt quyền và nghĩa vụ của các bên trong quan hệ quốc tế',
+    'B. Là các tập quán thương mại được hình thành nên trong hoạt động lưu thông kinh tế giữa các quốc gia',
+    'C. Là nguồn luật cao nhất được áp dụng trong một quốc gia',
+    'D. Là kết quả của hoạt động xét xử của các tổ chức tài phán quốc tế'
+  ], 'A', 'Đây là định nghĩa chuẩn của điều ước quốc tế (như công ước, hiệp định, hiệp ước) giữa các quốc gia/tổ chức quốc tế; không phải nguồn luật cao nhất (Hiến pháp mới cao nhất trong phạm vi quốc gia).'),
+  q('m3', 3, 'Các đáp án dưới đây, đáp án nào SAI:', [
+    'A. Đã là pháp luật phải do Quốc hội ban hành',
+    'B. Pháp luật là hệ thống quy tắc xử sự nhằm điều chỉnh các quan hệ trong xã hội',
+    'C. Pháp luật được thể hiện dưới các hình thức xác định chặt chẽ',
+    'D. Pháp luật được bảo đảm thực hiện bằng nhà nước'
+  ], 'A', 'Ngoài Quốc hội, nhiều CQNN khác ban hành văn bản dưới luật (Chính phủ, Bộ trưởng, UBTVQH, HĐND, UBND...), và còn nguồn tập quán pháp, án lệ.'),
+  q('m3', 4, 'Các đáp án dưới đây, đáp án nào SAI:', [
+    'A. Pháp luật là tổng thể các quy tắc được thừa nhận, ban hành và bảo đảm thực hiện bởi nhà nước',
+    'B. Pháp luật là tổng thể các quy tắc được thừa nhận bởi toàn thể cộng đồng và chỉ được thực hiện dựa trên sự tự nguyện và sức mạnh của toàn thể cộng đồng trong xã hội',
+    'C. Pháp luật hình thành từ các tập quán trong cộng đồng và được nhà nước thừa nhận có giá trị áp dụng trong việc điều chỉnh các quan hệ xã hội',
+    'D. Pháp luật hình thành từ các quyết định pháp lý do toà án ban hành và được nhà nước thừa nhận áp dụng cho các trường hợp tương tự về sau'
+  ], 'B', 'Quy tắc dựa trên sự tự nguyện của cộng đồng là đạo đức/phong tục, không phải pháp luật (PL phải có yếu tố nhà nước và cưỡng chế).'),
+  q('m3', 5, 'Những câu dưới đây, câu nào ĐÚNG:', [
+    'A. Chức năng của pháp luật hiện đại là bảo vệ chế độ gia trưởng',
+    'B. Chức năng của pháp luật hiện đại là điều chỉnh quan hệ xã hội',
+    'C. Chức năng của pháp luật hiện đại chỉ là bảo vệ quyền của phụ nữ',
+    'D. Chức năng của pháp luật hiện đại là bảo vệ chế độ quân chủ'
+  ], 'B', 'Điều chỉnh quan hệ xã hội là chức năng cơ bản hàng đầu của pháp luật hiện đại (bên cạnh bảo vệ, giáo dục, định chuẩn giá trị).'),
+  q('m3', 6, 'Trong số các đáp án dưới đây, đáp án nào SAI:', [
+    'A. Tính quy phạm phổ biến của pháp luật có nghĩa là pháp luật được thể hiện dưới các hình thức pháp lý cụ thể, chặt chẽ',
+    'B. Pháp luật có tính bắt buộc chung với phạm vi rộng rãi hơn các quy tắc tập quán, điều lệ hiệp hội',
+    'C. Tính quy phạm phổ biến của pháp luật có nghĩa là pháp luật có phạm vi áp dụng đối với mọi cá nhân, tổ chức thuộc phạm vi điều chỉnh',
+    'D. Tính quy phạm phổ biến của pháp luật có nghĩa là pháp luật được áp dụng nhiều lần và hiệu lực không mất đi sau khi đã áp dụng vào trường hợp cụ thể'
+  ], 'A', '"Thể hiện dưới hình thức pháp lý cụ thể, chặt chẽ" là nội hàm của tính xác định chặt chẽ về hình thức, KHÔNG phải tính quy phạm phổ biến.'),
+  q('m3', 7, 'Trong các nhận định dưới đây, nhận định nào là SAI:', [
+    'A. Các tổ chức trong xã hội có quyền góp ý kiến xây dựng pháp luật khi nhà nước thông báo',
+    'B. Tất cả các cá nhân, các tổ chức trong xã hội không có quyền tham gia xây dựng pháp luật',
+    'C. Tất cả các cá nhân, các tổ chức trong xã hội đều có quyền tham gia xây dựng pháp luật',
+    'D. Mọi cá nhân đều có quyền phản biện các văn bản pháp luật'
+  ], 'B', 'Trong NNPQ dân chủ, người dân và tổ chức có quyền đóng góp ý kiến, phản biện xã hội đối với dự thảo VBQPPL (Luật Ban hành VBQPPL).'),
+  q('m3', 8, 'Tính xác định chặt chẽ về hình thức của pháp luật có nghĩa là:', [
+    'A. Pháp luật tồn tại ở bất cứ đâu có con người sinh sống',
+    'B. Các hình thức thể hiện của pháp luật rất đa dạng phong phú',
+    'C. Pháp luật được thể hiện bằng các hình thức rõ ràng, xác định nhằm đảm bảo tính chính xác cao',
+    'D. Pháp luật khái quát hoá và điều chỉnh các quan hệ xã hội cơ bản nhất'
+  ], 'C', 'Hình thức phải chuẩn xác, ngôn ngữ rõ ràng một nghĩa, ban hành đúng thẩm quyền và tên gọi theo luật định.'),
+  q('m3', 9, 'Các đáp án dưới đây, đáp án nào ĐÚNG:', [
+    'A. Án lệ sẽ là một loại nguồn của pháp luật Việt Nam',
+    'B. Luật, Bộ luật do Quốc hội ban hành',
+    'C. Văn bản pháp luật do Ban Chấp hành trung ương Đảng ban hành',
+    'D. Án lệ do tập thể thẩm phán tạo lập trong quá trình xét xử'
+  ], 'B', 'Quốc hội có thẩm quyền duy nhất ban hành Hiến pháp, Bộ luật, Luật. Ý A sai thì ("sẽ" — hiện đã là nguồn chính thức), C sai (Đảng ban hành nghị quyết, chỉ thị — không phải VBPL), D diễn đạt chưa chuẩn về cơ chế công bố án lệ.'),
+  q('m3', 10, 'Trong số các đáp án dưới đây, đáp án nào ĐÚNG:', [
+    'A. Tất cả mọi tập quán đều là nguồn pháp luật của Việt Nam',
+    'B. Văn bản quy phạm pháp luật sẽ là loại nguồn pháp luật của Việt Nam',
+    'C. Án lệ là nguồn pháp luật của Việt Nam',
+    'D. Học thuyết pháp lý là nguồn pháp luật của Việt Nam'
+  ], 'C', 'Việt Nam chính thức áp dụng án lệ từ năm 2015 (NQ 03/2015, thay bằng NQ 04/2019/NQ-HĐTP; BLDS 2015). Chỉ tập quán phù hợp được thừa nhận mới là nguồn; học thuyết pháp lý không phải nguồn ở VN.'),
+  q('m3', 11, 'Án lệ với tư cách là một loại nguồn pháp luật được hiểu là:', [
+    'A. Là một loại văn bản quy phạm pháp luật do toà án ban hành',
+    'B. Là sản phẩm của hoạt động xét xử, do toà án tạo lập trong quá trình giải quyết các vụ việc cụ thể, được nhà nước thừa nhận như khuôn mẫu để giải quyết những vụ việc tương tự về sau',
+    'C. Là các văn bản của Quốc hội ban hành nhằm hướng dẫn hoạt động xét xử của tòa án',
+    'D. Là sản phẩm của hoạt động hành chính, được cơ quan hành chính thừa nhận như khuôn mẫu để áp dụng cho những trường hợp tương tự về sau'
+  ], 'B', 'Án lệ không phải VBQPPL mà là khuôn mẫu lập luận, phán quyết trong bản án/quyết định đã có hiệu lực của tòa án được thừa nhận để giải quyết vụ việc tương tự.'),
+  q('m3', 12, 'Nguồn quan trọng nhất của pháp luật Việt Nam hiện nay là:', [
+    'A. Tập quán thương mại',
+    'B. Văn bản pháp luật',
+    'C. Án lệ',
+    'D. Học thuyết chính trị - pháp lý'
+  ], 'B', 'Việt Nam theo truyền thống dân luật (Civil Law), đặt văn bản quy phạm pháp luật (văn bản pháp luật) làm nguồn chủ yếu và quan trọng nhất.'),
+  q('m3', 13, 'Trong số các đáp án dưới đây, đáp án nào SAI:', [
+    'A. Hiến pháp hiện hành được Quốc dân đại hội thông qua',
+    'B. Hiến pháp có hiệu lực pháp lý cao nhất trong hệ thống pháp luật quốc gia',
+    'C. Hiến pháp là luật gốc, luật cơ bản của quốc gia',
+    'D. Hiến pháp là cơ sở nền tảng cho toàn bộ hệ thống pháp luật'
+  ], 'A', 'Hiến pháp 2013 hiện hành do Quốc hội khóa XIII thông qua ngày 28/11/2013 (không phải "Quốc dân đại hội").'),
+  q('m3', 14, 'Trong những đáp án dưới đây, đáp án nào ĐÚNG:', [
+    'A. Quyết định của Chánh án Tòa án nhân dân tối cao là loại văn bản quy phạm pháp luật',
+    'B. Nghị quyết của Chủ tịch nước là loại nguồn luật',
+    'C. Nghị định do Chính phủ ban hành',
+    'D. Lẽ công bằng không phải là nguồn luật ở Việt Nam'
+  ], 'C', 'Chánh án TANDTC ban hành Thông tư (không phải Quyết định QPPL); Chủ tịch nước ban hành Lệnh, Quyết định (không ban hành Nghị quyết); Lẽ công bằng là nguồn luật (Đ6 BLDS 2015).'),
+  q('m3', 15, 'Pháp luật được bảo đảm thực hiện bằng:', [
+    'A. Dư luận xã hội',
+    'B. Quyền lực nhà nước',
+    'C. Sự đồng thuận của tập thể',
+    'D. Quyền lực của lãnh đạo'
+  ], 'B', 'Đây là thuộc tính cơ bản phân biệt PL với đạo đức (dư luận xã hội) hay tập quán.'),
+  q('m3', 16, 'Trong những đáp án dưới đây, đáp án nào ĐÚNG:', [
+    'A. Pháp luật có chức năng giáo dục',
+    'B. Ai cũng có thể ban hành văn bản quy phạm pháp luật và đó là biểu hiện của nền dân chủ',
+    'C. Điều lệ Đảng là loại văn bản quy phạm pháp luật',
+    'D. Án lệ là loại văn bản quy phạm pháp luật'
+  ], 'A', 'PL tác động vào nhận thức, ý thức con người để định hướng hành vi hợp pháp. Chỉ cơ quan/cá nhân có thẩm quyền theo Luật mới ban hành VBQPPL; Điều lệ Đảng và án lệ không phải VBQPPL.'),
+  q('m3', 17, 'Trong những đáp án dưới đây, đáp án nào ĐÚNG:', [
+    'A. Bộ luật do Quốc hội ban hành',
+    'B. Bộ luật do Chủ tịch nước ban hành',
+    'C. Bộ luật do Ủy ban thường vụ Quốc hội ban hành',
+    'D. Bộ luật do Chính phủ ban hành'
+  ], 'A', 'Quốc hội là cơ quan duy nhất ban hành Hiến pháp, Bộ luật, Luật.'),
+  q('m3', 18, 'Trong số các văn bản sau đây, văn bản nào KHÔNG phải là văn bản quy phạm pháp luật của Việt Nam:', [
+    'A. Luật do Quốc hội ban hành',
+    'B. Nghị quyết do Hội đồng nhân dân ban hành',
+    'C. Nghị định do Chính phủ ban hành',
+    'D. Sắc luật của Chủ tịch nước'
+  ], 'D', 'Theo hệ thống pháp luật VN hiện hành, Chủ tịch nước chỉ ban hành Lệnh, Quyết định; hình thức "Sắc luật" đã không còn tồn tại trong hệ thống VBQPPL VN.'),
+  q('m3', 19, 'Đặc điểm nào dưới đây KHÔNG phải là đặc điểm của văn bản quy phạm pháp luật:', [
+    'A. Có tính xác định chặt chẽ về hình thức',
+    'B. Được ban hành theo trình tự, thủ tục xác định',
+    'C. Có tính cá biệt, cụ thể',
+    'D. Được ban hành theo đúng thẩm quyền'
+  ], 'C', '"Có tính cá biệt, cụ thể" là đặc điểm của văn bản áp dụng pháp luật (áp dụng 1 lần cho chủ thể xác định). VBQPPL mang tính quy phạm phổ biến, áp dụng lặp lại nhiều lần.'),
+  q('m3', 20, 'Trong những đáp án dưới đây, đáp án nào ĐÚNG:', [
+    'A. Thủ tướng ban hành pháp lệnh để điều chỉnh quan hệ xã hội được Quốc hội giao',
+    'B. Tập quán pháp là loại pháp luật được làm ra bởi sự sáng tạo của các quốc gia',
+    'C. Luật được làm ra bởi nhân dân toàn quốc được gọi là tập quán pháp',
+    'D. Lẽ công bằng là nguồn luật ở Việt Nam hiện nay'
+  ], 'D', 'Khoản 2 Điều 6 BLDS 2015 và Điều 45 BLTTDS 2015 thừa nhận "lẽ công bằng" khi không có quy định, thỏa thuận, tập quán, tương tự PL, án lệ. (Pháp lệnh do UBTVQH ban hành, không phải Thủ tướng).'),
+
+  /* ===================== MODULE 4: 20 CÂU ===================== */
+  q('m4', 1, 'Năng lực hành vi của chủ thể trong quan hệ pháp luật phụ thuộc vào yếu tố nào sau đây?', [
+    'A. Phụ thuộc vào độ tuổi, tình trạng sức khoẻ, trình độ nhận thức của chủ thể',
+    'B. Phụ thuộc vào truyền thống văn hoá dân tộc của từng quốc gia',
+    'C. Phụ thuộc vào hoàn cảnh kinh tế của chủ thể',
+    'D. Phụ thuộc vào pháp luật của từng quốc gia'
+  ], 'A', 'Năng lực hành vi phản ánh khả năng thực tế tự nhận thức và điều khiển hành vi của chủ thể.'),
+  q('m4', 2, 'Quy phạm pháp luật thường được cấu thành bởi các bộ phận nào?', [
+    'A. Chỉ gồm hai bộ phận bắt buộc là "giả định" và "quy định"',
+    'B. Chỉ gồm hai bộ phận bắt buộc là "giả định" và "chế tài"',
+    'C. Gồm 03 bộ phận là giả định, quy định và chế tài',
+    'D. Chỉ gồm hai bộ phận bắt buộc là "quy định" và "chế tài"'
+  ], 'C', 'Cấu trúc logic đầy đủ gồm 3 phần: Giả định (tình huống) – Quy định (quy tắc xử sự) – Chế tài (biện pháp cưỡng chế nếu vi phạm).'),
+  q('m4', 3, 'Quy phạm "bắt buộc" là quy phạm như thế nào?', [
+    'A. Là loại quy phạm đặt ra một việc cụ thể và cấm chủ thể khi tham gia vào quan hệ pháp luật làm việc đó',
+    'B. Cả ba nhận định trên đều sai',
+    'C. Là loại quy phạm đặt ra một việc cụ thể và buộc chủ thể khi tham gia vào quan hệ pháp luật phải làm việc đó',
+    'D. Là loại quy phạm đặt ra một việc cụ thể và cho phép các chủ thể khi tham gia vào quan hệ pháp luật có quyền lựa chọn làm hoặc không làm việc đó'
+  ], 'C', 'Quy phạm bắt buộc ấn định nghĩa vụ tích cực phải thực hiện (gắn với hình thức chấp hành pháp luật).'),
+  q('m4', 4, 'Mối quan hệ giữa quan hệ pháp luật và quan hệ xã hội:', [
+    'A. Quan hệ xã hội là một loại quan hệ pháp luật',
+    'B. Không phải quan hệ pháp luật nào cũng là quan hệ xã hội',
+    'C. Mọi quan hệ pháp luật đều là quan hệ xã hội',
+    'D. Cả ba nhận định trên đều sai'
+  ], 'C', 'QHPL là tập hợp con của QHXH — là những quan hệ xã hội được quy phạm pháp luật điều chỉnh.'),
+  q('m4', 5, 'Năng lực chủ thể của chủ thể trong quan hệ pháp luật được hiểu như thế nào?', [
+    'A. Chỉ cần có năng lực hành vi là có đủ năng lực chủ thể',
+    'B. Chỉ cần có năng lực pháp luật hoặc có năng lực hành vi là có đủ năng lực chủ thể',
+    'C. Chỉ cần có năng lực pháp luật là có năng lực chủ thể',
+    'D. Phải có đủ cả năng lực pháp luật và năng lực hành vi mới có đủ năng lực chủ thể'
+  ], 'D', 'Năng lực chủ thể = Năng lực pháp luật + Năng lực hành vi.'),
+  q('m4', 6, 'Quy phạm pháp luật gồm những loại nào?', [
+    'A. Có thể bao gồm tất cả các loại quy phạm nêu trên',
+    'B. Chỉ có một loại là "quy phạm cấm đoán"',
+    'C. Chỉ có một loại là "quy phạm lựa chọn"',
+    'D. Chỉ có một loại là "quy phạm bắt buộc"'
+  ], 'A', 'Gồm cả quy phạm cấm đoán, bắt buộc và lựa chọn/cho phép.'),
+  q('m4', 7, 'Loại quy tắc xử sự nào sau đây là quy phạm pháp luật:', [
+    'A. Các chuẩn mực xử sự chung giữa người với người trong đời sống xã hội được cộng đồng thừa nhận và tôn trọng',
+    'B. Những quy tắc xử sự được Nhà nước ban hành hoặc thừa nhận và bảo đảm thực hiện',
+    'C. Những quy tắc tôn giáo',
+    'D. Những thói quen được hình thành từ lâu đời, được cộng đồng thừa nhận'
+  ], 'B', 'Gắn với quyền lực nhà nước; A là đạo đức, C là tôn giáo, D là tập quán xã hội thông thường.'),
+  q('m4', 8, 'Sử dụng pháp luật:', [
+    'A. Là hình thức thực hiện pháp luật, trong đó các chủ thể pháp luật kiềm chế không tiến hành các hoạt động mà pháp luật cấm',
+    'B. Là hình thức thực hiện pháp luật, trong đó chủ thể pháp luật tiến hành những hoạt động mà pháp luật cho phép',
+    'C. Là hình thức thực hiện pháp luật, trong đó chủ thể pháp luật tiến hành các hoạt động mà pháp luật bắt buộc phải làm',
+    'D. Là hình thức thực hiện pháp luật mà các cơ quan nhà nước, nhà chức trách có thẩm quyền hoặc tổ chức xã hội được nhà nước trao quyền'
+  ], 'B', 'Thực hiện quyền chủ thể (có quyền chọn làm hoặc không làm). A là tuân thủ, C là chấp hành, D là áp dụng.'),
+  q('m4', 9, '"Năng lực pháp luật" của chủ thể trong quan hệ pháp luật được hiểu như thế nào?', [
+    'A. Cả ba nhận định trên đều sai',
+    'B. Là khả năng của chủ thể được pháp luật quy định để được tham gia vào quan hệ pháp luật đó',
+    'C. Là khả năng của chủ thể được pháp luật quy định và bằng chính hành vi của mình để tham gia vào quan hệ pháp luật đó',
+    'D. Là khả năng của chủ thể bằng hành vi của mình để tham gia vào quan hệ pháp luật đó'
+  ], 'B', 'Năng lực pháp luật là điều kiện cần (khả năng pháp lý hưởng quyền và chịu nghĩa vụ do NN trao); D là năng lực hành vi.'),
+  q('m4', 10, 'Khái niệm quyền chủ thể được hiểu là?', [
+    'A. Là khả năng có quyền, nghĩa vụ pháp lý do nhà nước quy định cho các cá nhân, tổ chức nhất định',
+    'B. Là khả năng mà nhà nước thừa nhận cho các cá nhân, tổ chức bằng hành vi của mình tự xác lập và thực hiện các quyền và nghĩa vụ pháp lý',
+    'C. Là cách thức xử sự của chủ thể được điều chỉnh bởi pháp luật quy định khi tham gia vào quan hệ pháp luật',
+    'D. Là khả năng của chủ thể được xử sự theo những cách thức nhất định mà pháp luật cho phép'
+  ], 'D', 'Quyền chủ thể là khả năng xử sự được PL bảo vệ và cho phép (tự hành động, yêu cầu bên kia thực hiện nghĩa vụ, hoặc nhờ CQNN bảo vệ). A là NLPL, B là NLHV.'),
+  q('m4', 11, 'Quan hệ pháp luật phát sinh, thay đổi hoặc chấm dứt khi có điều kiện gì?', [
+    'A. Chỉ cần có sự kiện pháp lý',
+    'B. Chỉ cần có quy phạm pháp luật điều chỉnh',
+    'C. Chỉ cần có chủ thể tham gia quan hệ và chủ thể đó có đủ năng lực chủ thể',
+    'D. Phải có đủ cả ba điều kiện trên'
+  ], 'D', 'Thiếu bất kỳ điều kiện nào trong 3 (QPPL, chủ thể đủ NLCT, sự kiện pháp lý) thì QHPL không thể phát sinh, thay đổi hay chấm dứt.'),
+  q('m4', 12, '"Năng lực pháp luật" của chủ thể trong quan hệ pháp luật phụ thuộc vào yếu tố nào sau đây?', [
+    'A. Phụ thuộc vào trình độ văn hóa',
+    'B. Phụ thuộc vào quan điểm đạo đức',
+    'C. Phụ thuộc vào phong tục, tập quán',
+    'D. Phụ thuộc vào pháp luật của từng quốc gia'
+  ], 'D', 'NLPL là phạm trù pháp lý do từng nhà nước ấn định trong hệ thống pháp luật (ví dụ tuổi kết hôn, quyền sở hữu đất...).'),
+  q('m4', 13, 'Quy phạm pháp luật là:', [
+    'A. Quy tắc của một nhóm người',
+    'B. Quy tắc xử sự do Nhà nước ban hành hoặc thừa nhận và bảo đảm thực hiện',
+    'C. Quy tắc của một tổ chức',
+    'D. Quy tắc xử sự trong xã hội'
+  ], 'B', 'Yếu tố bắt buộc là do Nhà nước ban hành/thừa nhận và bảo đảm thực hiện.'),
+  q('m4', 14, 'Chủ thể của quan hệ pháp luật là gì?', [
+    'A. Là các tổ chức, cá nhân có đủ năng lực chủ thể theo quy định của pháp luật, tham gia vào quan hệ pháp luật',
+    'B. Bất kỳ người nào cũng là chủ thể của quan hệ pháp luật',
+    'C. Là tất cả các tổ chức, cá nhân tham gia vào quan hệ pháp luật',
+    'D. Là các tổ chức, cá nhân tham gia quan hệ pháp luật, trong đó phải có ít nhất một bên là cơ quan nhà nước có thẩm quyền'
+  ], 'A', 'Cá nhân/tổ chức phải có đủ năng lực chủ thể theo quy định mới là chủ thể QHPL. (D chỉ đúng với QHPL hành chính/hình sự/tố tụng, không đúng với dân sự).'),
+  q('m4', 15, 'Các hình thức thực hiện pháp luật là:', [
+    'A. Tuân thủ pháp luật',
+    'B. Sử dụng pháp luật',
+    'C. Áp dụng pháp luật',
+    'D. Cả ba đáp án trên'
+  ], 'D', 'Đầy đủ là 4 hình thức (thêm chấp hành/thi hành PL).'),
+  q('m4', 16, '"Năng lực hành vi" của chủ thể trong quan hệ pháp luật được hiểu như thế nào?', [
+    'A. Là khả năng của chủ thể được pháp luật quy định và bằng chính hành vi của mình để tham gia vào quan hệ pháp luật đó',
+    'B. Là khả năng của chủ thể bằng chính hành vi của mình để tham gia vào quan hệ pháp luật đó',
+    'C. Là khả năng của chủ thể được pháp luật quy định để được tham gia vào quan hệ pháp luật đó',
+    'D. Cả ba nhận định trên đều sai'
+  ], 'B', 'Tự mình tạo lập, thực hiện quyền và gánh chịu nghĩa vụ pháp lý bằng chính hành vi của mình.'),
+  q('m4', 17, 'Chấp hành pháp luật được hiểu là:', [
+    'A. Là hình thức thực hiện pháp luật của các cơ quan nhà nước, nhà chức trách có thẩm quyền hoặc tổ chức xã hội được nhà nước trao quyền',
+    'B. Là hình thức thực hiện pháp luật, trong đó các chủ thể pháp luật tiến hành những hoạt động mà pháp luật cho phép',
+    'C. Là hình thức thực hiện pháp luật, trong đó các chủ thể pháp luật kiềm chế không tiến hành các hoạt động mà pháp luật cấm',
+    'D. Là hình thức thực hiện pháp luật, trong đó các chủ thể pháp luật tiến hành các hoạt động mà pháp luật buộc phải làm bằng hành động tích cực'
+  ], 'D', 'Thực hiện nghĩa vụ tích cực do quy phạm bắt buộc đặt ra (nộp thuế, đội mũ bảo hiểm, đi nghĩa vụ quân sự...).'),
+  q('m4', 18, 'Chủ thể của một quan hệ pháp luật có thể là:', [
+    'A. Chỉ có thể là cá nhân',
+    'B. Một trí tuệ nhân tạo',
+    'C. Cá nhân và pháp nhân (tổ chức)',
+    'D. Động vật nuôi (chó, mèo...)'
+  ], 'C', 'Động vật và AI không có tư cách chủ thể pháp luật; chủ thể QHPL gồm cá nhân, pháp nhân (tổ chức), và trong một số trường hợp đặc thù là nhà nước/tổ chức không có tư cách pháp nhân.'),
+  q('m4', 19, '“Quy phạm cấm đoán” là quy phạm thế nào?', [
+    'A. Là loại quy phạm đặt ra một việc cụ thể và buộc các chủ thể khi tham gia vào quan hệ pháp luật phải làm việc đó',
+    'B. Là loại quy phạm đặt ra một việc cụ thể và cấm các chủ thể khi tham gia vào quan hệ pháp luật làm việc đó',
+    'C. Là loại quy phạm đặt ra một việc cụ thể và cho phép các chủ thể khi tham gia vào quan hệ pháp luật có quyền lựa chọn làm hoặc không làm việc đó',
+    'D. Cả ba nhận định trên đều sai'
+  ], 'B', 'Cấm thực hiện hành vi nhất định (gắn với hình thức tuân thủ pháp luật).'),
+  q('m4', 20, 'Áp dụng pháp luật:', [
+    'A. Là hình thức thực hiện pháp luật của các cơ quan nhà nước, nhà chức trách có thẩm quyền hoặc tổ chức xã hội được nhà nước trao quyền',
+    'B. Là hình thức thực hiện pháp luật, trong đó các chủ thể pháp luật tiến hành những hoạt động mà pháp luật cho phép',
+    'C. Là hình thức thực hiện pháp luật, trong đó các chủ thể pháp luật kiềm chế không tiến hành các hoạt động mà pháp luật cấm',
+    'D. Là hình thức thực hiện pháp luật, trong đó các chủ thể pháp luật tiến hành các hoạt động mà pháp luật buộc phải làm'
+  ], 'A', 'Hoạt động mang tính quyền lực nhà nước, ban hành quyết định cá biệt áp dụng cho chủ thể cụ thể.'),
+
+  /* ===================== MODULE 5: 14 CÂU ===================== */
+  q('m5', 1, 'Đâu không phải là ví dụ về ý thức pháp luật?', [
+    'A. Quan điểm của anh A là chủ cửa hàng tạp hoá về việc pháp luật nên cho phép những hộ kinh doanh nhỏ lẻ như nhà anh được bày bán hàng hoá ra vỉa hè ngay trước cửa nhà mình',
+    'B. Đại biểu quốc hội B cho rằng các biện pháp bảo vệ trẻ em cần được quy định ở mức độ cao hơn và sớm hơn',
+    'C. Tư tưởng Hồ Chí Minh về văn hoá',
+    'D. Quan điểm của học thuyết Mác-xít về nguồn gốc nhà nước'
+  ], 'C', 'Ý thức PL hướng tới đối tượng là pháp luật/nhà nước - pháp quyền. "Tư tưởng Hồ Chí Minh về văn hóa" thuộc phạm trù ý thức văn hóa, không phải ý thức PL.'),
+  q('m5', 2, 'Khẳng định sau Đúng hay Sai? "Ý thức của pháp luật được cấu thành từ Ý thức pháp luật thông thường, ý thức pháp luật có tính lý luận khoa học và ý thức pháp luật nghề nghiệp"', [
+    'A. Sai',
+    'B. Đúng'
+  ], 'A', 'Theo cấu trúc nội tại, ý thức PL được cấu thành từ 2 bộ phận: tâm lý pháp luật và hệ tư tưởng pháp luật. Còn "thông thường / lý luận khoa học / nghề nghiệp" là cách phân loại theo mức độ/cấp độ nhận thức!'),
+  q('m5', 3, 'Khẳng định sau Đúng hay Sai? "Ý thức pháp luật là một trong số những yếu tố cấu thành cơ bản của văn hoá pháp luật".', [
+    'A. Đúng',
+    'B. Sai'
+  ], 'A', 'Văn hóa pháp luật bao gồm ý thức pháp luật, hệ thống pháp luật, trình độ thực thi và hành vi xử sự hợp pháp trong đời sống.'),
+  q('m5', 4, 'Khẳng định sau Đúng hay Sai? "Chủ thể không hành động thì không thể bị coi là vi phạm pháp luật".', [
+    'A. Đúng',
+    'B. Sai'
+  ], 'B', 'Hành vi VPPL biểu hiện dưới dạng hành động hoặc không hành động (ví dụ: không cứu giúp người đang nguy hiểm đến tính mạng, trốn đóng bảo hiểm/không kê khai nộp thuế).'),
+  q('m5', 5, 'Khẳng định sau Đúng hay Sai? "Khi thực hiện hành vi, không biết trước hành vi của mình là nguy hiểm cho xã hội thì không bị coi là có lỗi và không phải chịu trách nhiệm pháp lý".', [
+    'A. Sai',
+    'B. Đúng'
+  ], 'A', 'Sai vì trường hợp lỗi vô ý do cẩu thả: chủ thể không thấy trước hậu quả nguy hiểm nhưng phải thấy trước và có thể thấy trước → vẫn có lỗi và chịu TNPL!'),
+  q('m5', 6, 'Trường hợp nào không phải là một hình thức trách nhiệm pháp lý?', [
+    'A. Tạm đình chỉ hoạt động đối với quán karaoke HH do vi phạm quy định về phòng cháy chữa cháy',
+    'B. Trục xuất anh J là người nước ngoài do anh J đã phạm tội trên lãnh thổ Việt Nam',
+    'C. Cưỡng chế thu hồi đất của gia đình anh X để xây dựng kho tàng của lực lượng vũ trang nhân dân',
+    'D. Cảnh cáo anh Y (15 tuổi) do điều khiển xe máy (xe môtô)'
+  ], 'C', 'Thu hồi đất vì mục đích quốc phòng - an ninh là biện pháp quản lý hành chính không xuất phát từ hành vi vi phạm pháp luật của gia đình anh X, nên không phải trách nhiệm pháp lý.'),
+  q('m5', 7, 'Khẳng định sau Đúng hay Sai? "Toà án là cơ quan có thẩm quyền áp dụng các loại trách nhiệm pháp lý hình sự và trách nhiệm pháp lý hành chính"', [
+    'A. Đúng',
+    'B. Sai'
+  ], 'B', 'Tòa án áp dụng TNPL hình sự (và dân sự); còn TNPL hành chính chủ yếu do các cơ quan hành chính nhà nước và người có thẩm quyền (Chủ tịch UBND, Công an, Thanh tra...) áp dụng.'),
+  q('m5', 8, 'Khẳng định sau đúng hay sai? "Pháp luật có thể tác động tiêu cực đến ý thức pháp luật"', [
+    'A. Sai',
+    'B. Đúng'
+  ], 'B', 'Nếu pháp luật chồng chéo, thiếu minh bạch, bất công hoặc thực thi tùy tiện sẽ làm xói mòn lòng tin và hình thành ý thức pháp luật tiêu cực (coi thường, lách luật).'),
+  q('m5', 9, 'Đâu là khẳng định không đúng?', [
+    'A. Trong một nhà nước dân chủ, chất lượng xây dựng pháp luật phụ thuộc vào ý thức pháp luật của những nhà làm luật và của người dân',
+    'B. Ý thức pháp luật có tính giai cấp',
+    'C. Tâm lý pháp luật là bộ phận mang tính bền vững, bảo thủ hơn so với tư tưởng pháp luật',
+    'D. Ý thức pháp luật sẽ quyết định các yếu tố của tồn tại xã hội'
+  ], 'D', 'Trái với quy luật duy vật lịch sử: tồn tại xã hội quyết định ý thức xã hội (ý thức pháp luật), ý thức PL chỉ có tính độc lập tương đối và tác động ngược trở lại.'),
+  q('m5', 10, 'Khẳng định sau Đúng hay Sai? "Mọi hành vi trái pháp luật đều là hành vi vi phạm pháp luật".', [
+    'A. Sai',
+    'B. Đúng'
+  ], 'A', 'Muốn là VPPL phải hội đủ 4 dấu hiệu: hành vi xác định + trái PL + có lỗi + chủ thể có năng lực TNPL. Người tâm thần hay trẻ dưới độ tuổi luật định làm hành vi trái PL thì không bị coi là VPPL.'),
+  q('m5', 11, 'Đâu là khẳng định đúng?', [
+    'A. Anh N do phòng vệ chính đáng trong quá trình chống trả đánh chết người tấn công mình là vi phạm pháp luật hình sự',
+    'B. Anh C bị mất năng lực hành vi dân sự lái xe máy đâm bị thương người đi đường là vi phạm hành chính',
+    'C. Anh B là cán bộ của Sở Tư pháp Hà Nội thường xuyên đi làm muộn là vi phạm hành chính',
+    'D. Anh A chậm trả tiền mua nhà trả góp theo hợp đồng là vi phạm pháp luật dân sự'
+  ], 'D', 'Phòng vệ chính đáng (A) được loại trừ TNHS; người mất NLHVDS (B) không đủ năng lực TNPL; đi làm muộn (C) là vi phạm kỷ luật; chậm trả tiền hợp đồng mua nhà (D) là vi phạm dân sự.'),
+  q('m5', 12, 'Một hành vi vi phạm pháp luật không thể đồng thời cùng bị truy cứu các loại trách nhiệm pháp lý nào?', [
+    'A. Trách nhiệm pháp lý kỷ luật và dân sự',
+    'B. Trách nhiệm pháp lý hình sự và dân sự',
+    'C. Trách nhiệm pháp lý hành chính và hình sự',
+    'D. Trách nhiệm pháp lý hình sự, dân sự và kỷ luật'
+  ], 'C', 'Theo nguyên tắc không trừng phạt hai lần cho cùng một hành vi công quyền (non bis in idem), hành vi đã xử lý hình sự thì không xử phạt hành chính và ngược lại. Tuy nhiên có thể kết hợp với dân sự (bồi thường) và kỷ luật.'),
+  q('m5', 13, 'Anh A là công chức của Uỷ ban nhân dân huyện. Anh A đã nhận hối lộ để chạy biên chế cho con gái của anh C vào làm trong cơ quan của mình. Anh A đã vi phạm pháp luật loại gì?', [
+    'A. Vi phạm pháp luật hành chính',
+    'B. Vi phạm pháp luật dân sự',
+    'C. Vi phạm pháp luật hình sự'
+  ], 'C', 'Hành vi nhận hối lộ cấu thành Tội nhận hối lộ theo Điều 354 BLHS 2015 (sửa đổi 2017) — là vi phạm PL hình sự.'),
+  q('m5', 14, 'Trong những yếu tố sau đây của cấu thành vi phạm pháp luật, yếu tố nào là bắt buộc phải có để xác định đó là vi phạm pháp luật?', [
+    'A. Hậu quả do hành vi vi phạm pháp luật gây ra',
+    'B. Hành vi vi phạm pháp luật',
+    'C. Động cơ thúc đẩy chủ thể thực hiện hành vi vi phạm pháp luật'
+  ], 'B', 'Hành vi khách quan luôn bắt buộc ở mọi VPPL (có VPPL cấu thành hình thức chưa cần hậu quả thực tế, và không phải VPPL nào cũng đòi hỏi động cơ).'),
+
+  /* ===================== MODULE 6: 38 CÂU ===================== */
+  q('m6', 1, 'Trong các nhận định dưới đây, nhận định nào là SAI:', [
+    'A. Người nước ngoài cư trú ở Việt Nam được bảo hộ tính mạng, tài sản và các quyền, lợi ích chính đáng theo pháp luật Việt Nam',
+    'B. Người nước ngoài cư trú ở Việt Nam phải nộp thuế',
+    'C. Người nước ngoài cư trú ở Việt Nam không phải nộp thuế',
+    'D. Người nước ngoài cư trú ở Việt Nam phải tuân theo Hiến pháp và pháp luật Việt Nam'
+  ], 'C', 'Người nước ngoài cư trú ở VN nếu phát sinh thu nhập, tiêu dùng chịu thuế thì vẫn phải thực hiện nghĩa vụ thuế theo pháp luật VN (Điều 47, 48 HP 2013).'),
+  q('m6', 2, 'A nói lỗi là dấu hiệu bắt buộc của mọi tội phạm. B nói có những trường hợp là tội phạm không nhất thiết có lỗi. Ai đúng?', [
+    'A. A đúng',
+    'B. B đúng'
+  ], 'A', 'Theo Điều 8 BLHS 2015, tội phạm phải là hành vi nguy hiểm cho xã hội được thực hiện có lỗi (cố ý hoặc vô ý). Không có lỗi thì không phải tội phạm.'),
+  q('m6', 3, 'X nói người bị buộc tội được coi là không có tội cho đến khi được chứng minh theo trình tự, thủ tục do Bộ luật tố tụng hình sự quy định và có bản án kết tội của Tòa án đã có hiệu lực pháp luật. M nói người bị buộc tội được coi là có tội ngay sau khi thực hiện hành vi phạm tội bị bắt quả tang. Ai đúng?', [
+    'A. M đúng',
+    'B. X đúng'
+  ], 'B', 'Nguyên tắc suy đoán vô tội được hiến định tại Khoản 1 Điều 31 HP 2013 và Điều 13 BLTTHS 2015.'),
+  q('m6', 4, 'M nói phạt tiền vừa là hình phạt chính vừa là hình phạt bổ sung. X nói phạt tiền chỉ là hình phạt chính. Ai đúng?', [
+    'A. X đúng',
+    'B. M đúng'
+  ], 'B', 'Điều 32 BLHS 2015 quy định đối với cá nhân, phạt tiền (và trục xuất) có thể là hình phạt chính, hoặc hình phạt bổ sung khi không được áp dụng là hình phạt chính.'),
+  q('m6', 5, 'A mới chuyển đến căn biệt thự mới to đẹp, thường xuyên mời bạn bè đến tổ chức tiệc tùng, hát hò nhảy múa thâu đêm rất ầm ĩ. Hàng xóm bất bình, đề nghị chấm dứt nhưng A mặc kệ. Đáp án ĐÚNG:', [
+    'A. Đề nghị của hàng xóm là đúng vì mặc dù A có quyền sở hữu căn biệt thự nhưng chủ sở hữu không được gây thiệt hại hoặc làm ảnh hưởng đến quyền, lợi ích hợp pháp của người khác',
+    'B. Đề nghị của hàng xóm là sai vì A có toàn quyền sở hữu căn biệt thự và có thể làm bất kỳ điều gì mình muốn để hưởng thụ lợi ích từ chính tài sản của mình',
+    'C. Đề nghị của hàng xóm là đúng vì hàng xóm cũng có quyền sử dụng nhất định đối với căn biệt thự của A',
+    'D. Đề nghị của hàng xóm là sai vì hàng xóm không có quyền can thiệp vào đời sống riêng tư của A'
+  ], 'A', 'Theo Điều 160 & Điều 172 BLDS 2015, chủ sở hữu khi thực hiện quyền sở hữu không được gây thiệt hại hoặc làm ảnh hưởng đến lợi ích quốc gia, dân tộc, lợi ích công cộng, quyền và lợi ích hợp pháp của người khác.'),
+  q('m6', 6, 'X nói phòng vệ chính đáng vẫn là tội phạm. Y nói phòng vệ chính đáng không phải là tội phạm. Ai đúng?', [
+    'A. X đúng',
+    'B. Y đúng'
+  ], 'B', 'Điều 22 BLHS 2015 quy định phòng vệ chính đáng không phải là tội phạm (chỉ vượt quá giới hạn phòng vệ chính đáng mới chịu TNHS).'),
+  q('m6', 7, 'Bộ trưởng Bộ A ban hành quy định, theo đó mỗi cá nhân chỉ được sở hữu một xe gắn máy. Đáp án ĐÚNG:', [
+    'A. Quy định của Bộ trưởng Bộ A là phù hợp với hiến pháp',
+    'B. Quy định của Bộ trưởng Bộ A là không phù hợp với hiến pháp'
+  ], 'B', 'Xâm phạm quyền sở hữu tài sản hợp pháp (Đ32 HP 2013). Theo K2 Đ14 HP 2013, quyền con người/công dân chỉ có thể bị hạn chế theo quy định của luật trong trường hợp cần thiết — Bộ trưởng không có thẩm quyền hạn chế bằng Thông tư.'),
+  q('m6', 8, 'Trong các nhận định dưới đây, nhận định nào là ĐÚNG NHẤT:', [
+    'A. Luật hiến pháp là tổng thể các quy phạm điều chỉnh về Quốc hội',
+    'B. Luật hiến pháp là tổng thể các quy phạm điều chỉnh về tổ chức quyền lực nhà nước, nghĩa vụ công dân',
+    'C. Luật hiến pháp là tổng thể các quy phạm điều chỉnh về tổ chức quyền lực nhà nước',
+    'D. Luật hiến pháp là tổng thể các quy phạm điều chỉnh về tổ chức quyền lực nhà nước, quyền con người, quyền và nghĩa vụ của công dân'
+  ], 'D', 'Phạm vi điều chỉnh đầy đủ và cốt lõi nhất của ngành Luật Hiến pháp.'),
+  q('m6', 9, 'Nhận định nào sau đây là ĐÚNG:', [
+    'A. Phương pháp điều chỉnh của luật tố tụng dân sự là phương pháp mệnh lệnh kết hợp với phương pháp phối hợp-chế ước',
+    'B. Phương pháp điều chỉnh của luật tố tụng dân sự là phương pháp mệnh lệnh kết hợp với phương pháp cấm đoán',
+    'C. Phương pháp điều chỉnh của luật tố tụng dân sự là phương pháp mệnh lệnh kết hợp với phương pháp trao quyền',
+    'D. Phương pháp điều chỉnh của luật tố tụng dân sự là phương pháp mệnh lệnh kết hợp với phương pháp tôn trọng quyền tự định đoạt của các đương sự'
+  ], 'D', 'Tòa án giữ quyền uy tư pháp (mệnh lệnh) nhưng các đương sự có quyền quyết định khởi kiện, rút đơn, hòa giải (tự định đoạt).'),
+  q('m6', 10, 'C nói tội phạm phải là hành vi nguy hiểm cho xã hội, ý nghĩ, tư tưởng mà chưa biểu lộ ra bằng hành vi thì không phải là tội phạm. D phản đối nói rằng trường hợp không hành động thì không phải là hành vi như trốn thuế, không cứu người trong trường hợp người đó nguy hiểm đến tính mạng nhưng vẫn là tội phạm. Ai đúng?', [
+    'A. D đúng',
+    'B. C đúng'
+  ], 'B', 'Về mặt pháp lý, "không hành động" (khi có nghĩa vụ phải hành động) VẪN LÀ một hình thức biểu hiện của hành vi khách quan. Ý nghĩ chưa biểu lộ ra ngoài không thể cấu thành tội phạm.'),
+  q('m6', 11, 'T nói cải tạo không giam giữ được áp dụng từ 6 tháng đến 3 năm. M nói cải tạo không giam giữ được áp dụng từ 3 tháng đến 6 tháng. Ai đúng?', [
+    'A. M đúng',
+    'B. T đúng'
+  ], 'B', 'Điều 36 BLHS 2015: Cải tạo không giam giữ áp dụng từ 06 tháng đến 03 năm đối với người phạm tội ít nghiêm trọng, nghiêm trọng.'),
+  q('m6', 12, 'X nói thủ tục tố tụng giải quyết vụ án hình sự gồm có khởi tố, điều tra, truy tố và xét xử. Y nói thủ tục tố tụng giải quyết vụ án hình sự gồm có khởi tố, điều tra, truy tố, xét xử và thi hành án. Ai đúng?', [
+    'A. X đúng',
+    'B. Y đúng'
+  ], 'B', 'Theo khung BLTTHS 2015 và đáp án môn học VNU-UL, trình tự tố tụng gồm 5 giai đoạn từ khởi tố → điều tra → truy tố → xét xử → thi hành án (đưa bản án có hiệu lực ra thi hành).'),
+  q('m6', 13, 'Trong các nhận định dưới đây, nhận định nào là ĐÚNG NHẤT:', [
+    'A. Luật dân sự điều chỉnh các quan hệ tài sản giữa các cá nhân, pháp nhân',
+    'B. Luật dân sự điều chỉnh các quan hệ nhân thân và quan hệ tài sản giữa các chủ thể bình đẳng với nhau về địa vị pháp lý',
+    'C. Luật dân sự điều chỉnh quan hệ giữa các cá nhân với nhau liên quan đến quyền lợi tư',
+    'D. Luật dân sự điều chỉnh các quan hệ giữa Nhà nước và công dân liên quan đến quyền lợi công'
+  ], 'B', 'Đúng nguyên văn Điều 1 BLDS 2015 về phạm vi điều chỉnh.'),
+  q('m6', 14, 'Trong các nhận định dưới đây, nhận định nào là ĐÚNG:', [
+    'A. Cá nhân, cơ quan, tổ chức nếu không đồng ý với quyết định hành chính, hành vi hành chính thì có quyền khởi kiện vụ án hành chính ra Tòa án, bắt buộc phải khiếu nại đến cơ quan có thẩm quyền giải quyết khiếu nại lần đầu rồi mới có quyền khởi kiện ra Tòa án',
+    'B. Cá nhân, cơ quan, tổ chức nếu không đồng ý với quyết định hành chính, hành vi hành chính thì có quyền khởi kiện vụ án hành chính ra Tòa án, không cần phải khiếu nại đến cơ quan có thẩm quyền giải quyết khiếu nại lần đầu rồi mới có quyền khởi kiện ra Tòa án'
+  ], 'B', 'Theo Điều 115 Luật TTHC 2015, người dân có quyền lựa chọn khởi kiện trực tiếp ra Tòa án hành chính mà không bắt buộc phải qua bước khiếu nại hành chính lần đầu.'),
+  q('m6', 15, 'Anh P điều khiển xe máy tham gia giao thông không đội mũ bảo hiểm và bị cảnh sát giao thông xử phạt hành chính. Không đồng ý với quyết định xử phạt, anh muốn đi khiếu nại nhưng chưa hiểu rõ liệu nếu đi khiếu nại lần đầu mà không được giải quyết theo mong muốn thì liệu anh có tiếp tục khiếu nại nữa hay không. Đáp án ĐÚNG:', [
+    'A. Trường hợp cá nhân, cơ quan, tổ chức lựa chọn việc khiếu nại tại cơ quan hành chính thì khi hết thời hạn giải quyết theo quy định của pháp luật mà khiếu nại không được giải quyết hoặc đã được giải quyết nhưng họ không đồng ý với việc giải quyết khiếu nại lần đầu (hoặc lần hai) thì họ không có quyền khởi kiện vụ án hành chính tại Tòa án',
+    'B. Trường hợp cá nhân, cơ quan, tổ chức lựa chọn việc khiếu nại tại cơ quan hành chính thì khi hết thời hạn giải quyết theo quy định của pháp luật mà khiếu nại không được giải quyết hoặc đã được giải quyết nhưng họ không đồng ý với việc giải quyết khiếu nại lần đầu (hoặc lần hai) thì họ vẫn có quyền khởi kiện vụ án hành chính tại Tòa án'
+  ], 'B', 'Điều 115, 116 Luật TTHC 2015 đảm bảo quyền tiếp cận công lý tại Tòa án sau khi đã chọn con đường khiếu nại hành chính nhưng hết hạn hoặc không đồng ý với kết quả.'),
+  q('m6', 16, 'A nói: Người đủ 14 tuổi có thể phải chịu trách nhiệm hình sự về tội giết người. B nói: Người đủ 14 tuổi chưa phải chịu trách nhiệm hình sự về tội giết người. Ai đúng?', [
+    'A. B đúng',
+    'B. A đúng'
+  ], 'B', 'Khoản 2 Điều 12 BLHS 2015: người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu TNHS về tội phạm rất nghiêm trọng, đặc biệt nghiêm trọng theo danh mục luật định, trong đó có Điều 123 (Tội giết người).'),
+  q('m6', 17, 'A nói: Người nước ngoài phạm tội ở nước ngoài có thể phải chịu Trách nhiệm hình sự theo quy định của Bộ luật hình sự Việt Nam. B phản đối: Người nước ngoài phạm tội ở nước ngoài không phải chịu Trách nhiệm hình sự theo quy định của Bộ luật hình sự Việt Nam. Ai đúng?', [
+    'A. B đúng',
+    'B. A đúng'
+  ], 'B', 'Khoản 2 Điều 6 BLHS 2015 quy định người nước ngoài phạm tội ngoài lãnh thổ VN vẫn bị xử lý theo BLHS VN nếu xâm hại quyền, lợi ích hợp pháp của công dân VN, lợi ích của nước CHXHCN VN, hoặc theo điều ước quốc tế mà VN là thành viên.'),
+  q('m6', 18, 'Hoa khôi A và Đại gia B (đã có vợ) ký hợp đồng chu cấp "vợ hai" tổng trị giá 16,5 tỷ đồng trong 7 năm; sau 2 năm B không chu cấp nữa, A kiện ra Tòa. Đáp án ĐÚNG:', [
+    'A. Tòa án không chấp nhận yêu cầu của A vì hợp đồng giữa A và B không có hiệu lực do vừa vi phạm điều cấm của luật vừa trái đạo đức xã hội',
+    'B. Tòa án không chấp nhận yêu cầu của A vì yêu cầu này không thuộc thẩm quyền giải quyết của Tòa án mà thuộc thẩm quyền của cơ quan công an',
+    'C. Tòa án không chấp nhận yêu cầu của A vì yêu cầu này không thuộc thẩm quyền giải quyết của Tòa án mà thuộc thẩm quyền của Ủy ban nhân dân',
+    'D. Tòa án sẽ chấp nhận yêu cầu của A và buộc B phải thực hiện đúng hợp đồng dân sự được ký kết giữa A và B'
+  ], 'A', 'Theo Điều 123 BLDS 2015 và Luật HN&GĐ (cấm người đang có vợ/chồng chung sống như vợ chồng với người khác), giao dịch này vô hiệu tuyệt đối ngay từ đầu.'),
+  q('m6', 19, 'A cho B vay 200 triệu, đến hạn B không trả. Dù A đã đòi vài lần, B vẫn xin khất nợ do đang gặp khó khăn. A bực mình làm đơn tố cáo B gửi cơ quan công an về tội Lạm dụng tín nhiệm chiếm đoạt tài sản. Đáp án ĐÚNG:', [
+    'A. A làm đơn tố cáo B gửi đến cơ quan công an yêu cầu xử lý hình sự đối với B là sai vì quan hệ nợ giữa A và B là quan hệ pháp luật hành chính, A phải yêu cầu Ủy ban nhân dân giải quyết',
+    'B. A làm đơn tố cáo B gửi đến cơ quan công an yêu cầu xử lý hình sự đối với B là đúng vì hành vi của B thỏa mãn dấu hiệu của Tội lạm dụng tín nhiệm chiếm đoạt tài sản',
+    'C. A làm đơn tố cáo B gửi đến cơ quan công an yêu cầu xử lý hình sự đối với B là sai vì quan hệ vay nợ giữa A và B là quan hệ dân sự, thuộc đối tượng điều chỉnh của luật dân sự và hành vi của B chưa thỏa mãn dấu hiệu của Tội lạm dụng tín nhiệm chiếm đoạt tài sản',
+    'D. A làm đơn tố cáo B gửi đến cơ quan công an yêu cầu xử lý hình sự đối với B là sai vì Viện kiểm sát nhân dân mới có thẩm quyền giải quyết việc này'
+  ], 'C', 'Thiếu yếu tố gian dối, bỏ trốn hay cố ý dùng tài sản vào mục đích bất hợp pháp dẫn đến mất khả năng trả nợ (Đ175 BLHS). Đây là tranh chấp dân sự, A phải khởi kiện ra Tòa án.'),
+  q('m6', 20, 'Nhận định nào sau đây là ĐÚNG:', [
+    'A. Luật tố tụng dân sự điều chỉnh các quan hệ phát sinh trong quá trình xử lý hành vi vi phạm pháp luật dân sự',
+    'B. Luật tố tụng dân sự điều chỉnh các quan hệ có tính chất dân sự giữa các cá nhân phát sinh trong quá trình giải quyết các vụ việc dân sự tại Tòa án và thi hành án dân sự',
+    'C. Luật tố tụng dân sự điều chỉnh quan hệ giữa các cơ quan nhà nước trong quá trình giải quyết các vụ việc dân sự tại Tòa án và thi hành án dân sự',
+    'D. Luật tố tụng dân sự điều chỉnh các quan hệ phát sinh trong quá trình giải quyết các vụ việc dân sự tại Tòa án và thi hành án dân sự'
+  ], 'D', 'Bao hàm đầy đủ các quan hệ giữa Tòa án, VKS, cơ quan THA, đương sự và người tham gia tố tụng trong toàn bộ quá trình giải quyết vụ việc dân sự và THADS.'),
+  q('m6', 21, 'M nói tội phạm thực hiện dưới dạng đồng phạm thường ít nguy hiểm cho xã hội hơn tội đơn lẻ. X nói ngược lại tội phạm thực hiện dưới dạng đồng phạm bao giờ cũng nguy hiểm cho xã hội hơn tội đơn lẻ. Ai đúng?', [
+    'A. M đúng',
+    'B. X đúng'
+  ], 'B', '[Đáp án hệ thống VNU-UL: X đúng] Đồng phạm (2 người trở lên cố ý cùng thực hiện 1 tội phạm — Đ17 BLHS) có sự liên kết, phân công, hỗ trợ lẫn nhau nên trong cùng loại tội luôn có mức độ nguy hiểm cho xã hội cao hơn tội đơn lẻ.'),
+  q('m6', 22, 'E nói tội phạm chỉ được quy định trong Bộ luật hình sự. M nói trong án lệ nếu có quy định về tội phạm mới thì vẫn phải áp dụng án lệ đó. Ai đúng?', [
+    'A. M đúng',
+    'B. E đúng'
+  ], 'B', 'Điều 2 BLHS 2015 quy định nguyên tắc pháp chế hình sự: chỉ người nào phạm một tội đã được BLHS quy định mới phải chịu TNHS. Không áp dụng án lệ để sáng tạo tội phạm mới.'),
+  q('m6', 23, 'Trong các nhận định dưới đây, nhận định nào là ĐÚNG:', [
+    'A. Khi nhận được quyết định hành chính mà mình cho rằng sai trái, xâm phạm quyền lợi của mình, cá nhân, tổ chức chỉ có quyền khiếu nại hành chính mà không có quyền khởi kiện hành chính',
+    'B. Khi nhận được quyết định hành chính mà mình cho rằng sai trái, xâm phạm quyền lợi của mình, cá nhân, tổ chức có quyền khiếu nại và khởi kiện hành chính',
+    'C. Khi nhận được quyết định hành chính mà mình cho rằng sai trái, xâm phạm quyền lợi của mình, chỉ cá nhân có quyền khởi kiện hành chính',
+    'D. Khi nhận được quyết định hành chính mà mình cho rằng sai trái, xâm phạm quyền lợi của mình, cá nhân, tổ chức không có quyền khởi kiện hành chính'
+  ], 'B', 'Quyền khiếu nại và khởi kiện vụ án hành chính được ghi nhận cho cả cá nhân và tổ chức tại Luật Khiếu nại và Luật TTHC 2015.'),
+  q('m6', 24, 'X nói tù có thời hạn với người phạm tội có mức tối thiểu là 3 tháng và tối đa là 20 năm. Y nói tù có thời hạn với người phạm tội có mức tối thiểu là 6 tháng và tối đa là 30 năm. Ai đúng?', [
+    'A. Y đúng',
+    'B. X đúng'
+  ], 'B', 'Điều 38 BLHS 2015: Tù có thời hạn đối với 1 tội tối thiểu 3 tháng, tối đa 20 năm. (Mức tối đa 30 năm chỉ áp dụng khi tổng hợp hình phạt của nhiều tội phạm).'),
+  q('m6', 25, 'A nói nguồn của luật hình sự chỉ có duy nhất Bộ luật hình sự. B phản đối nói rằng nguồn của luật hình sự có nhiều loại nguồn khác bao gồm điều ước quốc tế, tập quán, án lệ. Ai đúng?', [
+    'A. B đúng',
+    'B. A đúng'
+  ], 'B', 'Tại Việt Nam, tội phạm và hình phạt chỉ do Bộ luật Hình sự quy định (Điều 2 BLHS 2015); không dùng tập quán hay án lệ làm nguồn định tội.'),
+  q('m6', 26, 'T nói người thực hiện hành vi nguy hiểm cho xã hội trong khi đang mắc bệnh tâm thần hoặc một bệnh khác làm mất khả năng nhận thức hoặc khả năng điều khiển hành vi của mình, thì không phải chịu trách nhiệm hình sự. H nói vẫn phải chịu trách nhiệm hình sự. Ai đúng?', [
+    'A. T đúng',
+    'B. H đúng'
+  ], 'A', 'Điều 21 BLHS 2015 (Tình trạng không có năng lực trách nhiệm hình sự) — họ không có lỗi vì mất hoàn toàn khả năng nhận thức/điều khiển hành vi.'),
+  q('m6', 27, 'Ông A chết để lại di sản là một ngôi nhà 3 tầng trên diện tích 200 m2. B là con trai trưởng đang quản lý, không muốn chia cho C và D. C và D khởi kiện B ra Tòa yêu cầu chia di sản thừa kế. Tòa án thụ lý và tiến hành hòa giải, B, C, D hòa giải được với nhau. Đáp án ĐÚNG:', [
+    'A. Tòa án sẽ không phải đưa vụ án ra xét xử vì đây là việc dân sự chứ không phải vụ án dân sự',
+    'B. Tòa án sẽ không đưa vụ án ra xét xử mà sẽ công nhận sự thỏa thuận của B, C, D vì các đương sự trong tố tụng dân sự có quyền tự định đoạt đối với quyền, lợi ích của mình',
+    'C. Tòa án vẫn phải đưa vụ án ra xét xử vì một khi C, D đã khởi kiện B yêu cầu chia thừa kế thì họ không thể thỏa thuận được nữa',
+    'D. Tòa án vẫn phải đưa vụ án ra xét xử vì các giai đoạn tố tụng dân sự bao gồm cả xét xử sơ thẩm'
+  ], 'B', 'Điều 5 và Điều 212 BLTTDS 2015 quy định Tòa án ra quyết định công nhận sự thỏa thuận của các đương sự (có hiệu lực ngay, không cần mở phiên tòa xét xử).'),
+  q('m6', 28, 'N nói tù chung thân không áp dụng đối với người dưới 18 tuổi phạm tội. M nói tù chung thân không áp dụng đối với người dưới 16 tuổi. Ai đúng?', [
+    'A. M đúng',
+    'B. N đúng'
+  ], 'B', 'Điều 39 & Điều 101 BLHS 2015 cấm áp dụng hình phạt tù chung thân hoặc tử hình đối với người dưới 18 tuổi phạm tội (mức cao nhất với 16–18 tuổi là 18 năm tù, 14–16 tuổi là 12 năm tù).'),
+  q('m6', 29, 'A nói người tự ý nửa chừng chấm dứt việc phạm tội không được miễn trách nhiệm hình sự về tội định phạm. B nói người tự ý nửa chừng chấm dứt việc phạm tội được miễn trách nhiệm hình sự về tội định phạm. Ai đúng?', [
+    'A. A đúng',
+    'B. B đúng'
+  ], 'B', 'Điều 16 BLHS 2015: được miễn TNHS về tội định phạm; chỉ chịu TNHS về tội khác nếu hành vi thực tế đã cấu thành đủ yếu tố của tội độc lập khác.'),
+  q('m6', 30, 'B nói: Tính trái pháp luật hình sự của tội phạm không phải là đặc điểm cơ bản và quan trọng nhất của tội phạm. C nói: Tính trái pháp luật hình sự của tội phạm là đặc điểm cơ bản và quan trọng nhất của tội phạm. Ai đúng?', [
+    'A. C đúng',
+    'B. B đúng'
+  ], 'B', 'Đặc điểm cơ bản, quan trọng nhất (quyết định nội dung) của tội phạm là tính nguy hiểm cho xã hội; tính trái PL hình sự chỉ là hệ quả pháp lý hình thức của nó.'),
+  q('m6', 31, 'Trong các nhận định dưới đây, nhận định nào là SAI:', [
+    'A. Quyền con người cũng là quyền công dân',
+    'B. Quyền công dân không tách rời nghĩa vụ công dân',
+    'C. Mọi người có nghĩa vụ tôn trọng quyền của người khác',
+    'D. Công dân có trách nhiệm thực hiện nghĩa vụ đối với Nhà nước và xã hội'
+  ], 'A', 'Hai khái niệm không đồng nhất: quyền con người thuộc về mọi cá nhân không phân biệt quốc tịch; quyền công dân gắn liền với quốc tịch của một nhà nước cụ thể.'),
+  q('m6', 32, 'Trong các nhận định dưới đây, nhận định nào là ĐÚNG:', [
+    'A. Toà án nhân dân là cơ quan hành chính nhà nước',
+    'B. Quốc hội là cơ quan hành chính nhà nước',
+    'C. Chính phủ là cơ quan hành chính nhà nước',
+    'D. Tập đoàn Điện lực Việt Nam là cơ quan hành chính nhà nước'
+  ], 'C', 'Chính phủ là cơ quan hành chính nhà nước cao nhất (Đ94 HP 2013). TAND là cơ quan xét xử, QH là cơ quan lập pháp, EVN là doanh nghiệp nhà nước.'),
+  q('m6', 33, 'Trong các nhận định dưới đây, nhận định nào là ĐÚNG NHẤT:', [
+    'A. Phương pháp điều chỉnh của luật dân sự là phương pháp thỏa thuận kết hợp với cấm đoán',
+    'B. Phương pháp điều chỉnh của luật dân sự là phương pháp tự định đoạt, tự do ý chí, tự chịu trách nhiệm, và các chủ thể được làm tất cả những gì luật không cấm',
+    'C. Phương pháp điều chỉnh của luật dân sự là phương pháp thỏa thuận kết hợp với trao quyền',
+    'D. Phương pháp điều chỉnh của luật dân sự là phương pháp thỏa thuận kết hợp với phương pháp mệnh lệnh'
+  ], 'B', 'Thể hiện đúng nguyên tắc cơ bản tại Điều 3 BLDS 2015: bình đẳng, tự do, tự nguyện cam kết thỏa thuận, tự chịu trách nhiệm, không vi phạm điều cấm của luật và không trái đạo đức xã hội.'),
+  q('m6', 34, 'A nói pháp nhân thương mại chịu trách nhiệm hình sự thì cá nhân sẽ không phải chịu trách nhiệm. M nói pháp nhân thương mại chịu trách nhiệm hình sự không loại trừ trách nhiệm hình sự của cá nhân. Ai đúng?', [
+    'A. M đúng',
+    'B. A đúng'
+  ], 'A', 'Khoản 2 Điều 75 BLHS 2015 (sửa đổi 2017): việc pháp nhân thương mại chịu TNHS không loại trừ TNHS của cá nhân phạm tội liên quan.'),
+  q('m6', 35, 'Trong các nhận định dưới đây, nhận định nào là ĐÚNG:', [
+    'A. Hiến pháp không phải là nguồn của luật hành chính',
+    'B. Quyết định xử phạt vi phạm hành chính là nguồn của luật hành chính',
+    'C. Các điều ước quốc tế không phải là nguồn của luật hành chính',
+    'D. Hiến pháp là nguồn của luật hành chính'
+  ], 'D', 'Hiến pháp là luật gốc, nguồn pháp lý tối cao của toàn bộ hệ thống các ngành luật Việt Nam, bao gồm Luật Hành chính. (QĐ xử phạt là văn bản áp dụng PL cá biệt, không phải nguồn).'),
+  q('m6', 36, 'M nói người bị buộc tội có quyền nhưng không buộc phải chứng minh là mình vô tội. N nói người bị buộc tội có nghĩa vụ phải chứng minh là mình vô tội. Ai đúng?', [
+    'A. M đúng',
+    'B. N đúng'
+  ], 'A', 'Điều 15 BLTTHS 2015: trách nhiệm chứng minh tội phạm thuộc về cơ quan có thẩm quyền tiến hành tố tụng; người bị buộc tội không có nghĩa vụ chứng minh mình vô tội.'),
+  q('m6', 37, 'Trong các nhận định dưới đây, nhận định nào là ĐÚNG NHẤT:', [
+    'A. Nguồn của Luật hiến pháp là Hiến pháp, Các đạo luật về tổ chức bộ máy nhà nước, Một số văn bản quy phạm pháp luật khác và có thể là án lệ của toà hiến pháp, tập quán hoàng gia.v.v',
+    'B. Nguồn của Luật Hiến pháp là Hiến pháp',
+    'C. Nguồn của Luật Hiến pháp là tất cả các văn bản quy phạm pháp luật',
+    'D. Nguồn của Luật Hiến pháp là đạo đức, tập quán trong xã hội'
+  ], 'A', 'Nhìn ở góc độ luật học đại cương và so sánh quốc tế (cả hệ thống bất thành văn như Anh lẫn thành văn), nguồn Luật Hiến pháp rất đa dạng ngoài bản Hiến pháp đơn thuần.'),
+  q('m6', 38, 'Trong các nhận định dưới đây, nhận định nào là ĐÚNG:', [
+    'A. Toà hành chính là loại toà đặc biệt chỉ dành cho người làm việc trong cơ quan hành chính',
+    'B. Toà hành chính là loại toà dành cho việc xét xử các vụ án hành chính, trong đó người khởi kiện chỉ có thể là công chức nhà nước',
+    'C. Toà hành chính là loại toà dành cho việc xét xử các vụ án hành chính, trong đó người khởi kiện có thể là cá nhân, tổ chức'
+  ], 'C', 'Bất kỳ cá nhân, cơ quan, tổ chức nào cho rằng quyền và lợi ích hợp pháp của mình bị xâm phạm bởi QĐHC/HVHC đều có quyền khởi kiện ra Tòa hành chính.'),
+
+  /* ===================== MODULE 7: 68 CÂU (GIỮA KỲ) ===================== */
+  q('m7', 1, 'Năng lực hành vi của chủ thể trong QHPL phụ thuộc vào yếu tố nào?', [
+    'A. Độ tuổi, tình trạng sức khoẻ, trình độ nhận thức',
+    'B. Truyền thống văn hoá dân tộc',
+    'C. Pháp luật của từng quốc gia',
+    'D. Hoàn cảnh kinh tế'
+  ], 'A', 'Năng lực hành vi phản ánh khả năng tự nhận thức và điều khiển hành vi thực tế của chủ thể.'),
+  q('m7', 2, '"Năng lực pháp luật" của chủ thể trong QHPL được hiểu như thế nào?', [
+    'A. Khả năng của chủ thể được PL quy định để được tham gia vào QHPL đó',
+    'B. Cả ba nhận định đều sai',
+    'C. Khả năng được PL quy định và bằng chính hành vi của mình để tham gia',
+    'D. Khả năng bằng chính hành vi của mình để tham gia'
+  ], 'A', 'C là năng lực chủ thể đầy đủ; D là năng lực hành vi.'),
+  q('m7', 3, 'Quy phạm "bắt buộc" là quy phạm như thế nào?', [
+    'A. Cho phép lựa chọn làm hoặc không',
+    'B. Cấm làm việc đó',
+    'C. Buộc các chủ thể phải làm việc đó',
+    'D. Cả ba đều sai'
+  ], 'C', 'Tạo nghĩa vụ pháp lý bắt buộc thực hiện bằng hành động tích cực.'),
+  q('m7', 4, 'Chủ thể của quan hệ pháp luật là gì?', [
+    'A. Tổ chức, cá nhân có ít nhất 1 bên là CQNN',
+    'B. Tổ chức, cá nhân có đủ năng lực chủ thể theo quy định PL, tham gia vào QHPL',
+    'C. Bất kỳ người nào',
+    'D. Tất cả tổ chức, cá nhân tham gia QHPL'
+  ], 'B', 'Đòi hỏi bắt buộc phải có đủ năng lực chủ thể theo luật định.'),
+  q('m7', 5, 'Sử dụng pháp luật:', [
+    'A. Tiến hành hoạt động PL cho phép',
+    'B. Tiến hành hoạt động PL buộc phải làm',
+    'C. Hình thức của CQNN/nhà chức trách',
+    'D. Kiềm chế không làm điều PL cấm'
+  ], 'A', 'Chủ thể tự nguyện thực hiện quyền của mình.'),
+  q('m7', 6, '"Năng lực pháp luật" phụ thuộc yếu tố nào?', [
+    'A. Phong tục, tập quán',
+    'B. Trình độ văn hoá',
+    'C. Quan điểm đạo đức',
+    'D. Pháp luật của từng quốc gia'
+  ], 'D', 'Do hệ thống pháp luật từng quốc gia quy định cụ thể.'),
+  q('m7', 7, 'Áp dụng pháp luật:', [
+    'A. Hoạt động PL cho phép',
+    'B. Hoạt động PL buộc phải làm',
+    'C. Kiềm chế không làm điều cấm',
+    'D. Hình thức THPL của CQNN, nhà chức trách có thẩm quyền hoặc tổ chức XH được NN trao quyền'
+  ], 'D', 'Gắn liền với quyền lực nhà nước, ban hành văn bản áp dụng pháp luật cá biệt.'),
+  q('m7', 8, 'Lĩnh vực nào KHÔNG thuộc chức năng xã hội?', [
+    'A. Y tế',
+    'B. Khoa học công nghệ',
+    'C. Môi trường',
+    'D. Mua bán vũ khí'
+  ], 'D', 'Mua bán vũ khí thuộc lĩnh vực quốc phòng - an ninh/đối ngoại, không phải chức năng xã hội.'),
+  q('m7', 9, 'Nhà nước nào KHÔNG phải nhà nước liên bang?', [
+    'A. Đức',
+    'B. Ấn Độ',
+    'C. Pháp',
+    'D. Nga'
+  ], 'C', 'Pháp là nhà nước đơn nhất; Đức, Ấn Độ, Nga đều là nhà nước liên bang.'),
+  q('m7', 10, 'Đặc điểm nào KHÔNG phải của nhà nước đơn nhất?', [
+    'A. ĐVHC-LT không có chủ quyền riêng',
+    'B. Có 1 BMNN thống nhất từ TW xuống ĐP',
+    'C. Nhà nước có hai hệ thống pháp luật',
+    'D. Công dân có một quốc tịch'
+  ], 'C', '"Hai hệ thống pháp luật" (liên bang & tiểu bang) là đặc trưng của nhà nước liên bang.'),
+  q('m7', 11, 'Giám đốc ĐHQGHN do Thủ tướng bổ nhiệm, miễn nhiệm → chịu trách nhiệm trước ai?', [
+    'A. Giám đốc ĐHQGHN do Thủ tướng bổ nhiệm, miễn nhiệm nên phải chịu trách nhiệm trước Thủ tướng Chính phủ',
+    'B. Chỉ chịu TN trước Bộ trưởng Bộ GD&ĐT',
+    'C. Vừa trước Bộ trưởng GD&ĐT vừa trước Thủ tướng',
+    'D. Chỉ trước Chủ tịch UBND TP Hà Nội'
+  ], 'A', 'ĐHQGHN thuộc quyền quản lý trực tiếp của Chính phủ/Thủ tướng (cơ quan cấp trên bổ nhiệm).'),
+  q('m7', 12, 'Phương pháp nào KHÔNG phải phương pháp thực hiện chức năng nhà nước?', [
+    'A. Giáo dục, thuyết phục',
+    'B. Cưỡng chế',
+    'C. Tra tấn',
+    'D. Khen thưởng'
+  ], 'C', 'Tra tấn bị nghiêm cấm theo Hiến pháp, PL và chuẩn mực quyền con người quốc tế.'),
+  q('m7', 13, '⚠️ [LỖI ĐỀ GỐC] Nội dung nào sau đây KHÔNG đúng với chế độ Cộng hoà tổng thống:', [
+    'A. Tổng thống do dân bầu ra, chỉ đứng đầu nhà nước chứ không đứng đầu chính phủ',
+    'B. Nghị viện có thể bỏ phiếu không tín nhiệm Chính phủ, buộc Chính phủ giải tán',
+    'C. Tổng thống có quyền bổ nhiệm thủ tướng Chính phủ nhưng phải được Nghị viện phê chuẩn',
+    'D. Tổng thống không thể giải tán Nghị viện'
+  ], 'D', '⚠️ CẢNH BÁO ĐỀ GỐC BỊ LỖI! Thực tế với Cộng hòa Tổng thống: A sai (TT đứng đầu cả NN & CP), B sai (Nghị viện không thể bỏ phiếu bất tín nhiệm giải tán CP), C sai (không có Thủ tướng riêng), còn D là ý ĐÚNG (lập pháp và hành pháp độc lập, không giải tán nhau). Đề gốc bị copy nhầm từ câu Cộng hòa lưỡng tính (Câu 36)!', true),
+  q('m7', 14, 'Xem TV thấy ở Pháp có cả Tổng thống và nghị sĩ... Đáp án đúng:', [
+    'A. Pháp thuộc CH đại nghị, Mỹ không phải',
+    'B. Mỹ thuộc CH Tổng thống, nhưng Pháp không phải',
+    'C. Mỹ thuộc CH đại nghị, Pháp thuộc CH lưỡng tính',
+    'D. Mỹ thuộc CH Tổng thống, Pháp thuộc CH đại nghị'
+  ], 'B', 'Mỹ là hình mẫu Cộng hòa Tổng thống; Pháp là Cộng hòa Lưỡng tính (hỗn hợp).'),
+  q('m7', 15, '⚠️ [LỖI ĐÁNH MÁY ĐỀ GỐC] Nhà nước Anh hiện nay: H nói nước Anh không phải quân chủ tuyệt đối... Đáp án đúng:', [
+    'A. Nhà nước Anh là nhà nước quân chủ tuyệt đối',
+    'B. Nhà nước Anh là nhà nước quân chủ đối (lỗi đánh máy gốc — đúng là quân chủ đại nghị / lập hiến / hạn chế)',
+    'C. Nhà nước Anh vừa tuyệt đối vừa tương đối',
+    'D. Nhà nước Anh là nhà nước quân chủ nhị nguyên'
+  ], 'B', '⚠️ Lưu ý typo file gốc: phương án B mất chữ ("đối" thay vì "tương đối/lập hiến/đại nghị"). Về bản chất, Vương quốc Anh hiện nay theo chính thể quân chủ hạn chế (quân chủ đại nghị / lập hiến).', true),
+  q('m7', 16, 'Nội dung nào KHÔNG đúng với chế độ Cộng hoà Tổng thống?', [
+    'A. Nghị viện và Tổng thống do dân bầu',
+    'B. Tổng thống có quyền phủ quyết dự luật Nghị viện thông qua',
+    'C. Tổng thống không chịu trách nhiệm trước Nghị viện',
+    'D. Tổng thống đứng đầu nhánh hành pháp, không phải nguyên thủ quốc gia'
+  ], 'D', 'Trong Cộng hòa Tổng thống, Tổng thống vừa là nguyên thủ quốc gia vừa là người đứng đầu nhánh hành pháp/Chính phủ.'),
+  q('m7', 17, 'Trường hợp nào pháp luật thể hiện chức năng đánh giá, định chuẩn?', [
+    'A. Anh A và chị B ép hai con 15 tuổi cưới nhau, đối chiếu PL cấm cưỡng ép và quy định độ tuổi kết hôn nên hành vi là sai',
+    'B. Không có trường hợp nào',
+    'C. Anh A đấu giá thành công lô đất 2 tỷ',
+    'D. Anh A bị cưỡng chế thi hành án nhà 5 tỷ'
+  ], 'A', 'Dùng chuẩn mực PL để đánh giá hành vi đúng/sai. (C là điều chỉnh/sử dụng PL, D là bảo vệ/cưỡng chế).'),
+  q('m7', 18, 'Theo quan điểm Mác-xít, pháp luật có hai thuộc tính là:', [
+    'A. Tính phổ quát và tính chuẩn mực',
+    'B. Tính giai cấp và tính xã hội',
+    'C. Tính dân tộc và tính giai cấp',
+    'D. Tính phổ biến và quyền lực'
+  ], 'B', 'Hai mặt cơ bản thể hiện bản chất PL theo học thuyết Mác-Lênin.'),
+  q('m7', 19, 'Đâu là đáp án SAI?', [
+    'A. Tập quán pháp là nguồn PL VN hiện nay',
+    'B. Học thuyết pháp lý là nguồn PL của không ít quốc gia',
+    'C. Học thuyết pháp lý là nguồn của pháp luật Việt Nam hiện nay',
+    'D. Học thuyết pháp lý có vai trò quan trọng ở nhiều quốc gia'
+  ], 'C', 'Học thuyết pháp lý không được công nhận là nguồn pháp luật chính thức ở Việt Nam.'),
+  q('m7', 20, 'Trường hợp nào pháp luật thể hiện chức năng điều chỉnh?', [
+    'A. Anh A hành hung vợ bị UBND xã xử phạt',
+    'B. Anh A từ chối uống rượu trong bữa cơm vì Nghị định 100 phạt nghiêm',
+    'C. Học sinh A đi xe có cồn bị CSGT xử lý',
+    'D. Không có trường hợp nào'
+  ], 'B', 'Định hướng, điều tiết hành vi ứng xử hợp pháp ngay trong đời sống (A và C là chức năng bảo vệ/xử lý vi phạm).'),
+  q('m7', 21, 'Trường hợp nào pháp luật thể hiện chức năng bảo vệ?', [
+    'A. A không uống rượu khi lái xe vì NĐ 100',
+    'B. A và B chuyển nhượng đất tại văn phòng công chứng',
+    'C. A và B thuận tình ly hôn',
+    'D. A bị B nói xấu danh dự trên Facebook, kiện ra Tòa và Tòa buộc B xin lỗi công khai, cải chính, bồi thường'
+  ], 'D', 'Khôi phục quyền, lợi ích hợp pháp bị xâm phạm bằng phán quyết của cơ quan tài phán.'),
+  q('m7', 22, 'Ngày nay, pháp luật được coi là hệ thống các quy tắc xử sự:', [
+    'A. Do tổ chức xã hội tạo ra',
+    'B. Do nhà nước đặt ra, thừa nhận và bảo đảm thực hiện bằng quyền lực nhà nước',
+    'C. Do cộng đồng dân cư tạo ra tự nguyện tuân theo',
+    'D. Do tổ chức quốc tế làm ra bắt buộc mọi quốc gia'
+  ], 'B', 'Định nghĩa kinh điển của pháp luật.'),
+  q('m7', 23, '⚠️ [GHI CHÚ CÂU HỎI] Nhận định nào KHÔNG đúng?', [
+    'A. Án lệ là một nguồn luật ở VN hiện đại',
+    'B. Án lệ có hiệu lực áp dụng sau VBQPPL',
+    'C. Án lệ là loại nguồn mới được thừa nhận và do thẩm phán TANDTC làm ra thông qua hoạt động xét xử',
+    'D. Án lệ là lập luận, phán quyết trong bản án đã có hiệu lực được lựa chọn, công bố'
+  ], 'C', '⚠️ Thẩm phán không có quyền lập pháp để "tự làm ra" luật mới; án lệ ở VN do Hội đồng Thẩm phán TANDTC lựa chọn và công bố từ các bản án, quyết định đã có hiệu lực (ngoài ra ý D trong đề gốc hơi bị cụt chữ cuối).', true),
+  q('m7', 24, 'Nhận định nào SAI về phương hướng xây dựng NNPQ XHCN VN?', [
+    'A. Hoàn thiện hệ thống PL, thượng tôn HP và PL',
+    'B. Tôn trọng, bảo đảm quyền con người, công dân',
+    'C. Tổ chức quyền lực thống nhất, phân công, phối hợp, kiểm soát',
+    'D. Đổi mới hoạt động của các doanh nghiệp, tổ chức trên lãnh thổ VN'
+  ], 'D', 'Nhiệm vụ phát triển kinh tế/quản trị doanh nghiệp, không phải phương hướng trọng tâm cải cách NNPQ.'),
+  q('m7', 25, 'Nhận định nào ĐÚNG?', [
+    'A. NNPQ chỉ ghi nhận trong văn kiện Đảng',
+    'B. Ghi nhận trong mọi Hiến pháp từ 1945',
+    'C. Thuật ngữ NNPQ được ghi nhận trong Hiến pháp 2013 và các văn kiện Đảng',
+    'D. Chưa ghi nhận trong HP 2013'
+  ], 'C', 'Lần đầu đưa vào Hiến pháp từ bản sửa đổi năm 2001 (HP 1992) và tiếp tục khẳng định tại Khoản 1 Điều 2 Hiến pháp 2013.'),
+  q('m7', 26, 'Nhận định nào SAI?', [
+    'A. Mọi cá nhân đều có quyền phản biện văn bản PL',
+    'B. Tất cả cá nhân, tổ chức có quyền tham gia xây dựng PL',
+    'C. Các cá nhân, tổ chức trong xã hội không có quyền tham gia xây dựng pháp luật',
+    'D. Các tổ chức góp ý khi NN thông báo'
+  ], 'C', 'Quyền tham gia xây dựng PL, đóng góp ý kiến là biểu hiện cốt lõi của nền dân chủ.'),
+  q('m7', 27, 'Đáp án nào ĐÚNG?', [
+    'A. Quyền con người không khác quyền công dân',
+    'B. Hưởng quyền con người phải chứng minh quốc tịch',
+    'C. Để hưởng thụ các quyền cơ bản của con người thì không phụ thuộc vào yếu tố quốc tịch',
+    'D. Cần đủ NLHVDS và sự đồng ý của chính phủ'
+  ], 'C', 'Quyền con người là tự nhiên, vốn có của mọi người kể từ khi sinh ra.'),
+  q('m7', 28, 'Đáp án nào ĐÚNG?', [
+    'A. Tổ chức nghề nghiệp thu thuế bắt buộc',
+    'B. Quy định thuế không bắt buộc',
+    'C. Chỉ có nhà nước mới có quyền quy định và thu các loại thuế dưới hình thức bắt buộc',
+    'D. Tổ chức CT-XH thu thuế bắt buộc'
+  ], 'C', 'Thẩm quyền độc quyền của Nhà nước.'),
+  q('m7', 29, 'Đáp án nào ĐÚNG?', [
+    'A. Bảo đảm bằng cưỡng chế của tổ chức CT-XH',
+    'B. Cưỡng chế của cộng đồng dân cư',
+    'C. Cưỡng chế của nhóm tự nguyện',
+    'D. Pháp luật được bảo đảm thực hiện bằng các biện pháp cưỡng chế của nhà nước'
+  ], 'D', 'Đặc trưng quyền lực nhà nước bảo đảm tính thực thi PL.'),
+  q('m7', 30, '⚠️ [LỖI DIỄN ĐẠT ĐỀ GỐC] Nhận định nào ĐÚNG về NNPQ?', [
+    'A. Là một kiểu nhà nước lịch sử gắn hình thái KT-XH',
+    'B. Xuất hiện tiếp sau 4 kiểu NN lịch sử',
+    'C. Nhà nước pháp quyền là một kiểu nhà nước, là cách thức tổ chức quyền lực nhà nước tiến bộ mà bất kỳ nhà nước, thể chế chính trị nào muốn đạt đến trình độ văn minh đều phải hướng tới',
+    'D. Chỉ xuất hiện ở phương Tây'
+  ], 'C', '⚠️ Lưu ý đối chiếu với Câu 1 Tuần 1! Đề gốc Giữa kỳ câu C bị thừa cụm "là một kiểu nhà nước," — về bản chất khoa học pháp lý, NNPQ KHÔNG phải là kiểu nhà nước lịch sử thứ 5 mà là cách thức tổ chức quyền lực nhà nước tiến bộ hướng tới trình độ văn minh!', true),
+  q('m7', 31, '"Quy phạm cấm đoán" là quy phạm thế nào?', [
+    'A. Buộc phải làm',
+    'B. Cho phép lựa chọn',
+    'C. Đặt ra việc cụ thể và cấm chủ thể làm việc đó',
+    'D. Cả 3 đều sai'
+  ], 'C', 'Tương ứng với hình thức tuân thủ pháp luật.'),
+  q('m7', 32, 'Các hình thức thực hiện pháp luật là:', [
+    'A. Sử dụng PL',
+    'B. Cả ba đáp án trên',
+    'C. Tuân thủ PL',
+    'D. Áp dụng PL'
+  ], 'B', 'Đầy đủ 4 hình thức (cùng với chấp hành PL).'),
+  q('m7', 33, 'Quy phạm pháp luật đầy đủ cấu thành bởi:', [
+    'A. Chỉ giả định và quy định',
+    'B. Gồm 03 bộ phận: giả định, quy định và chế tài',
+    'C. Chỉ quy định và chế tài',
+    'D. Chỉ giả định và chế tài'
+  ], 'B', 'Ba bộ phận kinh điển của 1 QPPL hoàn chỉnh.'),
+  q('m7', 34, 'T nói Bộ Chính trị thuộc Chính phủ, H nói trong cơ cấu Chính phủ VN không có Bộ Chính trị. Đáp án đúng:', [
+    'A. Trong cơ cấu của Chính phủ Việt Nam không có Bộ chính trị',
+    'B. Có Bộ Chính trị',
+    'C. Không có Bộ Chính trị nhưng có Ban Bí thư',
+    'D. Có Bộ Chính trị do Thủ tướng đứng đầu'
+  ], 'A', 'Bộ Chính trị và Ban Bí thư là cơ quan lãnh đạo của ĐCSVN (nằm ngoài cơ cấu BMNN/Chính phủ).'),
+  q('m7', 35, 'Nhà nước nào KHÔNG theo chính thể cộng hòa?', [
+    'A. Nga',
+    'B. Đức',
+    'C. Pháp',
+    'D. Campuchia'
+  ], 'D', 'Vương quốc Campuchia theo chính thể quân chủ lập hiến (đại nghị). Nga, Pháp là CH lưỡng tính; Đức là CH đại nghị.'),
+  q('m7', 36, 'Nội dung nào KHÔNG đúng với chế độ Cộng hòa lưỡng tính?', [
+    'A. TT do dân bầu, chỉ đứng đầu NN chứ không đứng đầu CP',
+    'B. TT bổ nhiệm Thủ tướng cần Nghị viện phê chuẩn',
+    'C. Nghị viện có thể bỏ phiếu bất tín nhiệm buộc CP giải tán',
+    'D. Tổng thống không thể giải tán Nghị viện'
+  ], 'D', 'Trong Cộng hòa lưỡng tính (như Pháp), Tổng thống có quyền giải tán Hạ viện/Nghị viện trong những điều kiện Hiến pháp quy định.'),
+  q('m7', 37, 'Nhà nước nào KHÔNG theo chính thể quân chủ lập hiến?', [
+    'A. Thụy Điển',
+    'B. Hà Lan',
+    'C. Ấn Độ',
+    'D. Thái Lan'
+  ], 'C', 'Ấn Độ là Cộng hòa đại nghị. Ba nước còn lại đều có vua/nữ hoàng lập hiến.'),
+  q('m7', 38, 'Nội dung nào KHÔNG thuộc hình thức thực hiện chức năng nhà nước?', [
+    'A. Thực thi pháp luật',
+    'B. Tôn trọng pháp luật',
+    'C. Xây dựng pháp luật',
+    'D. Bảo vệ pháp luật'
+  ], 'B', '3 hình thức pháp lý cơ bản thực hiện chức năng NN gồm: xây dựng PL, tổ chức thực thi PL, bảo vệ PL.'),
+  q('m7', 39, 'Văn bản nào KHÔNG phải VBQPPL của VN hiện nay?', [
+    'A. Nghị định Chính phủ',
+    'B. Quyết định Thủ tướng',
+    'C. Sắc lệnh của Chủ tịch nước',
+    'D. Pháp lệnh của UBTVQH'
+  ], 'C', 'Chủ tịch nước hiện nay ban hành Lệnh, Quyết định (không còn ban hành Sắc lệnh).'),
+  q('m7', 40, 'Đâu là đáp án SAI?', [
+    'A. Pháp lệnh do UBTVQH ban hành',
+    'B. Luật là VBQPPL do lưỡng viện của Quốc hội VN ban hành',
+    'C. Nghị định 100/2021/NĐ-CP là VBQPPL',
+    'D. Quyết định của Thủ tướng thành lập Trường ĐH Luật ĐHQGHN không phải VBQPPL'
+  ], 'B', 'Quốc hội Việt Nam theo mô hình đơn viện (chỉ có một viện duy nhất), không phải lưỡng viện!'),
+  q('m7', 41, 'Đâu KHÔNG phải chức năng của pháp luật hiện đại?', [
+    'A. Điều chỉnh',
+    'B. Định chuẩn, định giá trị',
+    'C. Bảo vệ',
+    'D. Pháp luật là công cụ để giai cấp cai trị trấn áp giai cấp bị trị'
+  ], 'D', 'Cách nhìn phiến diện về bản chất giai cấp chuyên chế không phải chức năng hiện đại hướng tới bảo vệ công lý, quyền con người.'),
+  q('m7', 42, 'Nhận định SAI về đặc trưng cơ bản của NNPQ:', [
+    'A. Tất cả mọi quan hệ xã hội đều được điều chỉnh bằng pháp luật',
+    'B. Tôn trọng và bảo vệ quyền tự do con người',
+    'C. Hệ thống PL tốt và tối thượng',
+    'D. Giới hạn, kiểm soát quyền lực nhà nước bởi PL'
+  ], 'A', 'PL không can thiệp vào mọi quan hệ xã hội (như tình cảm riêng tư, đạo đức thuần túy).'),
+  q('m7', 43, 'Câu nào ĐÚNG?', [
+    'A. Chủ quyền QG cũng có ở tổ chức xã hội khác',
+    'B. Chỉ giới hạn trong lãnh thổ',
+    'C. Chỉ bảo vệ biên giới',
+    'D. Chủ quyền quốc gia là quyền tối cao của nhà nước về đối nội và độc lập về đối ngoại'
+  ], 'D', 'Định nghĩa chuẩn của chủ quyền quốc gia.'),
+  q('m7', 44, 'Nhận định SAI về đặc trưng NNPQ:', [
+    'A. Thừa nhận tính tối cao của PL',
+    'B. Giới hạn, kiểm soát quyền lực bởi PL',
+    'C. Tôn trọng PL quốc tế',
+    'D. Tôn trọng, bảo vệ quyền tự do con người',
+    'E. Pháp luật được ban hành bởi các tổ chức xã hội'
+  ], 'E', 'Pháp luật phải do Nhà nước ban hành hoặc thừa nhận.'),
+  q('m7', 45, 'Quy tắc xử sự nào là QPPL?', [
+    'A. Thói quen lâu đời',
+    'B. Quy tắc tôn giáo',
+    'C. Quy tắc xử sự được Nhà nước ban hành hoặc thừa nhận và bảo đảm thực hiện',
+    'D. Chuẩn mực ứng xử chung trong cộng đồng'
+  ], 'C', 'Chỉ quy tắc gắn với quyền lực nhà nước mới là QPPL.'),
+  q('m7', 46, 'Năng lực chủ thể của chủ thể trong QHPL:', [
+    'A. Phải có đủ cả năng lực pháp luật và năng lực hành vi',
+    'B. Chỉ cần 1 trong 2',
+    'C. Chỉ cần NLPL',
+    'D. Chỉ cần NLHV'
+  ], 'A', 'Hai yếu tố không thể tách rời để tự xác lập và thực hiện quyền, nghĩa vụ.'),
+  q('m7', 47, 'Chức năng nhà nước là gì?', [
+    'A. Hoạt động chủ yếu của nhà nước, nhưng không loại trừ sự tham gia của các tổ chức, cá nhân khác',
+    'B. Tổ chức/cá nhân khác không tham gia',
+    'C. Tổ chức/cá nhân chỉ chịu sự điều hành',
+    'D. Hoạt động duy nhất của NN'
+  ], 'A', 'Nhà nước giữ vai trò chủ đạo nhưng vẫn huy động xã hội hóa (giáo dục, y tế, bảo vệ môi trường, an ninh...).'),
+  q('m7', 48, 'Tổng Bí thư ngồi ở hàng ghế đại biểu QH → Bộ máy nhà nước có bao gồm ĐCSVN không?', [
+    'A. Không bao gồm ĐCSVN, trừ chức danh Tổng bí thư',
+    'B. Bao gồm ĐCSVN và tổ chức CT-XH',
+    'C. Bộ máy nhà nước không bao gồm Đảng Cộng sản Việt Nam',
+    'D. Bao gồm ĐCSVN'
+  ], 'C', 'Tổng Bí thư tham dự với tư cách đại biểu Quốc hội; ĐCSVN là lực lượng lãnh đạo thuộc hệ thống chính trị, không phải cơ quan thuộc BMNN.'),
+  q('m7', 49, 'Vai trò của Chủ tịch Quốc hội:', [
+    'A. Chỉ đối ngoại',
+    'B. Vị trí cao nhất, lãnh đạo mọi hoạt động của QH',
+    'C. Chỉ lập hiến, lập pháp',
+    'D. Chủ tọa các phiên họp của Quốc hội và Ủy ban thường vụ Quốc hội'
+  ], 'D', 'Theo Điều 72 HP 2013, Chủ tịch Quốc hội chủ tọa phiên họp, ký chứng thực luật/nghị quyết, lãnh đạo công tác của UBTVQH, tổ chức quan hệ đối ngoại QH.'),
+  q('m7', 50, 'Nội dung nào KHÔNG đúng với chế độ Cộng hòa đại nghị?', [
+    'A. Nghị viện do dân bầu',
+    'B. Nghị viện có thể bị giải tán',
+    'C. Người đứng đầu Chính phủ do dân bầu trực tiếp',
+    'D. Chính phủ chịu trách nhiệm trước Nghị viện'
+  ], 'C', 'Ở CH đại nghị (Đức, Ấn Độ, Ý), Thủ tướng do Nghị viện bầu/phê chuẩn từ đảng chiếm đa số ghế, không do dân bầu trực tiếp.'),
+  q('m7', 51, 'Nhà nước nào KHÔNG theo chính thể Cộng hòa dân chủ XHCN?', [
+    'A. Trung Quốc',
+    'B. Nam Phi',
+    'C. Bắc Triều Tiên',
+    'D. Lào'
+  ], 'B', 'Nam Phi là nước Cộng hòa dân chủ tư sản/đại nghị.'),
+  q('m7', 52, 'Một trong những bảo đảm thực hiện quan trọng nhất của PL hiện đại là:', [
+    'A. Bạo lực cách mạng',
+    'B. Vũ lực',
+    'C. Sức mạnh',
+    'D. Quyền lực nhà nước'
+  ], 'D', 'Quyền lực nhà nước mang tính chính danh, pháp lý (khác với vũ lực/bạo lực tùy tiện).'),
+  q('m7', 53, 'Văn bản nào KHÔNG phải VBQPPL của VN hiện nay?', [
+    'A. Lệnh của CTN',
+    'B. Quyết định của Thủ tướng về việc thành lập Trường ĐH Luật, ĐHQGHN',
+    'C. Thông tư của Bộ trưởng',
+    'D. Luật của Quốc hội'
+  ], 'B', 'QĐ thành lập 1 trường cụ thể là văn bản hành chính cá biệt (áp dụng 1 lần), không phải VBQPPL.'),
+  q('m7', 54, '⚠️ [CẢNH BÁO ĐỀ GỐC] Đâu không phải là loại nguồn pháp luật của Việt Nam hiện nay?', [
+    'A. Lẽ công bằng',
+    'B. Tập quán pháp',
+    'C. Văn bản quy phạm',
+    'D. Điều ước quốc tế'
+  ], 'C', '⚠️ Lưu ý lớn: Theo lý thuyết Bài 3, cả VBQPPL, tập quán pháp, điều ước quốc tế và lẽ công bằng đều là nguồn PL VN! Đáp án C ở đề gốc bị cho là "thiếu chữ pháp luật" (văn bản quy phạm ≠ VBQPPL). Nên đối chiếu lại với giảng viên nếu thi gặp câu này.', true),
+  q('m7', 55, 'Nhận định nào SAI về cải cách thủ tục hành chính?', [
+    'A. Mang lợi kinh tế và tinh thần cho cá nhân, tổ chức',
+    'B. Mang lợi tinh thần',
+    'C. Mang lợi cho doanh nghiệp mọi hình thức sở hữu',
+    'D. Chỉ mang lại lợi ích cho cá nhân, tổ chức không mang lại lợi cho nhà nước, xã hội'
+  ], 'D', 'Cải cách TTHC giúp bộ máy nhà nước minh bạch, tiết kiệm chi phí quản lý, phòng chống tham nhũng và thúc đẩy tăng trưởng chung.'),
+  q('m7', 56, 'Câu nào ĐÚNG?', [
+    'A. Tổ chức nghề nghiệp quản lý theo lãnh thổ',
+    'B. Tổ chức đảng như nhà nước',
+    'C. Chỉ có nhà nước mới có đặc trưng về lãnh thổ và dân cư, quản lý dân cư theo các đơn vị hành chính lãnh thổ',
+    'D. Công đoàn cũng có'
+  ], 'C', 'Đặc trưng riêng biệt của Nhà nước.'),
+  q('m7', 57, 'Nhận định SAI về phương hướng xây dựng NNPQ XHCN VN:', [
+    'A. Đổi mới hoạt động tư pháp theo hướng trao cho TANDTC thẩm quyền xét xử các vụ án hiến pháp',
+    'B. Xây dựng nền hành chính phục vụ nhân dân',
+    'C. Xây dựng nền tư pháp chuyên nghiệp, công bằng, bảo vệ công lý',
+    'D. Đổi mới tổ chức, nâng cao chất lượng QH'
+  ], 'A', 'Việt Nam không giao quyền xét xử án hiến pháp cho TANDTC; chức năng giải thích HP, luật thuộc UBTVQH và giám sát tính hợp hiến thuộc Quốc hội/cơ chế bảo hiến hiện hành.'),
+  q('m7', 58, '⚠️ [ĐÃ SỬA TỪ B → D] Nhận định SAI về tổ chức quyền lực trong NNPQ:', [
+    'A. Phân chia lập pháp, hành pháp, tư pháp độc lập nhưng phối hợp, hỗ trợ',
+    'B. Đối lập nhau về phạm vi thẩm quyền, chức năng nhiệm vụ và phương thức hoạt động',
+    'C. Các nhánh quyền lực kiểm soát và đối trọng nhau',
+    'D. Phân chia lập pháp, hành pháp, tư pháp và các nhánh quyền lực đó hoàn toàn độc lập, không có mối quan hệ với nhau'
+  ], 'D', '⚠️ Đã sửa từ B → D: D sai nghiêm trọng nhất vì không tồn tại cơ chế 3 nhánh hoàn toàn tách rời, không phối hợp/kiểm soát nhau. Lưu ý: phương án B dùng từ "đối lập" thay vì "độc lập" cũng không chuẩn mực.', true),
+  q('m7', 59, 'Câu nào ĐÚNG?', [
+    'A. Không bảo vệ quyền công dân đã vi phạm PL',
+    'B. Không bảo vệ quyền người nước ngoài',
+    'C. Nhà nước có trách nhiệm bảo vệ các quyền, tự do và lợi ích hợp pháp, chính đáng của con người và công dân',
+    'D. Chỉ bảo vệ quyền hiến định công dân mình'
+  ], 'C', 'Ngay cả người phạm tội hay người nước ngoài vẫn có các quyền cơ bản được PL bảo hộ.'),
+  q('m7', 60, 'Quy phạm pháp luật là:', [
+    'A. Quy tắc của một nhóm người',
+    'B. Quy tắc xử sự do Nhà nước ban hành hoặc thừa nhận và bảo đảm thực hiện',
+    'C. Quy tắc của một tổ chức',
+    'D. Quy tắc xử sự trong xã hội'
+  ], 'B', 'Tiêu chuẩn cốt lõi: nguồn gốc từ Nhà nước và bảo đảm bằng cưỡng chế Nhà nước.'),
+  q('m7', 61, 'Mối quan hệ giữa QHPL và QHXH:', [
+    'A. QHXH là một loại QHPL',
+    'B. Cả 3 sai',
+    'C. Không phải QHPL nào cũng là QHXH',
+    'D. Mọi quan hệ pháp luật đều là quan hệ xã hội'
+  ], 'D', 'QHPL = QHXH được QPPL điều chỉnh.'),
+  q('m7', 62, 'Khái niệm quyền chủ thể:', [
+    'A. Khả năng có quyền, nghĩa vụ do NN quy định',
+    'B. Đáp ứng điều kiện tham gia QHPL',
+    'C. Khả năng của chủ thể được xử sự theo những cách thức nhất định mà pháp luật cho phép',
+    'D. Tự xác lập và thực hiện bằng hành vi của mình'
+  ], 'C', 'A = NLPL; B = Chủ thể QHPL; D = NLHV.'),
+  q('m7', 63, 'Chấp hành pháp luật:', [
+    'A. Kiềm chế không làm điều cấm',
+    'B. Tiến hành các hoạt động mà pháp luật buộc phải làm bằng hành động tích cực',
+    'C. Tiến hành hoạt động cho phép',
+    'D. Hình thức của CQNN có thẩm quyền'
+  ], 'B', 'A = Tuân thủ; C = Sử dụng; D = Áp dụng.'),
+  q('m7', 64, 'X nói VN là nhà nước đơn nhất không có chủ quyền riêng ở ĐVHC; Y nói tỉnh/TP trực thuộc TW vẫn có chủ quyền. Đáp án đúng:', [
+    'A. Các đơn vị hành chính - lãnh thổ cấu thành nhà nước Việt Nam không có chủ quyền riêng',
+    'B. Có chủ quyền riêng một số trường hợp',
+    'C. Có chủ quyền quyết định KT-XH',
+    'D. Có chủ quyền trong phạm vi địa phương'
+  ], 'A', 'Địa phương chỉ có quyền tự chủ quản lý hành chính theo phân cấp, không có chủ quyền quốc gia riêng (Điều 1 HP 2013).'),
+  q('m7', 65, '⚠️ [ĐÃ SỬA TỪ A → B] Thứ tự hiệu lực nào đúng?', [
+    'A. Không có đáp án nào đúng',
+    'B. Hiến pháp, điều ước quốc tế, các văn bản luật của quốc gia (nội luật)',
+    'C. Không quan trọng tính thứ bậc',
+    'D. Điều ước quốc tế, Hiến pháp, nội luật'
+  ], 'B', '⚠️ Đã sửa từ A → B: Hiến pháp có hiệu lực pháp lý cao nhất. Theo Điều 6 Luật Điều ước quốc tế 2016, khi VBQPPL (trừ Hiến pháp) và điều ước quốc tế VN là thành viên có quy định khác nhau thì ưu tiên áp dụng điều ước quốc tế.', true),
+  q('m7', 66, 'Khi giải quyết vụ việc, thẩm phán thấy Nghị định hướng dẫn Luật có quy định trái với Luật thì phải:', [
+    'A. Không áp dụng cả hai',
+    'B. Áp dụng Nghị định vì chi tiết hơn',
+    'C. Áp dụng Nghị định vì chuyên ngành',
+    'D. Áp dụng theo quy định của Luật'
+  ], 'D', 'Luật có hiệu lực pháp lý cao hơn Nghị định; theo nguyên tắc áp dụng VBQPPL khi có xung đột (Điều 156 Luật Ban hành VBQPPL), phải áp dụng văn bản có hiệu lực cao hơn!'),
+  q('m7', 67, 'Nhận định nào SAI?', [
+    'A. Quyền tư pháp là quyền phán xét tối cao chủ thể duy nhất là tòa án',
+    'B. Nhiệm vụ của quyền tư pháp là bảo đảm áp dụng PL đúng đắn, bảo vệ công lý',
+    'C. Quyền tư pháp là quyền phán xét tối cao chủ thể là tòa án và các cơ quan nhà nước khác',
+    'D. Độc lập tư pháp là điều kiện cần có của NNPQ'
+  ], 'C', 'Theo Điều 102 HP 2013, chỉ có Tòa án nhân dân là cơ quan thực hiện quyền tư pháp (xét xử).'),
+  q('m7', 68, 'Đáp án ĐÚNG về các đặc trưng chủ yếu của nhà nước:', [
+    'A. Không có đặc trưng riêng',
+    'B. Chỉ có quyền ban hành PL',
+    'C. Có quyền lực công cộng đặc biệt, lãnh thổ và dân cư, chủ quyền quốc gia, pháp luật, quy định và thu thuế',
+    'D. Chỉ có dân cư và lãnh thổ'
+  ], 'C', 'Hội tụ đầy đủ 5 đặc trưng bản chất của Nhà nước.')
+];
+
+/* =========================================================================
+   2. STATE & LOCAL STORAGE
+   ========================================================================= */
+const STORAGE_KEY = 'vnu_ul_nnpl_state_v1';
+let state = {
+  view: 'overview',      // 'overview' | 'm1'..'m7' | 'search' | 'exam-setup' | 'exam-run' | 'exam-result'
+  moduleTab: 'quiz',     // 'theory' | 'quiz'
+  quizMode: 'study',     // 'study' | 'quiz'
+  filter: 'all',         // 'all' | 'unanswered' | 'wrong' | 'bookmarked' | 'warn'
+  shuffleMap: {},        // { [modId]: [shuffledIds...] }
+  answers: {},           // { [qId]: 'A' }
+  bookmarks: {},         // { [qId]: true }
+  dark: false,
+  exam: null             // { ids, answers, remainingSec, timerId, submitted }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state.answers = parsed.answers || {};
+      state.bookmarks = parsed.bookmarks || {};
+      state.dark = !!parsed.dark;
+    }
+  } catch (e) { console.warn('Could not load state', e); }
+  applyTheme();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      bookmarks: state.bookmarks,
+      dark: state.dark
+    }));
+  } catch (e) { console.warn('Could not save state', e); }
+}
+
+function applyTheme() {
+  const html = document.documentElement;
+  if (state.dark) html.classList.add('dark');
+  else html.classList.remove('dark');
+  const icon = document.getElementById('theme-icon');
+  const label = document.getElementById('theme-label');
+  if (icon) icon.textContent = state.dark ? '☀️' : '🌙';
+  if (label) label.textContent = state.dark ? 'Sáng' : 'Tối';
+}
+
+function toggleTheme() {
+  state.dark = !state.dark;
+  applyTheme();
+  saveState();
+}
+
+function toggleSidebar(show) {
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  if (show) {
+    sb.classList.remove('-translate-x-full');
+    bd.classList.remove('hidden');
+  } else {
+    sb.classList.add('-translate-x-full');
+    bd.classList.add('hidden');
+  }
+}
+
+function toast(msg, type = 'info') {
+  const c = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  const colors = type === 'success' ? 'bg-emerald-600 text-white' : type === 'warn' ? 'bg-amber-600 text-white' : 'bg-vnu-navy text-white';
+  el.className = `${colors} px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium transition-all duration-200`;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2500);
+}
+
+let confirmCallback = null;
+function showConfirmModal(title, message, onOk) {
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-message').textContent = message;
+  const modal = document.getElementById('confirm-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  confirmCallback = onOk;
+  document.getElementById('confirm-ok-btn').onclick = () => {
+    closeConfirmModal();
+    if (confirmCallback) confirmCallback();
+  };
+}
+function closeConfirmModal() {
+  const modal = document.getElementById('confirm-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function confirmResetAll() {
+  showConfirmModal('Reset toàn bộ tiến độ?', 'Mọi đáp án đã chọn và câu đánh dấu ⭐ sẽ bị xóa sạch.', () => {
+    state.answers = {};
+    state.bookmarks = {};
+    saveState();
+    toast('Đã reset toàn bộ tiến độ!', 'success');
+    render();
+  });
+}
+
+/* =========================================================================
+   3. HELPERS & NAVIGATION
+   ========================================================================= */
+function getStats(questions = DATA) {
+  let answered = 0, correct = 0, wrong = 0, bookmarked = 0, warn = 0;
+  questions.forEach(item => {
+    if (item.warn) warn++;
+    if (state.bookmarks[item.id]) bookmarked++;
+    const a = state.answers[item.id];
+    if (a) {
+      answered++;
+      if (a === item.ans) correct++;
+      else wrong++;
+    }
+  });
+  return { total: questions.length, answered, correct, wrong, bookmarked, warn };
+}
+
+function openView(view, opts = {}) {
+  if (state.exam && state.exam.timerId && view !== 'exam-run') {
+    clearInterval(state.exam.timerId);
+    state.exam.timerId = null;
+  }
+  state.view = view;
+  if (opts.tab) state.moduleTab = opts.tab;
+  if (opts.filter) state.filter = opts.filter;
+  toggleSidebar(false);
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderSidebar() {
+  const nav = document.getElementById('sidebar-nav');
+  const itemClass = (active) =>
+    `w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-left transition font-medium ${
+      active ? 'bg-white/15 text-white shadow-inner' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+    }`;
+
+  let html = `
+    <button onclick="openView('overview')" class="${itemClass(state.view === 'overview')}">
+      <span class="flex items-center gap-2.5"><span>📊</span><span>Tổng quan & Cheat Sheet</span></span>
+    </button>
+    <button onclick="openView('search')" class="${itemClass(state.view === 'search')}">
+      <span class="flex items-center gap-2.5"><span>🔍</span><span>Tìm kiếm toàn văn</span></span>
+    </button>
+    <div class="pt-3 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">7 Mô-đun Học tập</div>
+  `;
+
+  MODULES.forEach(m => {
+    const qs = DATA.filter(x => x.mod === m.id);
+    const st = getStats(qs);
+    const pct = Math.round((st.answered / st.total) * 100);
+    html += `
+      <button onclick="openView('${m.id}')" class="${itemClass(state.view === m.id)}">
+        <div class="min-w-0 flex-1">
+          <div class="truncate text-xs font-semibold">${m.short}</div>
+          <div class="flex items-center gap-2 mt-1">
+            <div class="flex-1 h-1 rounded-full bg-white/15 overflow-hidden">
+              <div class="h-full bg-vnu-gold transition-all" style="width:${pct}%"></div>
+            </div>
+            <span class="text-[10px] text-slate-300">${st.answered}/${st.total}</span>
+          </div>
+        </div>
+      </button>
+    `;
+  });
+
+  nav.innerHTML = html;
+}
+
+/* =========================================================================
+   4. RENDER VIEWS
+   ========================================================================= */
+function render() {
+  renderSidebar();
+  const titleEl = document.getElementById('page-title');
+  const subEl = document.getElementById('page-subtitle');
+  const main = document.getElementById('main-content');
+
+  if (state.view === 'overview') {
+    titleEl.textContent = 'Tổng quan & Tiến độ Ôn thi';
+    subEl.textContent = 'Cheat Sheet 1 trang & Thống kê toàn bộ 185 câu';
+    main.innerHTML = renderOverview();
+  } else if (state.view === 'search') {
+    titleEl.textContent = 'Tìm kiếm toàn văn';
+    subEl.textContent = 'Tìm trong câu hỏi, đáp án, giải thích & lý thuyết';
+    main.innerHTML = renderSearchView();
+  } else if (state.view === 'exam-setup') {
+    titleEl.textContent = 'Thi thử Ngẫu nhiên';
+    subEl.textContent = 'Cấu hình đề thi & đồng hồ đếm ngược';
+    main.innerHTML = renderExamSetup();
+  } else if (state.view === 'exam-run' || state.view === 'exam-result') {
+    titleEl.textContent = state.view === 'exam-run' ? 'Đang làm bài thi thử' : 'Kết quả Thi thử';
+    subEl.textContent = 'Tự động chấm điểm và xem giải thích chi tiết';
+    main.innerHTML = renderExamView();
+  } else {
+    const mod = MODULES.find(m => m.id === state.view);
+    if (mod) {
+      titleEl.textContent = `${mod.short}: ${mod.title}`;
+      subEl.textContent = `Tổng số ${mod.count} câu hỏi • Lý thuyết & Ngân hàng Quiz`;
+      main.innerHTML = renderModuleView(mod);
+    }
+  }
+}
+
+function renderOverview() {
+  const st = getStats(DATA);
+  const pct = st.total ? Math.round((st.answered / st.total) * 100) : 0;
+
+  return `
+    <div class="space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Tổng số câu</div>
+          <div class="text-2xl font-extrabold text-vnu-navy dark:text-white mt-1">${st.total}</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Đã làm</div>
+          <div class="text-2xl font-extrabold text-blue-600 mt-1">${st.answered} <span class="text-xs font-medium text-slate-400">(${pct}%)</span></div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Làm đúng / sai</div>
+          <div class="text-2xl font-extrabold mt-1"><span class="text-emerald-600">${st.correct}</span> <span class="text-slate-300">/</span> <span class="text-rose-600">${st.wrong}</span></div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm cursor-pointer hover:border-amber-400" onclick="openView('m7',{tab:'quiz',filter:'bookmarked'})">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Đã đánh dấu ⭐</div>
+          <div class="text-2xl font-extrabold text-amber-500 mt-1">${st.bookmarked}</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 shadow-sm cursor-pointer hover:border-amber-500" onclick="openView('m7',{tab:'quiz',filter:'warn'})">
+          <div class="text-xs text-amber-800 dark:text-amber-300 font-medium">Lỗi đề gốc ⚠️</div>
+          <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">${st.warn}</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="flex flex-wrap gap-2 no-print">
+        <button onclick="openView('exam-setup')" class="px-4 py-2 rounded-xl bg-vnu-red hover:bg-vnu-redLight text-white text-sm font-semibold shadow transition">⏱ Bắt đầu Thi thử</button>
+        <button onclick="openView('m7',{tab:'quiz',filter:'warn'})" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200 text-sm font-semibold transition">⚠️ Chỉ xem câu lỗi đề gốc</button>
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-vnu-navy hover:bg-vnu-navyLight text-white text-sm font-semibold shadow transition">🖨 In / Xuất Cheat Sheet</button>
+      </div>
+
+      <!-- Cheat Sheet 1 Trang -->
+      <div class="print-card p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-vnu-navy dark:text-white">CHEAT SHEET 1 TRANG — ÔN THI NHANH VNU-UL</h2>
+            <p class="text-xs text-slate-500">Tổng hợp trọng tâm Chính thể • Cấu trúc • 4 Hình thức THPL • 4 Dấu hiệu VPPL • Thứ bậc VBQPPL • BMNN 2025</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-vnu-navy/10 text-vnu-navy dark:bg-blue-900/40 dark:text-blue-200">NN & PL Đại cương</span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs">
+          <!-- Chính thể -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <h3 class="font-bold text-vnu-navy dark:text-blue-300 mb-2">1. So sánh Hình thức Chính thể</h3>
+            <ul class="space-y-1.5">
+              <li><b>Quân chủ đại nghị/lập hiến:</b> Vua tượng trưng (Anh, Thái Lan, Campuchia, Thụy Điển, Hà Lan).</li>
+              <li><b>CH Tổng thống (Mỹ):</b> Dân bầu cả LP & HP; TT đứng đầu NN & CP; độc lập, không giải tán nhau.</li>
+              <li><b>CH Đại nghị (Đức, Ấn Độ):</b> CP chịu TN trước Nghị viện; Thủ tướng không do dân bầu trực tiếp.</li>
+              <li><b>CH Lưỡng tính (Pháp, Nga):</b> TT dân bầu (chỉ đứng đầu NN); có quyền giải tán Nghị viện.</li>
+              <li><b>CH Dân chủ XHCN (VN, TQ, Lào):</b> Tập trung dân chủ, Đảng lãnh đạo.</li>
+            </ul>
+          </div>
+
+          <!-- Cấu trúc NN -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <h3 class="font-bold text-vnu-navy dark:text-blue-300 mb-2">2. Cấu trúc Nhà nước</h3>
+            <ul class="space-y-1.5">
+              <li><b>Đơn nhất (VN, Pháp, TQ, Nhật):</b> 1 Hiến pháp, 1 hệ thống PL, 1 bộ máy, 1 quốc tịch, địa phương <u>không</u> có chủ quyền riêng.</li>
+              <li><b>Liên bang (Mỹ, Đức, Ấn Độ, Nga):</b> Bang có chủ quyền riêng, 2 hệ thống PL, 2 bộ máy, 2 quốc tịch.</li>
+              <li><b>NN Liên minh (Mỹ 1777):</b> tạm thời. <b>Liên minh NN:</b> tổ chức quốc tế (UN, EU, ASEAN).</li>
+            </ul>
+          </div>
+
+          <!-- 4 Hình thức THPL -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <h3 class="font-bold text-vnu-navy dark:text-blue-300 mb-2">3. Bốn hình thức Thực hiện pháp luật</h3>
+            <ul class="space-y-1.5">
+              <li><b>Tuân thủ PL:</b> Kiềm chế KHÔNG làm điều cấm (QP cấm đoán).</li>
+              <li><b>Chấp hành/Thi hành:</b> Chủ động LÀM điều bắt buộc (QP bắt buộc).</li>
+              <li><b>Sử dụng PL:</b> Làm điều cho phép (QP cho phép / quyền lựa chọn).</li>
+              <li><b>Áp dụng PL:</b> Do CQNN, người có thẩm quyền thực hiện (quyền lực NN).</li>
+            </ul>
+          </div>
+
+          <!-- 4 Dấu hiệu VPPL -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <h3 class="font-bold text-vnu-navy dark:text-blue-300 mb-2">4. Bốn dấu hiệu Vi phạm PL & Thứ bậc VBQPPL</h3>
+            <p class="mb-2"><b>VPPL:</b> (1) Hành vi (hành động/không hành động) + (2) Trái PL + (3) Có lỗi (cố ý/vô ý) + (4) Chủ thể có NL TNPL. Không gộp <b>Hành chính + Hình sự</b> cho 1 hành vi.</p>
+            <p><b>Thứ bậc:</b> <b>Hiến pháp &gt; Điều ước quốc tế &gt; Luật/Bộ luật &gt; Pháp lệnh &gt; Nghị định &gt; Thông tư.</b></p>
+          </div>
+        </div>
+
+        <!-- BMNN 2025 vs HP 2013 -->
+        <div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 text-xs">
+          <h3 class="font-bold text-vnu-navy dark:text-blue-200 mb-1.5">5. Bộ máy Nhà nước Việt Nam — Cập nhật 2025 vs HP 2013</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><b>HP 2013 ban đầu:</b> 3 cấp địa phương (Tỉnh/TP TW → Quận/Huyện/TX/TP tỉnh → Phường/Xã/TT).</div>
+            <div><b>Slide cập nhật 2025:</b> Tinh gọn 2 cấp địa phương (<b>HĐND Tỉnh</b> & <b>HĐND Xã</b>); TAND & VKSND: <b>Tối cao → Tỉnh → Khu vực</b>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderModuleView(mod) {
+  const qs = DATA.filter(x => x.mod === mod.id);
+  const st = getStats(qs);
+
+  const tabBtn = (id, label) => `
+    <button onclick="state.moduleTab='${id}';render();" class="px-4 py-2 rounded-xl text-sm font-semibold transition ${
+      state.moduleTab === id ? 'bg-vnu-navy text-white shadow' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+    }">${label}</button>
+  `;
+
+  let html = `
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div class="flex gap-2">
+        ${tabBtn('theory', '📖 Lý thuyết toàn vẹn')}
+        ${tabBtn('quiz', `📝 Ngân hàng Quiz (${qs.length} câu)`)}
+      </div>
+      <div class="text-xs text-slate-500 dark:text-slate-400">
+        Đã làm: <b>${st.answered}/${st.total}</b> • Đúng: <b class="text-emerald-600">${st.correct}</b> • Sai: <b class="text-rose-600">${st.wrong}</b>
+      </div>
+    </div>
+  `;
+
+  if (state.moduleTab === 'theory') {
+    html += mod.theoryHtml;
+  } else {
+    html += renderQuizToolbar(mod.id, qs);
+    const ordered = getFilteredQuestions(mod.id, qs);
+    if (!ordered.length) {
+      html += `<div class="p-10 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500">Không có câu hỏi nào khớp với bộ lọc hiện tại.</div>`;
+    } else {
+      html += `<div class="space-y-4 mt-4">${ordered.map(item => renderQuestionCard(item)).join('')}</div>`;
+    }
+  }
+  return html;
+}
+
+function renderQuizToolbar(modId, qs) {
+  const modeBtn = (mode, label) => `
+    <button onclick="state.quizMode='${mode}';render();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+      state.quizMode === mode ? 'bg-vnu-red text-white shadow' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+    }">${label}</button>
+  `;
+  const filterBtn = (f, label) => `
+    <button onclick="state.filter='${f}';render();" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${
+      state.filter === f ? 'bg-vnu-navy text-white border-vnu-navy' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+    }">${label}</button>
+  `;
+
+  return `
+    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500">Chế độ:</span>
+          ${modeBtn('study', '👁 Đã có đáp án (Study)')}
+          ${modeBtn('quiz', '✏️ Luyện làm bài (Quiz)')}
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="shuffleModule('${modId}')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🔀 Xáo trộn</button>
+          <button onclick="resetModule('${modId}')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 transition">↺ Reset bài này</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-xs font-semibold text-slate-500 mr-1">Lọc:</span>
+        ${filterBtn('all', 'Tất cả')}
+        ${filterBtn('unanswered', 'Chưa làm')}
+        ${filterBtn('wrong', 'Làm sai')}
+        ${filterBtn('bookmarked', 'Đã đánh dấu ⭐')}
+        ${filterBtn('warn', 'Câu cảnh báo ⚠️')}
+      </div>
+    </div>
+  `;
+}
+
+function getFilteredQuestions(modId, qs) {
+  let list = [...qs];
+  const order = state.shuffleMap[modId];
+  if (order && order.length === list.length) {
+    const map = Object.fromEntries(list.map(x => [x.id, x]));
+    list = order.map(id => map[id]).filter(Boolean);
+  }
+  return list.filter(item => {
+    if (state.filter === 'unanswered') return !state.answers[item.id];
+    if (state.filter === 'wrong') return state.answers[item.id] && state.answers[item.id] !== item.ans;
+    if (state.filter === 'bookmarked') return !!state.bookmarks[item.id];
+    if (state.filter === 'warn') return !!item.warn;
+    return true;
+  });
+}
+
+function renderQuestionCard(item, opts = {}) {
+  const isExam = !!opts.isExam;
+  const userAns = isExam ? (state.exam.answers[item.id] || null) : (state.answers[item.id] || null);
+  const showAnswer = isExam ? state.exam.submitted : (state.quizMode === 'study' || !!userAns);
+  const isStar = !!state.bookmarks[item.id];
+
+  const optionsHtml = item.opts.map(optText => {
+    const letter = optText.trim().charAt(0);
+    let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:border-vnu-navy dark:hover:border-blue-500';
+    if (showAnswer) {
+      if (letter === item.ans) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-semibold';
+      else if (userAns === letter && letter !== item.ans) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
+      else cls = 'border-slate-200 dark:border-slate-800 opacity-75';
+    } else if (isExam && userAns === letter) {
+      cls = 'border-vnu-navy bg-blue-50 dark:bg-blue-950/40 font-semibold';
+    }
+
+    const clickHandler = isExam ? `selectExamAnswer('${item.id}','${letter}')` : `selectAnswer('${item.id}','${letter}')`;
+    return `
+      <button onclick="${clickHandler}" class="w-full text-left p-3 rounded-xl border text-sm transition flex items-start gap-2.5 ${cls}">
+        <span class="shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold border border-current mt-0.5">${letter}</span>
+        <span>${optText.replace(/^[A-E]\.\s*/, '')}</span>
+      </button>
+    `;
+  }).join('');
+
+  return `
+    <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border ${item.warn ? 'border-amber-300 dark:border-amber-700' : 'border-slate-200 dark:border-slate-800'} shadow-sm">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-vnu-navy/10 text-vnu-navy dark:bg-blue-900/40 dark:text-blue-200 text-xs font-bold">Câu ${item.num}</span>
+          ${item.warn ? `<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 text-[11px] font-bold">⚠️ Lưu ý / Lỗi đề gốc</span>` : ''}
+        </div>
+        <button onclick="toggleBookmark('${item.id}')" title="Đánh dấu" class="text-lg leading-none ${isStar ? 'text-amber-400' : 'text-slate-300 hover:text-amber-300'} transition">★</button>
+      </div>
+      <div class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white mb-3 leading-relaxed">${item.text}</div>
+      <div class="space-y-2">${optionsHtml}</div>
+      ${showAnswer ? `
+        <div class="mt-3 p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+          <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">✔ Đáp án đúng: ${item.ans}</div>
+          <p class="leading-relaxed">${item.exp}</p>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function selectAnswer(qId, letter) {
+  state.answers[qId] = letter;
+  saveState();
+  render();
+}
+
+function toggleBookmark(qId) {
+  if (state.bookmarks[qId]) delete state.bookmarks[qId];
+  else state.bookmarks[qId] = true;
+  saveState();
+  render();
+}
+
+function shuffleModule(modId) {
+  const ids = DATA.filter(x => x.mod === modId).map(x => x.id);
+  for (let i = ids.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+  }
+  state.shuffleMap[modId] = ids;
+  toast('Đã xáo trộn thứ tự câu hỏi!', 'info');
+  render();
+}
+
+function resetModule(modId) {
+  showConfirmModal('Reset tiến độ mô-đun?', 'Các đáp án đã chọn trong bài này sẽ được xóa.', () => {
+    DATA.filter(x => x.mod === modId).forEach(x => delete state.answers[x.id]);
+    saveState();
+    toast('Đã reset mô-đun!', 'success');
+    render();
+  });
+}
+
+/* =========================================================================
+   5. SEARCH VIEW
+   ========================================================================= */
+let lastSearchQuery = '';
+function runGlobalSearch(val) {
+  lastSearchQuery = val.trim();
+  openView('search');
+}
+
+function renderSearchView() {
+  const qStr = lastSearchQuery.toLowerCase();
+  const matches = qStr
+    ? DATA.filter(item =>
+        item.text.toLowerCase().includes(qStr) ||
+        item.exp.toLowerCase().includes(qStr) ||
+        item.opts.some(o => o.toLowerCase().includes(qStr))
+      )
+    : [];
+
+  return `
+    <div class="space-y-4">
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex gap-2">
+        <input id="search-page-input" value="${lastSearchQuery.replace(/"/g, '&quot;')}" type="text"
+          placeholder="Nhập từ khóa (VD: án lệ, suy đoán vô tội, lưỡng tính, điều 14...)"
+          onkeydown="if(event.key==='Enter'){lastSearchQuery=this.value.trim();render();}"
+          class="flex-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-vnu-navy">
+        <button onclick="lastSearchQuery=document.getElementById('search-page-input').value.trim();render();" class="px-5 py-2 rounded-xl bg-vnu-navy text-white text-sm font-semibold">Tìm</button>
+      </div>
+      ${qStr ? `<div class="text-xs text-slate-500">Tìm thấy <b>${matches.length}</b> câu hỏi phù hợp với "<b>${lastSearchQuery}</b>".</div>` : `<div class="text-sm text-slate-500 text-center py-8">Nhập từ khóa để tìm nhanh trong toàn bộ 185 câu hỏi & giải thích.</div>`}
+      <div class="space-y-4">${matches.slice(0, 50).map(item => renderQuestionCard(item)).join('')}</div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   6. RANDOM EXAM MODE
+   ========================================================================= */
+function renderExamSetup() {
+  return `
+    <div class="max-w-xl mx-auto p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+      <h2 class="text-xl font-extrabold text-vnu-navy dark:text-white">Cấu hình Thi thử Ngẫu nhiên</h2>
+      <div>
+        <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Chọn số lượng câu hỏi</label>
+        <select id="exam-count" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+          <option value="20">20 câu (15 phút)</option>
+          <option value="40" selected>40 câu (30 phút)</option>
+          <option value="60">60 câu (45 phút)</option>
+          <option value="185">Toàn bộ 185 câu (90 phút)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Chọn nguồn câu hỏi</label>
+        <select id="exam-scope" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+          <option value="all">Tất cả 7 mô-đun (185 câu)</option>
+          ${MODULES.map(m => `<option value="${m.id}">${m.short} (${m.count} câu)</option>`).join('')}
+        </select>
+      </div>
+      <button onclick="startExam()" class="w-full py-3 rounded-xl bg-vnu-red hover:bg-vnu-redLight text-white font-bold shadow transition">🚀 Bắt đầu làm bài ngay</button>
+    </div>
+  `;
+}
+
+function startExam() {
+  const count = parseInt(document.getElementById('exam-count').value, 10);
+  const scope = document.getElementById('exam-scope').value;
+  let pool = scope === 'all' ? [...DATA] : DATA.filter(x => x.mod === scope);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const selected = pool.slice(0, Math.min(count, pool.length));
+  const mins = count === 20 ? 15 : count === 40 ? 30 : count === 60 ? 45 : 90;
+
+  state.exam = {
+    ids: selected.map(x => x.id),
+    answers: {},
+    remainingSec: mins * 60,
+    submitted: false,
+    timerId: null
+  };
+  state.exam.timerId = setInterval(() => {
+    if (!state.exam || state.exam.submitted) return;
+    state.exam.remainingSec--;
+    const tEl = document.getElementById('exam-timer');
+    if (tEl) tEl.textContent = formatTime(state.exam.remainingSec);
+    if (state.exam.remainingSec <= 0) submitExam();
+  }, 1000);
+  openView('exam-run');
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function selectExamAnswer(qId, letter) {
+  if (!state.exam || state.exam.submitted) return;
+  state.exam.answers[qId] = letter;
+  render();
+}
+
+function submitExam() {
+  if (!state.exam) return;
+  if (state.exam.timerId) {
+    clearInterval(state.exam.timerId);
+    state.exam.timerId = null;
+  }
+  state.exam.submitted = true;
+  state.view = 'exam-result';
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderExamView() {
+  if (!state.exam) return '';
+  const map = Object.fromEntries(DATA.map(x => [x.id, x]));
+  const items = state.exam.ids.map(id => map[id]).filter(Boolean);
+  const answeredCount = Object.keys(state.exam.answers).length;
+  let correctCount = 0;
+  if (state.exam.submitted) {
+    items.forEach(it => { if (state.exam.answers[it.id] === it.ans) correctCount++; });
+  }
+  const score10 = items.length ? ((correctCount / items.length) * 10).toFixed(2) : '0.00';
+
+  return `
+    <div class="space-y-4">
+      <div class="sticky top-16 z-10 p-4 rounded-2xl bg-vnu-navy text-white flex flex-wrap items-center justify-between gap-3 shadow-lg">
+        ${state.exam.submitted ? `
+          <div class="font-bold text-base">🎉 Kết quả: ${correctCount}/${items.length} câu đúng — Điểm: <span class="text-vnu-gold text-lg">${score10}/10</span></div>
+          <button onclick="openView('exam-setup')" class="px-4 py-1.5 rounded-xl bg-vnu-red hover:bg-vnu-redLight text-xs font-bold">Làm đề mới</button>
+        ` : `
+          <div class="flex items-center gap-4 text-sm">
+            <span>⏱ <b id="exam-timer" class="text-vnu-gold font-mono text-base">${formatTime(state.exam.remainingSec)}</b></span>
+            <span>Đã chọn: <b>${answeredCount}/${items.length}</b></span>
+          </div>
+          <button onclick="submitExam()" class="px-5 py-1.5 rounded-xl bg-vnu-red hover:bg-vnu-redLight text-sm font-bold shadow">Nộp bài & Chấm điểm</button>
+        `}
+      </div>
+      <div class="space-y-4">
+        ${items.map((item, idx) => renderQuestionCard({ ...item, num: idx + 1 }, { isExam: true })).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// Init
+loadState();
+render();
+</script>
+</body>
+</html>
